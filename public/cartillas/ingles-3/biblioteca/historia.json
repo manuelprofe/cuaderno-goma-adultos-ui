@@ -1,0 +1,194 @@
+{
+ "titulo": "El cuaderno que se dibuja solo",
+ "en_titulo": "The Notebook That Draws Itself",
+ "intro": "La historia del Cuaderno Verde de 3.°, pensada para presentarlo en clase, se lee en español o en inglés y se proyecta o se imprime, mientras que las palabras resaltadas son las que Postal enseña en el año.",
+ "escenas": [
+  {
+   "n": 1,
+   "imagen": "personajes/goma-saludar.webp",
+   "es": {
+    "titulo": "Un cuaderno en blanco",
+    "parrafos": [
+     "El primer día de clase, cada niño de tercero recibe un cuaderno verde. Lo abre y… nada. Las páginas están en blanco.",
+     "De pronto, en la esquina de una hoja, algo se mueve. Es una goma de borrar rosada, con ojos grandes y una sonrisa. —¡Hola! Soy Goma. Este cuaderno tiene un secreto: lo que aprendes aquí se dibuja solo y cobra vida."
+    ]
+   },
+   "en": {
+    "titulo": "A blank notebook",
+    "parrafos": [
+     "On the first day of school, every third grader gets a green notebook. They open it and… nothing. The pages are blank.",
+     "Suddenly, in the corner of a page, something moves. It is a pink eraser with big eyes and a smile. “Hello! I'm Goma. This notebook has a secret: what you learn here draws itself and comes to life.”"
+    ]
+   },
+   "palabras": [
+    "Hello",
+    "notebook"
+   ]
+  },
+  {
+   "n": 2,
+   "imagen": "personajes/heroe-1.webp",
+   "es": {
+    "titulo": "Tu Garabato",
+    "parrafos": [
+     "—Primero, dibuja a tu Garabato —dice Goma—. Será tu compañero en todo el cuaderno.",
+     "El niño traza unas líneas torcidas, un par de ojos y una sonrisa. El dibujo parpadea, se estira y salta de la hoja. ¡El Garabato está vivo! Puede ser Coco, Nube o Rulo, y cada niño lo viste a su manera."
+    ]
+   },
+   "en": {
+    "titulo": "Your Garabato",
+    "parrafos": [
+     "“First, draw your Garabato,” says Goma. “It will be your partner in the whole notebook.”",
+     "The child draws some wobbly lines, two eyes and a smile. The drawing blinks, stretches and jumps off the page. The Garabato is alive! It can be Coco, Nube or Rulo, and every child dresses it their own way."
+    ]
+   },
+   "palabras": []
+  },
+  {
+   "n": 3,
+   "imagen": "personajes/postal-saludar.webp",
+   "es": {
+    "titulo": "La sección de las Postales",
+    "parrafos": [
+     "El cuaderno tiene tres secciones: la Cuadrícula de Cuadrito, para matemáticas; los Renglones de Renglón, para español; y las Postales, para inglés.",
+     "Al abrir las Postales, sale volando una postal amarilla con estampilla. —Hello, friend! —dice. Postal solo habla inglés, pero señala, canta y hace gestos, así que todos le entienden. Empieza por lo del salón: pencil, eraser, red, blue, one, two, three."
+    ]
+   },
+   "en": {
+    "titulo": "The Postcards section",
+    "parrafos": [
+     "The notebook has three sections: Cuadrito's Grid, for math; Renglón's Lines, for Spanish; and the Postcards, for English.",
+     "When the Postcards open, a yellow postcard with a stamp flies out. “Hello, friend!” it says. Postal only speaks English, but it points, sings and makes gestures, so everyone understands. It starts with the classroom: pencil, eraser, red, blue, one, two, three."
+    ]
+   },
+   "palabras": [
+    "Hello, friend!",
+    "pencil",
+    "eraser",
+    "red",
+    "blue",
+    "one, two, three"
+   ]
+  },
+  {
+   "n": 4,
+   "imagen": "personajes/postal-senalar.webp",
+   "es": {
+    "titulo": "Postal se enferma",
+    "parrafos": [
+     "Un día Postal llega arrugada y estornuda: —I'm sick. I have a cold and a headache.",
+     "El Garabato sabe qué hacer: —You should rest. You should wash your hands! En cada página nueva se dibuja algo: un vaso de agua, un jabón, un mosquito que hay que espantar para cuidarse del dengue."
+    ]
+   },
+   "en": {
+    "titulo": "Postal gets sick",
+    "parrafos": [
+     "One day Postal arrives all crumpled and sneezes: “I'm sick. I have a cold and a headache.”",
+     "The Garabato knows what to do: “You should rest. You should wash your hands!” On every new page something draws itself: a glass of water, a bar of soap, a mosquito to shoo away to stay safe from dengue."
+    ]
+   },
+   "palabras": [
+    "I'm sick",
+    "I have a cold",
+    "headache",
+    "You should rest",
+    "wash your hands"
+   ]
+  },
+  {
+   "n": 5,
+   "imagen": "personajes/goma-senalar.webp",
+   "es": {
+    "titulo": "Borrar no es perder",
+    "parrafos": [
+     "A veces el Garabato se equivoca: dibuja el reloj a las siete cuando eran las ocho. Se pone triste y quiere arrancar la hoja.",
+     "Goma se acerca, borra con cuidado y sonríe: —Borrar no es perder, es mejorar. Inténtalo otra vez. El Garabato lo vuelve a intentar: It's eight o'clock! Y en el álbum aparece una calcomanía nueva: Goma con brillo."
+    ]
+   },
+   "en": {
+    "titulo": "Erasing is not losing",
+    "parrafos": [
+     "Sometimes the Garabato makes a mistake: it draws the clock at seven when it was eight. It feels sad and wants to tear out the page.",
+     "Goma comes closer, erases gently and smiles: “Erasing is not losing, it's getting better. Try again.” The Garabato tries again: “It's eight o'clock!” And a new sticker appears in the album: a shiny Goma."
+    ]
+   },
+   "palabras": [
+    "It's eight o'clock!",
+    "seven"
+   ]
+  },
+  {
+   "n": 6,
+   "imagen": "personajes/postal-celebrar.webp",
+   "es": {
+    "titulo": "El barrio en el cuaderno",
+    "parrafos": [
+     "Página a página, el cuaderno se llena de dibujos. Aparece el barrio: There is a park. There is a river. El Garabato recoge una botella del río y Postal grita: —We must recycle!",
+     "Más adelante se dibujan una tableta y un televisor. Postal pregunta: —How often do you play video games? Y el Garabato responde con calma: —Sometimes."
+    ]
+   },
+   "en": {
+    "titulo": "The neighborhood in the notebook",
+    "parrafos": [
+     "Page by page, the notebook fills with drawings. The neighborhood appears: “There is a park. There is a river.” The Garabato picks up a bottle from the river and Postal shouts: “We must recycle!”",
+     "Later a tablet and a TV draw themselves. Postal asks: “How often do you play video games?” And the Garabato answers calmly: “Sometimes.”"
+    ]
+   },
+   "palabras": [
+    "There is a park",
+    "There is a river",
+    "We must recycle!",
+    "How often",
+    "Sometimes"
+   ]
+  },
+  {
+   "n": 7,
+   "imagen": "personajes/goma-celebrar.webp",
+   "es": {
+    "titulo": "Un cuaderno nuevo",
+    "parrafos": [
+     "Al final del año, el Cuaderno Verde está lleno: cada página tiene sus dibujos y el álbum tiene sus calcomanías. Nada se borró para siempre; todo se mejoró.",
+     "Goma cierra el cuaderno con cariño y lo pone en la repisa. Luego saca otro, de color azul. —Este es el de cuarto —dice—. Está en blanco… por ahora. Postal guiña un ojo: —See you soon, friend!"
+    ]
+   },
+   "en": {
+    "titulo": "A new notebook",
+    "parrafos": [
+     "At the end of the year, the Green Notebook is full: every page has its drawings and the album has its stickers. Nothing was erased forever; everything got better.",
+     "Goma closes the notebook gently and puts it on the shelf. Then she takes out another one, a blue one. “This is the one for fourth grade,” she says. “It's blank… for now.” Postal winks: “See you soon, friend!”"
+    ]
+   },
+   "palabras": [
+    "See you soon, friend!"
+   ]
+  }
+ ],
+ "personajes": [
+  {
+   "nombre": "Goma",
+   "imagen": "personajes/goma-saludar.webp",
+   "funcion": "Guía de todo el cuaderno que normaliza el error porque borrar no es perder, sino mejorar; de este modo, baja el filtro afectivo (Krashen) para que el niño se atreva a intentar."
+  },
+  {
+   "nombre": "Postal",
+   "imagen": "personajes/postal-saludar.webp",
+   "funcion": "Guía de la sección de inglés que solo habla inglés con gestos, imágenes y canciones: es la entrada comprensible (Krashen) y el modelo que el niño imita con apoyo (Vygotsky, Bruner)."
+  },
+  {
+   "nombre": "Garabato",
+   "imagen": "personajes/heroe-1.webp",
+   "funcion": "El personaje que dibuja cada niño (Coco, Nube o Rulo), que le da autonomía y sentido de pertenencia (Ryan y Deci): el cuaderno es suyo."
+  },
+  {
+   "nombre": "Cuadrito",
+   "imagen": "personajes/cuadrito-saludar.webp",
+   "funcion": "Guía de la Cuadrícula (matemáticas) que aparece en inglés cuando se cuenta, se mide o se hace una encuesta."
+  },
+  {
+   "nombre": "Renglón",
+   "imagen": "personajes/renglon-saludar.webp",
+   "funcion": "Guía de los Renglones (español) que conecta las palabras nuevas en inglés con las que el niño ya sabe en su lengua."
+  }
+ ]
+}

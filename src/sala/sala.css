@@ -1,0 +1,76 @@
+/* Sala de juegos y armador de juegos del docente. Tokens de adultos (adultos/base.css). */
+.sala-filtros { display: flex; flex-direction: column; gap: var(--e-3); }
+.sala-chips { display: flex; gap: var(--e-2); overflow-x: auto; padding: 2px 2px var(--e-1); margin: 0 -2px; scrollbar-width: none; }
+.sala-chips::-webkit-scrollbar { display: none; }
+@media (min-width: 720px) { .sala-chips { flex-wrap: wrap; overflow: visible; } }
+.sala-chip {
+  flex: none; min-height: var(--toque); padding: 0 var(--e-4); border-radius: 999px; font: 600 15px/1 var(--f-texto);
+  color: var(--a-texto-2); background: var(--a-superficie); border: 1.5px solid var(--a-linea-fuerte); cursor: pointer;
+  transition: background var(--m-rapido) var(--m-curva), color var(--m-rapido) var(--m-curva), border-color var(--m-rapido) var(--m-curva);
+}
+/* El chip mide 40 px a la vista y 48 de toque. */
+.sala-chip { position: relative; }
+.sala-chip::after { content: ''; position: absolute; inset: -4px 0; }
+.sala-chip[aria-pressed="true"] { color: #fff; background: var(--a-tinta); border-color: var(--a-tinta); box-shadow: 0 4px 10px -6px rgb(31 56 102 / 0.7); }
+.sala-chip:not([aria-pressed='true']):hover { border-color: var(--a-tinta); color: var(--a-tinta); }
+
+.sala-cartilla { display: flex; flex-direction: column; gap: var(--e-3); }
+.sala-cartilla__titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--t-h2); line-height: var(--l-h2); color: var(--a-tinta); margin: 0; }
+.sala-rejilla, .sala-mios { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 720px) { .sala-rejilla, .sala-mios { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--e-4); } }
+@media (min-width: 1200px) { .sala-rejilla, .sala-mios { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+
+.sala-mio {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--a-superficie); border: 1.5px solid var(--a-linea); border-radius: var(--r-tarjeta);
+  box-shadow: var(--capa-1); overflow: hidden;
+  transition: transform var(--m-rapido) var(--m-curva), box-shadow var(--m-medio) var(--m-curva), border-color var(--m-medio) var(--m-curva);
+}
+.sala-mio:hover { transform: translateY(-2px); border-color: var(--a-tinta); box-shadow: var(--capa-2); }
+
+.sala-juego {
+  flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+  min-height: 148px; padding: 14px 10px 10px; text-decoration: none; color: var(--a-texto);
+}
+.sala-juego:active { transform: scale(0.98); }
+.sala-juego__dibujo {
+  width: 72px; height: 72px; display: grid; place-items: center; flex: none;
+  border-radius: 16px; background: var(--papel); border: 1px solid var(--a-linea); overflow: hidden; color: var(--a-tinta);
+}
+@media (min-width: 720px) { .sala-juego__dibujo { width: 84px; height: 84px; } }
+.sala-juego__dibujo img { width: 58px; height: 58px; object-fit: contain; display: block; }
+.sala-juego__texto { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; width: 100%; }
+.sala-juego__titulo { font: 700 15.5px/1.2 var(--f-titulo); color: var(--a-tinta); overflow-wrap: anywhere; }
+@media (min-width: 720px) { .sala-juego__titulo { font-size: 16.5px; } }
+.sala-juego__tipo {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  background: var(--goma-suave); color: var(--goma-tinta); font-size: 12.5px; line-height: 1.3; font-weight: 700;
+}
+.sala-juego__detalle { font-size: 13px; color: var(--a-texto-2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; max-width: 100%; }
+.sala-mio__acciones {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+  padding: 2px 6px; border-top: 1px solid var(--a-linea); background: var(--papel);
+}
+.sala-mio__acciones .boton { font-size: 13.5px; padding: 0 8px; flex: 1 1 auto; }
+.sala-mio__acciones .meta { padding: 6px 8px; text-align: center; }
+.sala-pie { text-align: center; }
+.sala-listo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); padding: var(--e-4); border-radius: var(--r-tarjeta); background: var(--a-goma-suave); animation: sala-entra var(--m-entrada) var(--m-curva) both; }
+.sala-listo p { margin: 0; flex: 1 1 220px; }
+@keyframes sala-entra { from { opacity: 0; transform: translateY(6px); } }
+
+.armar-juego { display: flex; flex-direction: column; gap: var(--e-5); }
+.armar-juego__tipos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.armar-juego__grupo + .armar-juego__grupo { margin-top: var(--e-3); }
+.armar-juego__palabras { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-2); grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.palabra-chip {
+  width: 100%; min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: var(--e-2); font: 500 14px/18px var(--f-texto); color: var(--a-texto); text-align: center;
+  background: var(--a-superficie); border: 1px solid var(--a-linea-fuerte); border-radius: var(--r-control); cursor: pointer;
+  transition: transform var(--m-rapido) var(--m-curva), background var(--m-rapido) var(--m-curva);
+}
+.palabra-chip img { width: 40px; height: 40px; object-fit: contain; }
+.palabra-chip[aria-pressed='true'] { background: var(--a-hundido); border-color: var(--a-tinta); box-shadow: inset 0 0 0 1px var(--a-tinta); }
+.palabra-chip[aria-pressed='true']:active, .palabra-chip:active { transform: scale(0.97); }
+.palabra-chip:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .sala-juego, .sala-chip, .palabra-chip { transition: none; } .sala-listo { animation: none; } }
+.sala-tarea__pregunta { align-self: center; }

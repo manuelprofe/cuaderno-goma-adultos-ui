@@ -1,0 +1,10 @@
+node_modules
+dist
+.env*
+dist-artefacto
+.claude/worktrees/
+.netlify/
+!.env.example
+!.env.production
+__pycache__/
+scripts/pruebas/capturas/
