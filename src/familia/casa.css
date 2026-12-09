@@ -1,0 +1,1345 @@
+/*
+ * Estilos del panel unificado del estudiante y la familia (/familia).
+ * - Casa del niño y subvistas infantiles: Andika en títulos y textos, colores alegres sobre papel crema,
+ *   tarjetas grandes en cuadrícula y toques >= 56 px.
+ * - Zona "Para la familia": Outfit y paleta sobria (Zona Familia + verde del colegio).
+ * - Liquid glass en barras superiores, movimiento suave con soporte para prefers-reduced-motion y .gama-baja.
+ * - Celular primero (390 px) y expansión a pantalla completa en computador (1280 px).
+ */
+
+/* ---------- Contenedor base infantil (Casa del niño) ---------- */
+
+.casa {
+  position: relative;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    linear-gradient(var(--cuadricula) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px) 0 0 / 26px 26px,
+    var(--papel-nino);
+  color: var(--z-nino-tinta);
+  font-family: var(--f-nino);
+  touch-action: pan-y;
+}
+
+.casa::before {
+  content: '';
+  position: fixed;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 40% at 14% 12%, rgb(25 198 177 / 0.13), transparent 72%),
+    radial-gradient(ellipse 48% 42% at 88% 18%, rgb(255 207 58 / 0.16), transparent 72%),
+    radial-gradient(ellipse 46% 42% at 50% 92%, rgb(178 60 94 / 0.08), transparent 74%);
+  animation: casa-brisa 18s ease-in-out infinite alternate;
+}
+
+@keyframes casa-brisa {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-1.5%, 1.5%, 0) scale(1.04);
+  }
+}
+
+.casa :is(button, a, input, textarea):focus-visible,
+.zfamilia :is(button, a, input, textarea):focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* ---------- Barra superior con efecto liquid glass ---------- */
+
+.casa__barra,
+.zfamilia__barra {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: rgb(250 247 240 / 0.84);
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  border-bottom: 1px solid rgb(31 56 102 / 0.12);
+  box-shadow: 0 4px 16px -12px rgb(31 56 102 / 0.25);
+}
+
+.gama-baja .casa__barra,
+.gama-baja .zfamilia__barra {
+  background: var(--papel);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.casa__barra-int,
+.zfamilia__barra-int {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.casa__btn-icono {
+  min-width: var(--toque);
+  min-height: var(--toque);
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 2px solid rgb(31 56 102 / 0.14);
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  box-shadow: 0 3px 0 rgb(31 56 102 / 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 700 16px / 1.1 var(--f-nino);
+  cursor: pointer;
+  flex: none;
+  transition: transform var(--m-rapido) var(--curva), background var(--m-rapido) var(--curva);
+}
+
+.casa__btn-icono:active {
+  transform: translateY(2px);
+}
+
+.casa__btn-icono--voz {
+  background: var(--goma-suave);
+  border-color: var(--goma-borde);
+  color: var(--goma-tinta);
+}
+
+.casa__btn-icono--silencio {
+  background: var(--hundido);
+  color: var(--texto-2);
+}
+
+.casa__quien-titulo {
+  margin: 0;
+  font: 700 20px / 1.15 var(--f-nino);
+  color: var(--z-nino-tinta);
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.casa__acciones-barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+/* ---------- Cuerpo de la Casa del niño ---------- */
+
+.casa__cuerpo {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 14px max(28px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Saludo con pelota rebotando (sin accesorios) */
+.casa__saludo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.88);
+  border: 2px solid rgb(25 198 177 / 0.35);
+  box-shadow: var(--capa-2);
+}
+
+.casa__pelota-btn {
+  position: relative;
+  width: 94px;
+  height: 112px;
+  min-width: var(--toque);
+  min-height: var(--toque);
+  padding: 4px;
+  border-radius: 22px;
+  border: 2px solid rgb(255 207 58 / 0.65);
+  background: radial-gradient(circle at 50% 35%, #fffdf5 0%, #fff4cc 100%);
+  display: grid;
+  place-items: end center;
+  flex: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform var(--m-rapido) var(--curva);
+}
+
+.casa__pelota-btn:active {
+  transform: scale(0.95);
+}
+
+.casa__pelota-respaldo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--z-nino-oro-hondo);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.casa__saludo-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.casa__saludo-titulo {
+  margin: 0;
+  font: 700 24px / 1.15 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.casa__saludo-sub {
+  margin: 0;
+  font: 400 15px / 1.35 var(--f-nino);
+  color: var(--texto-2);
+}
+
+/* Selector rápido de niños si hay varios perfiles */
+.casa__perfiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.casa__perfil-chip {
+  min-height: 48px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  font: 700 15px / 1.1 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.casa__perfil-chip[aria-pressed='true'] {
+  background: var(--z-colegio);
+  border-color: var(--z-colegio);
+  color: #ffffff;
+}
+
+/* Cuadrícula de tarjetas del niño (2 columnas en 390 px, 3 columnas en PC) */
+.casa__rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.casa__tarjeta {
+  position: relative;
+  min-height: 152px;
+  padding: 16px 12px 14px;
+  border-radius: 24px;
+  border: 2.5px solid transparent;
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--m-rapido) var(--curva), box-shadow var(--m-rapido) var(--curva);
+}
+
+.casa__tarjeta:active {
+  transform: translateY(3px) scale(0.98);
+}
+
+.casa__tarjeta-ico {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.casa__tarjeta-nombre {
+  font: 700 19px / 1.15 var(--f-nino);
+  letter-spacing: -0.01em;
+}
+
+.casa__tarjeta-sello {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font: 700 13px / 28px var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* Paleta alegre por tarjeta infantil */
+.casa__tarjeta--jugar {
+  background: linear-gradient(165deg, #fffdf4 0%, #fff2c2 100%);
+  border-color: var(--z-nino-oro-hondo);
+  box-shadow: 0 5px 0 rgb(229 156 0 / 0.35);
+}
+.casa__tarjeta--jugar .casa__tarjeta-ico {
+  background: var(--z-nino-oro);
+  color: #573600;
+}
+
+.casa__tarjeta--tareas {
+  background: linear-gradient(165deg, #f8fbff 0%, #e4f0ff 100%);
+  border-color: var(--m-mate);
+  box-shadow: 0 5px 0 rgb(29 100 184 / 0.28);
+}
+.casa__tarjeta--tareas .casa__tarjeta-ico {
+  background: #d2e6ff;
+  color: var(--m-mate);
+}
+.casa__tarjeta--tareas .casa__tarjeta-sello {
+  background: var(--m-mate);
+  color: #ffffff;
+}
+
+.casa__tarjeta--logros {
+  background: linear-gradient(165deg, #fffaf2 0%, #ffebd1 100%);
+  border-color: #c97312;
+  box-shadow: 0 5px 0 rgb(201 115 18 / 0.28);
+}
+.casa__tarjeta--logros .casa__tarjeta-ico {
+  background: #ffe0b5;
+  color: #944e00;
+}
+.casa__tarjeta--logros .casa__tarjeta-sello {
+  background: #944e00;
+  color: #ffffff;
+}
+
+.casa__tarjeta--midia {
+  background: linear-gradient(165deg, #f9f6ff 0%, #ece4ff 100%);
+  border-color: var(--z-familia);
+  box-shadow: 0 5px 0 rgb(91 62 150 / 0.26);
+}
+.casa__tarjeta--midia .casa__tarjeta-ico {
+  background: #dfd2fa;
+  color: var(--z-familia);
+}
+
+.casa__tarjeta--aprendo {
+  background: linear-gradient(165deg, #f5fcf9 0%, #dff5ec 100%);
+  border-color: var(--z-colegio);
+  box-shadow: 0 5px 0 rgb(27 94 80 / 0.28);
+}
+.casa__tarjeta--aprendo .casa__tarjeta-ico {
+  background: #c7ecdf;
+  color: var(--z-colegio);
+}
+
+.casa__tarjeta--videos {
+  background: linear-gradient(165deg, #fff7f9 0%, #fce5ec 100%);
+  border-color: var(--goma);
+  box-shadow: 0 5px 0 rgb(178 60 94 / 0.24);
+}
+.casa__tarjeta--videos .casa__tarjeta-ico {
+  background: #fad4e0;
+  color: var(--goma-tinta);
+}
+.casa__tarjeta--videos .casa__tarjeta-sello {
+  background: var(--goma);
+  color: #ffffff;
+}
+
+/* Tarjeta sostenida "Para la familia" al pie de la casa */
+.casa__familia-caja {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.casa__puerta-familia {
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 18px;
+  border-radius: 20px;
+  border: 2px solid var(--z-familia-borde);
+  background: var(--superficie);
+  color: var(--z-familia);
+  box-shadow: var(--capa-1);
+  font-family: var(--f-ui);
+  cursor: pointer;
+}
+
+.casa__puerta-familia .sostenido__barra {
+  background: rgb(91 62 150 / 0.22);
+}
+
+.casa__puerta-familia .sostenido__texto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.casa__puerta-familia-izq {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.casa__puerta-familia-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--z-familia-suave);
+  color: var(--z-familia);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.casa__puerta-familia-titulo {
+  display: block;
+  font: 700 17px / 1.2 var(--f-ui);
+  color: var(--z-familia);
+}
+
+.casa__puerta-familia-sub {
+  display: block;
+  font: 500 13px / 1.3 var(--f-ui);
+  color: var(--texto-3);
+}
+
+.casa__pista-familia {
+  margin: 0;
+  min-height: 22px;
+  font: 600 14px / 1.35 var(--f-ui);
+  color: var(--z-familia);
+  text-align: center;
+}
+
+/* ---------- Paneles y subvistas del niño ---------- */
+
+.subvista__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.9);
+  border: 2px solid var(--linea);
+  box-shadow: var(--capa-1);
+}
+
+.subvista__titulo {
+  margin: 0;
+  font: 700 24px / 1.18 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.subvista__intro {
+  margin: 4px 0 0;
+  font: 400 16px / 1.4 var(--f-nino);
+  color: var(--texto-2);
+}
+
+.subvista__lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+/* Tareas del niño */
+.tarea-card {
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--superficie);
+  border: 2px solid var(--linea-fuerte);
+  border-top: 5px solid var(--m-mate);
+  box-shadow: var(--capa-2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarea-card--hecha {
+  border-top-color: var(--z-colegio);
+  background: linear-gradient(180deg, #f6fdf9 0%, #ffffff 60%);
+}
+
+.tarea-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tarea-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tarea-card__materia {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--m-mate-suave);
+  color: var(--m-mate);
+  font: 700 14px / 1.2 var(--f-nino);
+}
+
+.tarea-card__motor {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--hundido);
+  color: var(--texto-2);
+  font: 700 13px / 1.2 var(--f-nino);
+}
+
+.tarea-card__titulo {
+  margin: 0;
+  font: 700 20px / 1.25 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.tarea-card__desc {
+  margin: 0;
+  font: 400 16px / 1.4 var(--f-nino);
+  color: var(--texto-2);
+}
+
+.tarea-card__fecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 14px / 1.25 var(--f-nino);
+  color: var(--texto-2);
+}
+
+.tarea-card__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.sello-hecha {
+  min-height: 48px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: var(--z-colegio-suave);
+  border: 2px solid var(--z-colegio);
+  color: var(--z-colegio);
+  font: 700 16px / 1.15 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-nino-principal {
+  min-height: var(--toque);
+  padding: 0 20px;
+  border-radius: 18px;
+  border: 2px solid var(--z-nino-menta-hondo);
+  background: var(--z-nino-menta);
+  color: #073831;
+  box-shadow: 0 4px 0 rgb(14 124 109 / 0.35);
+  font: 700 17px / 1.15 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.btn-nino-principal:active {
+  transform: translateY(2px);
+}
+
+.btn-nino-suave {
+  min-height: var(--toque);
+  padding: 0 18px;
+  border-radius: 18px;
+  border: 2px solid var(--z-colegio-borde);
+  background: var(--z-colegio-suave);
+  color: var(--z-colegio);
+  font: 700 16px / 1.15 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* Mis logros */
+.logros__bloque {
+  padding: 16px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.92);
+  border: 2px solid var(--linea);
+  box-shadow: var(--capa-1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.logros__bloque-titulo {
+  margin: 0;
+  font: 700 21px / 1.2 var(--f-nino);
+  color: var(--z-nino-tinta);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logros__escenario {
+  min-height: 176px;
+  padding: 14px;
+  border-radius: 20px;
+  border: 2.5px solid rgb(255 207 58 / 0.7);
+  background: radial-gradient(circle at 50% 35%, #fffef8 0%, #fff4cc 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.logros__pelotas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.logros__pelota-item {
+  min-height: 68px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  border: 2px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  font: 700 16px / 1.15 var(--f-nino);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logros__pelota-item[aria-pressed='true'] {
+  background: #fff8d6;
+  border-color: var(--z-nino-oro-hondo);
+  box-shadow: 0 3px 0 rgb(229 156 0 / 0.35);
+}
+
+.logros__estelas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.logros__estela-btn {
+  min-height: 76px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  border: 2px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  font: 700 15px / 1.2 var(--f-nino);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.logros__estela-btn[aria-pressed='true'] {
+  background: var(--z-colegio-suave);
+  border-color: var(--z-colegio);
+  color: var(--z-colegio);
+}
+
+.logros__estela-btn--cerrada {
+  opacity: 0.72;
+  background: var(--hundido);
+}
+
+.logros__chispas-disco {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px rgb(31 56 102 / 0.16);
+}
+
+.logros__calcomanias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.logros__calco-btn {
+  min-height: 112px;
+  padding: 12px 10px;
+  border-radius: 20px;
+  border: 2px solid var(--z-nino-oro-hondo);
+  background: linear-gradient(180deg, #fffdf7 0%, #fff6db 100%);
+  color: var(--z-nino-tinta);
+  font: 700 15px / 1.2 var(--f-nino);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.logros__calco-btn--pendiente {
+  border-color: var(--linea-fuerte);
+  background: var(--papel);
+  opacity: 0.78;
+}
+
+.logros__calco-cuenta {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--z-colegio);
+  color: #ffffff;
+  font: 700 14px / 1.3 var(--f-nino);
+}
+
+/* Lo que aprendo */
+.aprendo__periodos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.aprendo__periodo-btn {
+  min-height: var(--toque);
+  padding: 6px 4px;
+  border-radius: 16px;
+  border: 2px solid var(--z-colegio-borde);
+  background: var(--superficie);
+  color: var(--z-colegio);
+  font: 700 15px / 1.15 var(--f-nino);
+  cursor: pointer;
+}
+
+.aprendo__periodo-btn[aria-pressed='true'] {
+  background: var(--z-colegio);
+  border-color: var(--z-colegio);
+  color: #ffffff;
+}
+
+.aprendo__tema {
+  width: 100%;
+  padding: 16px;
+  border-radius: 22px;
+  border: 2px solid var(--linea-fuerte);
+  background: var(--superficie);
+  color: var(--z-nino-tinta);
+  box-shadow: var(--capa-1);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.aprendo__tema--practicado {
+  border-color: var(--z-colegio);
+  background: linear-gradient(165deg, #f5fcf9 0%, #ffffff 70%);
+}
+
+.aprendo__tema-ico {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--z-colegio-suave);
+  color: var(--z-colegio);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.aprendo__tema-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.aprendo__tema-titulo {
+  margin: 0;
+  font: 700 18px / 1.25 var(--f-nino);
+}
+
+.aprendo__tema-desc {
+  margin: 0;
+  font: 400 15px / 1.4 var(--f-nino);
+  color: var(--texto-2);
+}
+
+.aprendo__estado {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: 700 13px / 1.3 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.aprendo__estado--si {
+  background: var(--z-colegio-suave);
+  color: var(--z-colegio);
+}
+
+.aprendo__estado--proximo {
+  background: var(--hundido);
+  color: var(--texto-2);
+}
+
+/* Vista previa de Videos (Muy pronto) */
+.videos__tarjeta {
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--superficie);
+  border: 2px solid var(--goma-borde);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+
+.videos__num {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: var(--goma-suave);
+  color: var(--goma-tinta);
+  font: 700 22px / 1 var(--f-nino);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+/* ---------- Zona "Para la familia" (estilo sobrio de adultos en Outfit) ---------- */
+
+.zfamilia {
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    linear-gradient(var(--cuadricula) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--cuadricula) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--papel);
+  color: var(--texto);
+  font-family: var(--f-ui);
+  touch-action: pan-y;
+}
+
+.zfamilia__cuerpo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 16px max(40px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.zfamilia__titulo-barra {
+  margin: 0;
+  font: 800 20px / 1.15 var(--f-ui);
+  color: var(--z-familia);
+}
+
+.zfamilia__sub-barra {
+  margin: 2px 0 0;
+  font: 500 13px / 1.25 var(--f-ui);
+  color: var(--texto-3);
+}
+
+.zfamilia__volver {
+  min-height: var(--toque);
+  min-width: var(--toque);
+  padding: 0 14px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--z-familia-borde);
+  background: var(--superficie);
+  color: var(--z-familia);
+  font: 700 15px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* 4 pestañas de la zona adulta: 2x2 en 390 px, 4 columnas en PC */
+.zfamilia__pestanas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.zfamilia__pestana {
+  min-height: var(--toque);
+  padding: 10px 12px;
+  border-radius: 15px;
+  border: 1.5px solid var(--z-familia-borde);
+  background: var(--superficie);
+  color: var(--z-familia);
+  font: 700 15px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.zfamilia__pestana[aria-selected='true'] {
+  background: var(--z-familia);
+  border-color: var(--z-familia);
+  color: #ffffff;
+  box-shadow: var(--capa-1);
+}
+
+/* Tarjetas adultas reutilizables */
+.zfamilia__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.zfamilia__card {
+  padding: 18px;
+  border-radius: var(--r-panel);
+  background: var(--superficie);
+  border: 1.5px solid var(--z-familia-borde);
+  border-top: 4px solid var(--z-familia);
+  box-shadow: var(--capa-1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zfamilia__card--colegio {
+  border-color: var(--z-colegio-borde);
+  border-top-color: var(--z-colegio);
+}
+
+.zfamilia__card h2 {
+  margin: 0;
+  font: 700 20px / 1.2 var(--f-ui);
+  color: var(--z-familia);
+}
+
+.zfamilia__card--colegio h2 {
+  color: var(--z-colegio);
+}
+
+.zfamilia__card p {
+  margin: 0;
+  font: 400 16px / 1.48 var(--f-ui);
+  color: var(--texto-2);
+}
+
+/* Asistencia */
+.asistencia__resumen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.asistencia__kpi {
+  padding: 14px;
+  border-radius: var(--r-tarjeta);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.asistencia__kpi--ok {
+  background: var(--z-colegio-suave);
+  border: 1.5px solid var(--z-colegio-borde);
+  color: var(--z-colegio);
+}
+
+.asistencia__kpi--falto {
+  background: var(--aviso-suave);
+  border: 1.5px solid var(--z-cartillas-borde);
+  color: var(--aviso);
+}
+
+.asistencia__num {
+  font: 800 32px / 1 var(--f-ui);
+}
+
+.asistencia__etiqueta {
+  font: 600 14px / 1.25 var(--f-ui);
+}
+
+.asistencia__motivos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.asistencia__motivo-btn {
+  min-height: var(--toque);
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--z-familia-borde);
+  background: var(--papel);
+  color: var(--texto);
+  font: 600 14px / 1.2 var(--f-ui);
+  cursor: pointer;
+}
+
+.asistencia__motivo-btn[aria-pressed='true'] {
+  background: var(--z-familia);
+  border-color: var(--z-familia);
+  color: #ffffff;
+}
+
+.asistencia__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.asistencia__fila {
+  padding: 12px 14px;
+  border-radius: var(--r-control);
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.asistencia__chip {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font: 700 13px / 1.2 var(--f-ui);
+}
+
+.asistencia__chip--asistio {
+  background: var(--z-colegio-suave);
+  color: var(--z-colegio);
+}
+
+.asistencia__chip--excusa {
+  background: var(--z-familia-suave);
+  color: var(--z-familia);
+}
+
+.asistencia__chip--falto {
+  background: var(--aviso-suave);
+  color: var(--aviso);
+}
+
+/* Notas por materia */
+.nota__cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nota__valor {
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: var(--z-colegio-suave);
+  border: 1.5px solid var(--z-colegio-borde);
+  color: var(--z-colegio);
+  font: 800 18px / 1.1 var(--f-ui);
+  white-space: nowrap;
+}
+
+.nota__pendiente {
+  padding: 12px 14px;
+  border-radius: var(--r-control);
+  background: var(--papel);
+  border: 1px dashed var(--linea-fuerte);
+  color: var(--texto-3);
+  font: 500 15px / 1.4 var(--f-ui);
+}
+
+/* Buzón y Chat del grupo */
+.buzon__subtabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.buzon__subtab {
+  min-height: var(--toque);
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--z-colegio-borde);
+  background: var(--superficie);
+  color: var(--z-colegio);
+  font: 700 15px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.buzon__subtab[aria-selected='true'] {
+  background: var(--z-colegio);
+  border-color: var(--z-colegio);
+  color: #ffffff;
+}
+
+.chat__banner-anuncios {
+  padding: 14px;
+  border-radius: var(--r-control);
+  background: var(--z-familia-suave);
+  border: 1.5px solid var(--z-familia-borde);
+  color: var(--z-familia);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font: 600 15px / 1.4 var(--f-ui);
+}
+
+.chat__mensajes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat__burbuja {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--papel);
+  border: 1.5px solid var(--linea);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chat__burbuja--docente {
+  background: var(--z-colegio-suave);
+  border-color: var(--z-colegio-borde);
+}
+
+.chat__autor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font: 700 14px / 1.2 var(--f-ui);
+  color: var(--z-familia);
+}
+
+.chat__burbuja--docente .chat__autor {
+  color: var(--z-colegio);
+}
+
+.chat__hora {
+  font: 500 13px / 1.2 var(--f-ui);
+  color: var(--texto-3);
+}
+
+.zfamilia__exito {
+  padding: 14px;
+  border-radius: var(--r-control);
+  background: var(--z-colegio-suave);
+  border: 1.5px solid var(--z-colegio);
+  color: var(--z-colegio);
+  font: 600 15px / 1.4 var(--f-ui);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.zfamilia__aviso-demo {
+  padding: 10px 14px;
+  border-radius: var(--r-control);
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  color: var(--texto-3);
+  font: 500 14px / 1.4 var(--f-ui);
+}
+
+.zfamilia__boton-colegio {
+  min-height: var(--toque);
+  padding: 0 20px;
+  border-radius: var(--r-control);
+  border: none;
+  background: var(--z-colegio);
+  color: #ffffff;
+  font: 700 16px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.zfamilia__boton-colegio:disabled {
+  opacity: 0.55;
+}
+
+/* Ajustes del resumen heredado dentro de ZonaFamilia */
+.zfamilia__resumen-envoltura .familia__hoja {
+  max-width: none;
+  padding: 0;
+}
+
+.zfamilia__resumen-envoltura .familia {
+  height: auto;
+  overflow: visible;
+  background: none;
+}
+
+/* ---------- Computador (pantallas medianas y 1280 px) ---------- */
+
+@media screen and (min-width: 760px) {
+  .casa__cuerpo {
+    padding: 22px 28px 44px;
+    gap: 22px;
+  }
+
+  .casa__rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .casa__tarjeta {
+    min-height: 184px;
+    padding: 22px 16px 18px;
+  }
+
+  .casa__tarjeta-ico {
+    width: 84px;
+    height: 84px;
+  }
+
+  .casa__tarjeta-nombre {
+    font-size: 22px;
+  }
+
+  .subvista__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .logros__pelotas,
+  .logros__calcomanias {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .logros__estelas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .zfamilia__cuerpo {
+    padding: 24px 36px 48px;
+    gap: 22px;
+  }
+
+  .zfamilia__pestanas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .zfamilia__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+}
+
+@media screen and (min-width: 1100px) {
+  .casa__saludo {
+    padding: 16px 24px;
+  }
+
+  .casa__saludo-titulo {
+    font-size: 28px;
+  }
+
+  .asistencia__motivos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Movimiento reducido y gama baja ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .casa::before {
+    animation: none;
+  }
+  .casa__tarjeta,
+  .casa__btn-icono,
+  .casa__pelota-btn {
+    transition: none;
+  }
+}
+
+.gama-baja .casa::before {
+  animation: none;
+}
+
+@media print {
+  .zfamilia {
+    height: auto;
+    overflow: visible;
+    background: #ffffff;
+  }
+  .zfamilia__barra,
+  .zfamilia__pestanas,
+  .buzon__subtabs,
+  .zfamilia__aviso-demo,
+  .zfamilia button {
+    display: none !important;
+  }
+}

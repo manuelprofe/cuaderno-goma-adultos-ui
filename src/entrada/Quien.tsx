@@ -141,6 +141,9 @@ export function Quien({ paquete, perfiles, heroeInvitado, pelotaInvitado, onPerf
           </p>
         </div>
         <div className="nino__abajo">
+          <Accion icono="jugar" tipo="jugar" onClick={() => (sonar('fiesta'), onFamilia())}>
+            Entrar a mi casa
+          </Accion>
           <Accion icono="atras" tipo="tarjeta" onClick={volver}>
             Volver
           </Accion>
@@ -191,6 +194,12 @@ export function Quien({ paquete, perfiles, heroeInvitado, pelotaInvitado, onPerf
           <Icono nombre="mas" tam={28} />
         </span>
         <span>Otro niño con tarjeta</span>
+      </button>
+      <button type="button" className="accion accion--jugar accion--otro" onClick={() => (sonar('fiesta'), onFamilia())}>
+        <span className="accion__ico">
+          <Icono nombre="jugar" tam={28} />
+        </span>
+        <span>Entrar a mi casa</span>
       </button>
       {pie}
     </main>

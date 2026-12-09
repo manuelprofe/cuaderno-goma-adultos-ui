@@ -2,7 +2,7 @@
 // Se cargan bajo demanda desde Familia.tsx para no sumar peso a la portada del niño.
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import './miDia.css';
-import { callar, decir } from '../audio';
+import { activarAudio, callar, decir, sonar } from '../audio';
 import { rutaCartilla } from '../cartillas';
 import { dibujo } from '../marca';
 import { hayNube } from '../perfiles';
@@ -89,22 +89,28 @@ export function VistaMiDiaBuzon({
   apodo,
   cartillaId,
   idiomaVoz,
+  datosEjemplo,
 }: {
   vista: 'mi-dia' | 'buzon';
   estudianteId: string;
   apodo: string;
   cartillaId: string;
   idiomaVoz: string;
+  /** Datos locales de respaldo cuando todavía no hay conexión o migración aplicada. */
+  datosEjemplo?: DatosMiDiaFamilia;
 }) {
   const sinTarjeta = estudianteId === INVITADO;
+  const modoEjemploInicial = Boolean(datosEjemplo && (sinTarjeta || !hayNube));
   const [estado, setEstado] = useState<{
     cargando: boolean;
     datos: DatosMiDiaFamilia | null | undefined;
     error: string;
+    esEjemplo: boolean;
   }>({
     cargando: !sinTarjeta && hayNube,
-    datos: undefined,
+    datos: modoEjemploInicial ? datosEjemplo : undefined,
     error: '',
+    esEjemplo: modoEjemploInicial,
   });
   const [titulos, setTitulos] = useState<Record<string, string>>({});
   const [version, setVersion] = useState(0);
@@ -113,16 +119,25 @@ export function VistaMiDiaBuzon({
 
   useEffect(() => {
     if (sinTarjeta || !hayNube) {
-      setEstado({ cargando: false, datos: undefined, error: '' });
+      setEstado({
+        cargando: false,
+        datos: datosEjemplo ?? undefined,
+        error: '',
+        esEjemplo: Boolean(datosEjemplo),
+      });
       return;
     }
     let vivo = true;
-    setEstado((e) => ({ ...e, cargando: true, error: '' }));
+    setEstado((e) => ({ ...e, cargando: true, error: '', esEjemplo: false }));
     import('../nube')
       .then((n) => n.miDiaFamilia(estudianteId))
       .then((datos) => {
         if (!vivo) return;
-        setEstado({ cargando: false, datos, error: '' });
+        if (datos === null && datosEjemplo) {
+          setEstado({ cargando: false, datos: datosEjemplo, error: '', esEjemplo: true });
+          return;
+        }
+        setEstado({ cargando: false, datos, error: '', esEjemplo: false });
       })
       .catch(() => {
         if (!vivo) return;
@@ -130,12 +145,13 @@ export function VistaMiDiaBuzon({
           cargando: false,
           datos: undefined,
           error: 'No pudimos cargar los datos del colegio en este momento, así que revise su conexión e intente de nuevo.',
+          esEjemplo: false,
         });
       });
     return () => {
       vivo = false;
     };
-  }, [estudianteId, sinTarjeta, version]);
+  }, [estudianteId, sinTarjeta, version, datosEjemplo]);
 
   const cartillaParaTemas = estado.datos?.cartilla_id || cartillaId;
   useEffect(() => {
@@ -158,6 +174,7 @@ export function VistaMiDiaBuzon({
         apodo={apodo}
         idiomaVoz={idiomaVoz}
         sinTarjeta={sinTarjeta}
+        esEjemplo={estado.esEjemplo}
         cargando={estado.cargando}
         datos={estado.datos}
         error={estado.error}
@@ -180,6 +197,7 @@ export function VistaMiDiaBuzon({
       estudianteId={estudianteId}
       idiomaVoz={idiomaVoz}
       sinTarjeta={sinTarjeta}
+      esEjemplo={estado.esEjemplo}
       cargando={estado.cargando}
       datos={estado.datos}
       error={estado.error}
@@ -204,6 +222,7 @@ function MiDiaFamilia({
   apodo,
   idiomaVoz,
   sinTarjeta,
+  esEjemplo,
   cargando,
   datos,
   error,
@@ -215,6 +234,7 @@ function MiDiaFamilia({
   apodo: string;
   idiomaVoz: string;
   sinTarjeta: boolean;
+  esEjemplo: boolean;
   cargando: boolean;
   datos: DatosMiDiaFamilia | null | undefined;
   error: string;
@@ -243,6 +263,8 @@ function MiDiaFamilia({
   const uniforme = filaVisible ? infoUniforme(filaVisible.uniforme) : null;
 
   const leerEnVozAlta = () => {
+    activarAudio();
+    sonar('toque');
     if (leyendo) {
       callar();
       setLeyendo(false);
@@ -278,13 +300,21 @@ function MiDiaFamilia({
   };
 
   const confirmarLectura = async (novedadId: string) => {
+    activarAudio();
     setErrorLectura('');
+    if (esEjemplo) {
+      sonar('acierto');
+      alMarcarLeida(novedadId);
+      return;
+    }
     setMarcandoId(novedadId);
     try {
       const nube = await import('../nube');
       await nube.marcarNovedadLeida(novedadId, estudianteId);
+      sonar('acierto');
       alMarcarLeida(novedadId);
     } catch {
+      sonar('intenta');
       setErrorLectura('No se pudo guardar la confirmación de lectura, así que revise su conexión e intente de nuevo.');
     } finally {
       setMarcandoId(null);
@@ -301,7 +331,7 @@ function MiDiaFamilia({
           </p>
         )}
 
-        {!sinTarjeta && datos && (
+        {datos && (
           <button
             type="button"
             className="fmidia__goma-voz"
@@ -314,13 +344,13 @@ function MiDiaFamilia({
         )}
       </div>
 
-      {sinTarjeta ? (
+      {sinTarjeta && !esEjemplo ? (
         <div className="fmidia__tarjeta">
           <p>
             Para ver el uniforme del día, las horas de entrada y salida, los temas de clase y las novedades del docente, primero ingrese con la tarjeta escolar del niño desde la pantalla de inicio.
           </p>
         </div>
-      ) : !hayNube ? (
+      ) : !hayNube && !esEjemplo ? (
         <div className="fmidia__tarjeta">
           <p>
             Esta copia de la plataforma no está conectada al colegio, así que por ahora Mi día no tiene horario ni novedades activas.
@@ -335,7 +365,15 @@ function MiDiaFamilia({
           <p className="fbuzon__error" role="alert">
             {error}
           </p>
-          <button type="button" className="fbuzon__accion" onClick={alReintentar}>
+          <button
+            type="button"
+            className="fbuzon__accion"
+            onClick={() => {
+              activarAudio();
+              sonar('toque');
+              alReintentar();
+            }}
+          >
             Volver a intentar
           </button>
         </div>
@@ -361,7 +399,11 @@ function MiDiaFamilia({
                       type="button"
                       className="fmidia__dia-btn"
                       aria-pressed={diaElegido === d.dia}
-                      onClick={() => setDiaElegido(d.dia)}
+                      onClick={() => {
+                        activarAudio();
+                        sonar('toque');
+                        setDiaElegido(d.dia);
+                      }}
                     >
                       <span>{d.corto}</span>
                     </button>
@@ -468,6 +510,7 @@ function BuzonFamilia({
   estudianteId,
   idiomaVoz,
   sinTarjeta,
+  esEjemplo,
   cargando,
   datos,
   error,
@@ -476,6 +519,7 @@ function BuzonFamilia({
   estudianteId: string;
   idiomaVoz: string;
   sinTarjeta: boolean;
+  esEjemplo: boolean;
   cargando: boolean;
   datos: DatosMiDiaFamilia | null | undefined;
   error: string;
@@ -510,19 +554,46 @@ function BuzonFamilia({
   );
 
   const abrirFormConConsulta = () => {
+    activarAudio();
+    sonar('toque');
     if (!mensaje.trim() && consulta.trim()) setMensaje(consulta.trim());
     setMostrarForm(true);
   };
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault();
+    activarAudio();
     const limpio = mensaje.trim();
     if (!limpio) {
+      sonar('intenta');
       setErrorEnvio('Escriba primero su mensaje para el docente.');
       return;
     }
     setErrorEnvio('');
     setAvisoEnvio(null);
+    if (esEjemplo) {
+      sonar('acierto');
+      const respuestaAuto = horarioEstado.fueraHorario ? horarioEstado.mensajeAuto : null;
+      const mensajeLocal: MensajeBuzon = {
+        id: `demo-buzon-${Date.now()}`,
+        mensaje: limpio,
+        estado: 'pendiente',
+        fuera_horario: horarioEstado.fueraHorario,
+        respuesta_automatica: respuestaAuto,
+        respuesta: null,
+        creado: new Date().toISOString(),
+        respondido_en: null,
+      };
+      alNuevoMensaje(mensajeLocal);
+      setMensaje('');
+      setConsulta('');
+      setAvisoEnvio(
+        mensajeLocal.fuera_horario && respuestaAuto
+          ? { texto: respuestaAuto, auto: true }
+          : { texto: 'Su mensaje de ejemplo quedó guardado en esta vista previa del canal privado con el docente.' },
+      );
+      return;
+    }
     setEnviando(true);
     try {
       const nube = await import('../nube');
@@ -534,6 +605,7 @@ function BuzonFamilia({
         fuera_horario: creado.fuera_horario || horarioEstado.fueraHorario,
         respuesta_automatica: respuestaAuto,
       };
+      sonar('acierto');
       alNuevoMensaje(mensajeFinal);
       setMensaje('');
       setConsulta('');
@@ -543,13 +615,14 @@ function BuzonFamilia({
           : { texto: 'Su mensaje ya llegó a la bandeja privada del docente, quien le responderá dentro de la jornada escolar.' },
       );
     } catch {
+      sonar('intenta');
       setErrorEnvio('No pudimos enviar su mensaje en este momento, así que revise la conexión e intente de nuevo.');
     } finally {
       setEnviando(false);
     }
   };
 
-  const puedeEscribir = !sinTarjeta && hayNube && Boolean(datos);
+  const puedeEscribir = (esEjemplo || (!sinTarjeta && hayNube)) && Boolean(datos);
 
   return (
     <section className="fmidia" aria-label="Buzón de familias">
@@ -586,7 +659,11 @@ function BuzonFamilia({
                     <button
                       type="button"
                       className="fbuzon__accion fbuzon__accion--claro"
-                      onClick={() => decir(`${p.pregunta} ${p.respuesta}`, idiomaVoz || 'es-CO')}
+                      onClick={() => {
+                        activarAudio();
+                        sonar('toque');
+                        decir(`${p.pregunta} ${p.respuesta}`, idiomaVoz || 'es-CO');
+                      }}
                     >
                       Escuchar respuesta de Goma
                     </button>
@@ -609,7 +686,11 @@ function BuzonFamilia({
                     type="button"
                     className="fbuzon__faq-btn"
                     aria-expanded={abierta}
-                    onClick={() => setAbiertaFaq(abierta ? '' : p.id)}
+                    onClick={() => {
+                      activarAudio();
+                      sonar('toque');
+                      setAbiertaFaq(abierta ? '' : p.id);
+                    }}
                   >
                     {p.pregunta}
                   </button>
@@ -619,7 +700,11 @@ function BuzonFamilia({
                       <button
                         type="button"
                         className="fbuzon__accion fbuzon__accion--claro"
-                        onClick={() => decir(`${p.pregunta} ${p.respuesta}`, idiomaVoz || 'es-CO')}
+                        onClick={() => {
+                          activarAudio();
+                          sonar('toque');
+                          decir(`${p.pregunta} ${p.respuesta}`, idiomaVoz || 'es-CO');
+                        }}
                       >
                         Escuchar respuesta de Goma
                       </button>
@@ -645,11 +730,11 @@ function BuzonFamilia({
       {(mostrarForm || sinRespuestaGoma || avisoEnvio) && (
         <div className="fmidia__tarjeta">
           <h2>Mensaje privado al docente</h2>
-          {sinTarjeta ? (
+          {sinTarjeta && !esEjemplo ? (
             <p>
               Para enviar un mensaje privado al docente, ingrese primero con la tarjeta escolar del niño desde la pantalla de inicio.
             </p>
-          ) : !hayNube ? (
+          ) : !hayNube && !esEjemplo ? (
             <p>
               Esta copia de la plataforma no está conectada al colegio, así que el buzón privado no está activo aquí.
             </p>

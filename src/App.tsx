@@ -502,6 +502,14 @@ export function App() {
             territorio={territorio}
             base={BASE}
             onVolver={() => irA({ tipo: 'inicio' }, 'volver')}
+            onJugar={() =>
+              irA(activo === INVITADO && !hayVistaPrevia && !invitadoUsado() ? { tipo: 'escoger' } : alEntrar(activo))
+            }
+            onAbrirTarea={(tarea) => {
+              const indice = tarea.misionId ? territorio.misiones.findIndex((m) => m.id === tarea.misionId) : -1;
+              if (indice >= 0 && !sinHeroe) irA({ tipo: 'mision', indice });
+              else irA(activo === INVITADO && !hayVistaPrevia && !invitadoUsado() ? { tipo: 'escoger' } : alEntrar(activo));
+            }}
             onBorrar={() => {
               reiniciarProgreso();
               olvidarMundo();
