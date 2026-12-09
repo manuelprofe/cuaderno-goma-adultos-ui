@@ -2,7 +2,7 @@
 // Llama por RPC a las funciones de la migración 024 con la misma sesión anónima del aparato
 // que usa src/nube.ts. Si no hay nube, si el niño es invitado o si la función aún no existe
 // en Supabase, devuelve los datos de respaldo de datosEjemplo.ts sin romper ninguna vista.
-import { ahoraColombia, esFaltaMigracion } from '../horarioEscolar';
+import { ahoraColombia, DIAS_ESCOLARES, esFaltaMigracion, type DatosMiDiaFamilia, type NovedadFamilia } from '../horarioEscolar';
 import { hayNube, type TareaNino } from '../perfiles';
 import { INVITADO, type Conducta } from '../progreso';
 import { campo, ErrorCuenta, errorDe, pedir, renovarTokens, tokensDe, type Tokens } from '../supabase';
@@ -583,4 +583,202 @@ export async function enviarChat(
     }
     throw e;
   }
+}
+
+// ---------------------------------------------------------------- Mi día y Mi semana para la familia
+
+export async function miDia(
+  estudianteId: string,
+  cartillaId: string,
+): Promise<{ datos: DatosMiDiaFamilia; esEjemplo: boolean }> {
+  if (esInvitadoOSinNube(estudianteId)) {
+    return { datos: crearMiDiaEjemplo(cartillaId), esEjemplo: true };
+  }
+  try {
+    const nube = await import('../nube');
+    const res = await nube.miDiaFamilia(estudianteId);
+    if (res === null) {
+      return { datos: crearMiDiaEjemplo(cartillaId), esEjemplo: true };
+    }
+    return { datos: res, esEjemplo: false };
+  } catch (e) {
+    if (usarRespaldoPorError(e)) {
+      return { datos: crearMiDiaEjemplo(cartillaId), esEjemplo: true };
+    }
+    throw e;
+  }
+}
+
+export interface DiaSemanaBase {
+  diaSemana: number;
+  nombre: string;
+  corto: string;
+  fechaIso: string;
+  fechaCorta: string;
+  esHoy: boolean;
+  esFuturo: boolean;
+}
+
+export interface DiaSemanaFamilia extends DiaSemanaBase {
+  asistencia: RegistroAsistencia | null;
+  tareasHechas: TareaJuego[];
+  tareasPendientes: TareaJuego[];
+  novedades: NovedadFamilia[];
+}
+
+export interface ResumenSemanaFamilia {
+  hoyIso: string;
+  rangoTexto: string;
+  dias: DiaSemanaFamilia[];
+  totalAsistidos: number;
+  totalFaltados: number;
+  totalTareasHechas: number;
+  totalNovedades: number;
+  esEjemplo: boolean;
+}
+
+function sumarDiasIso(iso: string, delta: number): string {
+  const [a, m, d] = iso.slice(0, 10).split('-').map(Number);
+  const f = new Date(Date.UTC(a || 2026, (m || 1) - 1, (d || 1) + delta, 12));
+  const yy = f.getUTCFullYear();
+  const mm = String(f.getUTCMonth() + 1).padStart(2, '0');
+  const dd = String(f.getUTCDate()).padStart(2, '0');
+  return `${yy}-${mm}-${dd}`;
+}
+
+function fechaCortaSemana(iso: string): string {
+  const [a, m, d] = iso.slice(0, 10).split('-').map(Number);
+  if (!a || !m || !d) return iso;
+  const f = new Date(Date.UTC(a, m - 1, d, 12));
+  return new Intl.DateTimeFormat('es-CO', {
+    timeZone: 'America/Bogota',
+    day: 'numeric',
+    month: 'short',
+  }).format(f);
+}
+
+/** Devuelve lunes a viernes de la semana actual en Colombia. */
+export function diasSemanaActual(hoyIso = ahoraColombia().fechaIso): DiaSemanaBase[] {
+  const [a, m, d] = hoyIso.slice(0, 10).split('-').map(Number);
+  const f = new Date(Date.UTC(a || 2026, (m || 1) - 1, d || 1, 12));
+  const dow = f.getUTCDay(); // 0 = dom, 1 = lun .. 6 = sáb
+  const diaIso = dow === 0 ? 7 : dow;
+  const lunesIso = sumarDiasIso(hoyIso, -(diaIso - 1));
+
+  return DIAS_ESCOLARES.map((item, idx) => {
+    const fechaIso = sumarDiasIso(lunesIso, idx);
+    return {
+      diaSemana: item.dia,
+      nombre: item.nombre,
+      corto: item.corto,
+      fechaIso,
+      fechaCorta: fechaCortaSemana(fechaIso),
+      esHoy: fechaIso === hoyIso,
+      esFuturo: fechaIso > hoyIso,
+    };
+  });
+}
+
+function rangoSemanaTexto(dias: readonly DiaSemanaBase[]): string {
+  if (!dias.length) return '';
+  const primero = dias[0];
+  const ultimo = dias[dias.length - 1];
+  return `Del ${primero.nombre.toLowerCase()} ${primero.fechaCorta} al ${ultimo.nombre.toLowerCase()} ${ultimo.fechaCorta}`;
+}
+
+/** Reancla una fecha ISO de ejemplo (semana de 2026-12-07) a la semana visible si hoy es otra semana. */
+function adaptarFechaEjemploASemana(fechaIso: string | null | undefined, lunesIso: string): string | null {
+  if (!fechaIso) return null;
+  const soloFecha = fechaIso.slice(0, 10);
+  const baseLunes = Date.UTC(2026, 11, 7, 12); // 2026-12-07 (lunes)
+  const [a, m, d] = soloFecha.split('-').map(Number);
+  if (!a || !m || !d) return null;
+  const actual = Date.UTC(a, m - 1, d, 12);
+  const diffDias = Math.round((actual - baseLunes) / 86_400_000);
+  if (diffDias < 0 || diffDias > 4) return soloFecha;
+  return sumarDiasIso(lunesIso, diffDias);
+}
+
+export async function miSemana(
+  estudianteId: string,
+  cartillaId: string,
+  tareasReales: readonly TareaNino[] = [],
+): Promise<ResumenSemanaFamilia> {
+  const hoyIso = ahoraColombia().fechaIso;
+  const baseDias = diasSemanaActual(hoyIso);
+  const lunesIso = baseDias[0]?.fechaIso ?? hoyIso;
+  const viernesIso = baseDias[baseDias.length - 1]?.fechaIso ?? hoyIso;
+
+  const [resAsist, resTareas, resMiDia] = await Promise.all([
+    asistencia(estudianteId, lunesIso, viernesIso, 1),
+    tareasJuego(estudianteId),
+    miDia(estudianteId, cartillaId),
+  ]);
+
+  const tareas = combinarTareasEstudiante(tareasReales, resTareas.tareas);
+  const fechasSemana = new Set(baseDias.map((d) => d.fechaIso));
+  const esEjemplo = resAsist.esEjemplo || resTareas.esEjemplo || resMiDia.esEjemplo;
+
+  const hayCoincidenciaAsist = resAsist.registros.some((r) => fechasSemana.has(r.fecha.slice(0, 10)));
+  const registrosSemana =
+    resAsist.esEjemplo && !hayCoincidenciaAsist
+      ? resAsist.registros.map((r) => ({
+          ...r,
+          fecha: adaptarFechaEjemploASemana(r.fecha, lunesIso) ?? r.fecha,
+        }))
+      : resAsist.registros;
+
+  const hayCoincidenciaNov = resMiDia.datos.novedades.some((n) => fechasSemana.has(n.fecha.slice(0, 10)));
+  const novedadesSemana =
+    resMiDia.esEjemplo && !hayCoincidenciaNov
+      ? resMiDia.datos.novedades.map((n) => ({
+          ...n,
+          fecha: adaptarFechaEjemploASemana(n.fecha, lunesIso) ?? n.fecha,
+        }))
+      : resMiDia.datos.novedades;
+
+  const hayCoincidenciaTareas = tareas.some(
+    (t) =>
+      (t.hecha_en && fechasSemana.has(t.hecha_en.slice(0, 10))) ||
+      (t.hasta && fechasSemana.has(t.hasta.slice(0, 10))),
+  );
+  const tareasAjustadas =
+    resTareas.esEjemplo && !hayCoincidenciaTareas
+      ? tareas.map((t) => ({
+          ...t,
+          hasta: adaptarFechaEjemploASemana(t.hasta, lunesIso),
+          hecha_en: t.hecha_en ? adaptarFechaEjemploASemana(t.hecha_en, lunesIso) : null,
+        }))
+      : tareas;
+
+  const dias: DiaSemanaFamilia[] = baseDias.map((dia) => {
+    const reg = registrosSemana.find((r) => r.fecha.slice(0, 10) === dia.fechaIso) ?? null;
+    const tareasHechas = tareasAjustadas.filter(
+      (t) =>
+        t.hecha &&
+        (t.hecha_en?.slice(0, 10) === dia.fechaIso || (!t.hecha_en && t.hasta?.slice(0, 10) === dia.fechaIso)),
+    );
+    const tareasPendientes = tareasAjustadas.filter(
+      (t) => !t.hecha && t.hasta?.slice(0, 10) === dia.fechaIso,
+    );
+    const novedades = novedadesSemana.filter((n) => n.fecha.slice(0, 10) === dia.fechaIso);
+    return {
+      ...dia,
+      asistencia: reg,
+      tareasHechas,
+      tareasPendientes,
+      novedades,
+    };
+  });
+
+  return {
+    hoyIso,
+    rangoTexto: rangoSemanaTexto(baseDias),
+    dias,
+    totalAsistidos: dias.filter((d) => d.asistencia?.estado === 'asistio').length,
+    totalFaltados: dias.filter((d) => d.asistencia && d.asistencia.estado !== 'asistio').length,
+    totalTareasHechas: dias.reduce((acc, d) => acc + d.tareasHechas.length, 0),
+    totalNovedades: dias.reduce((acc, d) => acc + d.novedades.length, 0),
+    esEjemplo,
+  };
 }

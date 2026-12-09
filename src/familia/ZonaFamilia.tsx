@@ -1,26 +1,31 @@
 // Zona sobria de adultos ("Para la familia"): tipografía Outfit, paleta Zona Familia y verde del colegio.
-// Contiene 4 pestañas: Progreso (resumen conservado + modo doble toque para preescolares),
-// Asistencia (periodos 1 a 4 + aviso "hoy no va"), Notas (periodos 1 a 4, solo publicadas)
-// y Buzón (canal privado + chat del grupo con normas previas y confirmación "Entendido").
+// Contiene 5 pestañas: Mi semana (lunes a viernes con asistencia, tareas hechas y novedades en una sola pantalla),
+// Progreso (resumen conservado + modo doble toque para preescolares), Asistencia (periodos 1 a 4 + aviso "hoy no va"),
+// Notas (periodos 1 a 4, solo publicadas) y Buzón (canal privado + chat del grupo con normas previas y "Entendido").
 import { lazy, Suspense, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import {
   ArrowLeft,
   CalendarCheck,
+  CalendarDots,
   ChartBar,
   ChatsCircle,
   CheckCircle,
+  ClipboardText,
   EnvelopeSimple,
   GraduationCap,
   HandTap,
   Megaphone,
   PaperPlaneTilt,
   Printer,
+  SealCheck,
   ShieldCheck,
   SpeakerHigh,
   Users,
 } from '@phosphor-icons/react';
 import { activarAudio, callar, decir, sonar } from '../audio';
 import { ahoraColombia, fechaHoraCo, fechaLargaCo } from '../horarioEscolar';
+import { tareasDe } from '../perfiles';
+import { INVITADO } from '../progreso';
 import {
   aceptarNormasChat,
   asistencia as cargarAsistencia,
@@ -32,18 +37,20 @@ import {
   leerAnuncioEntendido,
   leerDobleToque,
   marcarAnuncioEntendido,
+  miSemana as cargarMiSemana,
   MOTIVOS_INASISTENCIA,
   notas as cargarNotas,
   type EstadoChatGrupo,
   type NotaPublicada,
   type ResumenAsistencia,
+  type ResumenSemanaFamilia,
 } from './datosFamilia';
 
 const VistaMiDiaBuzon = lazy(() =>
   import('./VistaMiDiaBuzon').then((m) => ({ default: m.VistaMiDiaBuzon })),
 );
 
-export type PestanaAdulto = 'progreso' | 'asistencia' | 'notas' | 'buzon';
+export type PestanaAdulto = 'semana' | 'progreso' | 'asistencia' | 'notas' | 'buzon';
 
 const PERIODOS = [1, 2, 3, 4] as const;
 
@@ -138,7 +145,17 @@ export function ZonaFamilia({
           </div>
         )}
 
-        <div className="zfamilia__pestanas" role="tablist" aria-label="Secciones para la familia">
+        <div className="zfamilia__pestanas zfamilia__pestanas--cinco" role="tablist" aria-label="Secciones para la familia">
+          <button
+            type="button"
+            role="tab"
+            className="zfamilia__pestana zfamilia__pestana--destacada"
+            aria-selected={pestana === 'semana'}
+            onClick={() => seleccionarPestana('semana')}
+          >
+            <CalendarDots size={22} weight="duotone" aria-hidden="true" />
+            <span>Mi semana</span>
+          </button>
           <button
             type="button"
             role="tab"
@@ -181,6 +198,9 @@ export function ZonaFamilia({
           </button>
         </div>
 
+        {pestana === 'semana' && (
+          <VistaMiSemana estudianteId={estudianteId} apodo={apodo} cartillaId={cartillaId} idioma={idioma} />
+        )}
         {pestana === 'progreso' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
             <section className="zfamilia__card zfamilia__preferencia" aria-label="Modo de entrada para niños pequeños">
@@ -223,6 +243,261 @@ export function ZonaFamilia({
         )}
       </main>
     </div>
+  );
+}
+
+// ---------------------------------------------------------------- Mi semana (lunes a viernes)
+
+function VistaMiSemana({
+  estudianteId,
+  apodo,
+  cartillaId,
+  idioma,
+}: {
+  estudianteId: string;
+  apodo: string;
+  cartillaId: string;
+  idioma: string;
+}) {
+  const [resumen, setResumen] = useState<ResumenSemanaFamilia | null>(null);
+  const [cargando, setCargando] = useState(true);
+  const [errorCarga, setErrorCarga] = useState('');
+
+  useEffect(() => {
+    let vivo = true;
+    setCargando(true);
+    setErrorCarga('');
+    const reales = estudianteId === INVITADO ? [] : tareasDe(estudianteId);
+    void cargarMiSemana(estudianteId, cartillaId, reales)
+      .then((res) => {
+        if (!vivo) return;
+        setResumen(res);
+        setCargando(false);
+      })
+      .catch(() => {
+        if (!vivo) return;
+        setErrorCarga(
+          'No pudimos cargar el resumen semanal en este momento, así que revise su conexión e intente de nuevo.',
+        );
+        setCargando(false);
+      });
+    return () => {
+      vivo = false;
+    };
+  }, [estudianteId, cartillaId]);
+
+  const leerSemana = () => {
+    if (!resumen) return;
+    activarAudio();
+    sonar('toque');
+    const partes: string[] = [
+      `Resumen de esta semana para ${apodo}, ${resumen.rangoTexto.toLowerCase()}.`,
+      `Asistió ${resumen.totalAsistidos} ${resumen.totalAsistidos === 1 ? 'día' : 'días'}, completó ${resumen.totalTareasHechas} ${resumen.totalTareasHechas === 1 ? 'tarea' : 'tareas'} y recibió ${resumen.totalNovedades} ${resumen.totalNovedades === 1 ? 'novedad' : 'novedades'} del docente.`,
+    ];
+    for (const d of resumen.dias) {
+      const estado = d.asistencia
+        ? d.asistencia.estado === 'asistio'
+          ? 'asistió'
+          : d.asistencia.estado === 'excusa'
+            ? 'tuvo aviso de inasistencia'
+            : 'faltó'
+        : d.esFuturo
+          ? ''
+          : 'sin registro de asistencia';
+      const detalles: string[] = [];
+      if (estado) detalles.push(estado);
+      if (d.tareasHechas.length) {
+        detalles.push(`completó ${d.tareasHechas.map((t) => t.titulo).join(' y ')}`);
+      }
+      if (d.novedades.length) {
+        detalles.push(`novedad: ${d.novedades.map((n) => n.texto).join('. ')}`);
+      }
+      if (detalles.length) partes.push(`${d.nombre}: ${detalles.join('; ')}.`);
+    }
+    decir(partes.join(' '), idioma);
+  };
+
+  return (
+    <section className="semana" aria-label="Mi semana de lunes a viernes">
+      <div className="zfamilia__card zfamilia__card--colegio">
+        <div className="nota__cabeza" style={{ flexWrap: 'wrap' }}>
+          <div>
+            <h2>Mi semana · {apodo}</h2>
+            <p className="fmidia__sub">{resumen ? resumen.rangoTexto : 'Lunes a viernes de esta semana'}</p>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <button type="button" className="zfamilia__volver" onClick={leerSemana} disabled={!resumen}>
+              <SpeakerHigh size={20} weight="duotone" aria-hidden="true" />
+              <span>Escuchar</span>
+            </button>
+            <button
+              type="button"
+              className="zfamilia__volver"
+              onClick={() => {
+                activarAudio();
+                sonar('toque');
+                window.print();
+              }}
+            >
+              <Printer size={20} weight="duotone" aria-hidden="true" />
+              <span>Imprimir</span>
+            </button>
+          </div>
+        </div>
+
+        <p>
+          Aquí puede ver en una sola pantalla cómo va la semana de {apodo}, reuniendo la asistencia, las tareas hechas y las novedades que comparte el docente de lunes a viernes.
+        </p>
+
+        {resumen && (
+          <div className="semana__kpis" aria-label="Totales de la semana">
+            <div className="semana__kpi semana__kpi--ok">
+              <span className="semana__kpi-num">{resumen.totalAsistidos}/5</span>
+              <span className="semana__kpi-txt">Días con asistencia</span>
+            </div>
+            <div className="semana__kpi semana__kpi--tareas">
+              <span className="semana__kpi-num">{resumen.totalTareasHechas}</span>
+              <span className="semana__kpi-txt">
+                {resumen.totalTareasHechas === 1 ? 'Tarea hecha' : 'Tareas hechas'}
+              </span>
+            </div>
+            <div className="semana__kpi semana__kpi--nov">
+              <span className="semana__kpi-num">{resumen.totalNovedades}</span>
+              <span className="semana__kpi-txt">
+                {resumen.totalNovedades === 1 ? 'Novedad' : 'Novedades'}
+              </span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {cargando ? (
+        <div className="zfamilia__card">
+          <p>Cargando la semana de lunes a viernes…</p>
+        </div>
+      ) : errorCarga || !resumen ? (
+        <div className="zfamilia__card">
+          <p className="fbuzon__error" role="alert">
+            {errorCarga || 'No pudimos cargar el resumen semanal.'}
+          </p>
+        </div>
+      ) : (
+        <>
+          <div className="semana__rejilla" role="list" aria-label="Días de lunes a viernes">
+            {resumen.dias.map((dia) => {
+              const estadoChip = dia.asistencia
+                ? dia.asistencia.estado === 'asistio'
+                  ? { clase: 'asistencia__chip--asistio', texto: 'Asistió' }
+                  : dia.asistencia.estado === 'excusa'
+                    ? { clase: 'asistencia__chip--excusa', texto: 'Con aviso' }
+                    : { clase: 'asistencia__chip--falto', texto: 'Faltó' }
+                : dia.esFuturo
+                  ? { clase: 'semana__chip-neutro', texto: 'Próximo' }
+                  : { clase: 'semana__chip-neutro', texto: 'Sin registro' };
+
+              const hayDetalle =
+                Boolean(dia.asistencia?.nota) ||
+                dia.tareasHechas.length > 0 ||
+                dia.tareasPendientes.length > 0 ||
+                dia.novedades.length > 0;
+
+              return (
+                <article
+                  key={dia.fechaIso}
+                  role="listitem"
+                  className={`semana__dia${dia.esHoy ? ' semana__dia--hoy' : ''}`}
+                >
+                  <header className="semana__dia-cabeza">
+                    <div className="semana__dia-titulo">
+                      <h3>{dia.nombre}</h3>
+                      <span className="semana__dia-fecha">
+                        {dia.fechaCorta}
+                        {dia.esHoy ? ' · Hoy' : ''}
+                      </span>
+                    </div>
+                    <span className={`asistencia__chip ${estadoChip.clase}`}>{estadoChip.texto}</span>
+                  </header>
+
+                  <div className="semana__dia-cuerpo">
+                    {dia.asistencia?.nota && (
+                      <p className="semana__nota-asist">{dia.asistencia.nota}</p>
+                    )}
+
+                    {dia.tareasHechas.length > 0 && (
+                      <div className="semana__bloque">
+                        <span className="semana__bloque-etiqueta semana__bloque-etiqueta--ok">
+                          <SealCheck size={16} weight="duotone" aria-hidden="true" />
+                          <span>Tareas hechas</span>
+                        </span>
+                        <ul className="semana__lista">
+                          {dia.tareasHechas.map((t) => (
+                            <li key={t.id} className="semana__item semana__item--hecha">
+                              <strong>{t.titulo}</strong>
+                              <span>{t.materia}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {dia.tareasPendientes.length > 0 && (
+                      <div className="semana__bloque">
+                        <span className="semana__bloque-etiqueta semana__bloque-etiqueta--tarea">
+                          <ClipboardText size={16} weight="duotone" aria-hidden="true" />
+                          <span>Por entregar</span>
+                        </span>
+                        <ul className="semana__lista">
+                          {dia.tareasPendientes.map((t) => (
+                            <li key={t.id} className="semana__item">
+                              <strong>{t.titulo}</strong>
+                              <span>{t.materia}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {dia.novedades.length > 0 && (
+                      <div className="semana__bloque">
+                        <span className="semana__bloque-etiqueta semana__bloque-etiqueta--nov">
+                          <Megaphone size={16} weight="duotone" aria-hidden="true" />
+                          <span>Novedades</span>
+                        </span>
+                        <ul className="semana__lista">
+                          {dia.novedades.map((n) => (
+                            <li
+                              key={n.id}
+                              className={`semana__item${n.es_cambio ? ' semana__item--cambio' : ''}`}
+                            >
+                              {n.es_cambio && <span className="semana__tag-cambio">Cambio</span>}
+                              <span>{n.texto}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {!hayDetalle && (
+                      <p className="semana__vacio">
+                        {dia.esFuturo
+                          ? 'Sin tareas ni novedades programadas para este día.'
+                          : 'Sin tareas ni novedades registradas este día.'}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {resumen.esEjemplo && (
+            <p className="zfamilia__aviso-demo">
+              Vista semanal con datos de ejemplo mientras se conecta la información del colegio; este resumen es exclusivo para la familia.
+            </p>
+          )}
+        </>
+      )}
+    </section>
   );
 }
 

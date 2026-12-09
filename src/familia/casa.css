@@ -1445,11 +1445,216 @@
   cursor: pointer;
 }
 
+.zfamilia__pestana--destacada {
+  grid-column: 1 / -1;
+}
+
 .zfamilia__pestana[aria-selected='true'] {
   background: var(--z-familia);
   border-color: var(--z-familia);
   color: #ffffff;
   box-shadow: var(--capa-1);
+}
+
+/* Mi semana para la familia (lunes a viernes en una sola pantalla) */
+.semana {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.semana__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.semana__kpi {
+  padding: 12px 10px;
+  border-radius: var(--r-tarjeta);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.semana__kpi--ok {
+  background: var(--z-colegio-suave);
+  border: 1.5px solid var(--z-colegio-borde);
+  color: var(--z-colegio);
+}
+
+.semana__kpi--tareas {
+  background: var(--m-mate-suave);
+  border: 1.5px solid rgb(29 100 184 / 0.28);
+  color: var(--m-mate);
+}
+
+.semana__kpi--nov {
+  background: var(--z-familia-suave);
+  border: 1.5px solid var(--z-familia-borde);
+  color: var(--z-familia);
+}
+
+.semana__kpi-num {
+  font: 800 24px / 1.05 var(--f-ui);
+}
+
+.semana__kpi-txt {
+  font: 600 13px / 1.2 var(--f-ui);
+}
+
+.semana__rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.semana__dia {
+  padding: 14px;
+  border-radius: var(--r-panel);
+  background: var(--superficie);
+  border: 1.5px solid var(--z-familia-borde);
+  border-top: 4px solid var(--z-familia-borde);
+  box-shadow: var(--capa-1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.semana__dia--hoy {
+  border-color: var(--z-colegio);
+  border-top-color: var(--z-colegio);
+  background: linear-gradient(180deg, #f3fbf7 0%, #ffffff 42%);
+}
+
+.semana__dia-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.semana__dia-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.semana__dia-titulo h3 {
+  margin: 0;
+  font: 700 17px / 1.15 var(--f-ui);
+  color: var(--texto);
+}
+
+.semana__dia--hoy .semana__dia-titulo h3 {
+  color: var(--z-colegio);
+}
+
+.semana__dia-fecha {
+  font: 500 13px / 1.2 var(--f-ui);
+  color: var(--texto-3);
+}
+
+.semana__chip-neutro {
+  background: var(--hundido);
+  color: var(--texto-3);
+}
+
+.semana__dia-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.semana__nota-asist {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  font: 500 13.5px / 1.35 var(--f-ui);
+  color: var(--texto-2);
+}
+
+.semana__bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.semana__bloque-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 700 13px / 1.2 var(--f-ui);
+}
+
+.semana__bloque-etiqueta--ok {
+  color: var(--z-colegio);
+}
+
+.semana__bloque-etiqueta--tarea {
+  color: var(--m-mate);
+}
+
+.semana__bloque-etiqueta--nov {
+  color: var(--z-familia);
+}
+
+.semana__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.semana__item {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font: 500 13.5px / 1.35 var(--f-ui);
+  color: var(--texto-2);
+  overflow-wrap: anywhere;
+}
+
+.semana__item strong {
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.semana__item--hecha {
+  background: var(--z-colegio-suave);
+  border-color: var(--z-colegio-borde);
+}
+
+.semana__item--cambio {
+  background: var(--alerta-suave);
+  border-color: var(--alerta);
+  color: var(--alerta-texto);
+}
+
+.semana__tag-cambio {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--alerta);
+  color: #ffffff;
+  font: 700 11.5px / 1.2 var(--f-ui);
+}
+
+.semana__vacio {
+  margin: 0;
+  font: 500 13.5px / 1.35 var(--f-ui);
+  color: var(--texto-3);
 }
 
 /* Tarjetas adultas reutilizables */
@@ -1967,6 +2172,19 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  .zfamilia__pestanas--cinco {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .zfamilia__pestana--destacada {
+    grid-column: auto;
+  }
+
+  .semana__rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
   .zfamilia__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
@@ -1985,6 +2203,11 @@
 
   .asistencia__motivos {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .semana__rejilla {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
   }
 }
 

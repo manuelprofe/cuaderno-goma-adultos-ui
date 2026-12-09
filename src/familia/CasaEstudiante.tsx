@@ -848,7 +848,7 @@ export function CasaEstudiante({
                   <span className="casa__puerta-familia-textos">
                     <span className="casa__puerta-familia-titulo">Para la familia</span>
                     <span className="casa__puerta-familia-sub">
-                      Progreso, asistencia, notas y buzón · Mantenga presionado
+                      Mi semana, progreso, asistencia, notas y buzón · Mantenga presionado
                     </span>
                   </span>
                 </span>
