@@ -1,12 +1,14 @@
 // Portada de un aparato nuevo: los mapas de los cuatro periodos pasan despacio al fondo, Goma
 // saluda y hay tres puertas visibles: "Soy estudiante", "Soy profe" y "Soy familia" (con reto de
 // adulto antes de abrir datos). Sin movimiento si el aparato pide menos movimiento (portada.css).
+import { useState } from 'react';
 import '@fontsource/outfit/latin-400.css';
 import '@fontsource/outfit/latin-600.css';
 import '@fontsource/outfit/latin-700.css';
 import '@fontsource/outfit/latin-800.css';
-import { Buildings, CaretRight, Chalkboard, House, LockSimple } from '@phosphor-icons/react';
+import { Basketball, Buildings, CaretRight, Chalkboard, House, LockSimple } from '@phosphor-icons/react';
 import { activarAudio } from '../audio';
+import { dibujo } from '../marca';
 import { iconoPelota } from '../pelotas';
 import type { Paquete } from './comun';
 import './portada.css';
@@ -22,20 +24,50 @@ export function Portada({
   onAdulto: () => void;
   onFamilia: () => void;
 }) {
+  const [sinPelotaImg, setSinPelotaImg] = useState(false);
+  const [gomaSrc, setGomaSrc] = useState(paquete.base + paquete.lumi);
+  const [sinGomaImg, setSinGomaImg] = useState(false);
+
   return (
     <main className="portada">
       {/* Al fondo pasan despacio los mapas de los cuatro periodos: barrio, valle, bosque y páramo. */}
       <div className="portada__fondo" aria-hidden="true">
         <div className="portada__cinta">
           {[1, 2, 3, 4, 1, 2, 3, 4].map((n, i) => (
-            <img key={i} src={`/portada/mapa-${n}.webp`} alt="" width="540" height="675" decoding="async" draggable={false} onLoad={(e) => e.currentTarget.classList.add('es-lista')} />
+            <img
+              key={i}
+              src={`/portada/mapa-${n}.webp`}
+              alt=""
+              width="540"
+              height="675"
+              decoding="async"
+              draggable={false}
+              onLoad={(e) => e.currentTarget.classList.add('es-lista')}
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
           ))}
         </div>
         <div className="portada__velo" />
       </div>
 
       <div className="portada__contenido">
-        <img className="portada__goma" src={paquete.base + paquete.lumi} alt="" width="280" height="263" draggable={false} />
+        {!sinGomaImg && (
+          <img
+            className="portada__goma"
+            src={gomaSrc}
+            alt=""
+            width="280"
+            height="263"
+            draggable={false}
+            onError={() => {
+              const respaldo = dibujo('goma-saludar');
+              if (gomaSrc !== respaldo) setGomaSrc(respaldo);
+              else setSinGomaImg(true);
+            }}
+          />
+        )}
         <h1 className="portada__titulo">{paquete.titulo}</h1>
         <p className="portada__lema">Cartillas vivas de matemáticas, español e inglés, de transición a quinto.</p>
 
@@ -48,12 +80,23 @@ export function Portada({
               onEstudiante();
             }}
           >
-            <span className="rol-card__ico">
-              <img src={iconoPelota('futbol')} alt="" width="44" height="44" draggable={false} />
+            <span className="rol-card__ico" aria-hidden="true">
+              {sinPelotaImg ? (
+                <Basketball size={30} weight="duotone" />
+              ) : (
+                <img
+                  src={iconoPelota('futbol')}
+                  alt=""
+                  width="44"
+                  height="44"
+                  draggable={false}
+                  onError={() => setSinPelotaImg(true)}
+                />
+              )}
             </span>
             <span className="rol-card__txt">
               <span className="rol-card__titulo">Soy estudiante</span>
-              <span className="rol-card__sub">Juega con tu pelota en el mapa y gana calcomanías</span>
+              <span className="rol-card__sub">Tu casa: juegos, tareas y logros</span>
             </span>
             <span className="rol-card__flecha" aria-hidden="true">
               <CaretRight size={20} weight="bold" />

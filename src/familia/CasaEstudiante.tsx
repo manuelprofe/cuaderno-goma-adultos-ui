@@ -13,12 +13,15 @@ import {
   GameController,
   LockSimple,
   Medal,
+  SealCheck,
   SpeakerHigh,
   SpeakerSlash,
+  X,
 } from '@phosphor-icons/react';
 import { activarAudio, callar, decir, fijarSilencio, sonar, sonarBum, useSilencio } from '../audio';
 import { BotonSostenido } from '../BotonSostenido';
 import { olvidarMundo } from '../estadoMundo';
+import { dibujo } from '../marca';
 import { Pelota } from '../Pelota';
 import { infoPelota, pelotaDe } from '../pelotas';
 import { invitadoUsado, tareasDe, usePerfiles } from '../perfiles';
@@ -28,9 +31,18 @@ import {
   CALCOMANIAS_EJEMPLO,
   CAPITULOS_VIDEO_EJEMPLO,
   crearMiDiaEjemplo,
-  obtenerTareasEjemplo,
+  guardarResultadoTarea,
+  leerDobleToque,
+  tareasJuego,
   type TareaJuego,
-} from './datosEjemplo';
+} from './datosFamilia';
+import {
+  abrirJuegoPrincipal,
+  gradoDeCartilla,
+  leerYLimpiarTareaHecha,
+  TEXTO_JUEGOS_CERRADOS,
+  TITULO_JUEGOS_CERRADOS,
+} from './puenteJuegos';
 
 const VistaTareas = lazy(() => import('./VistaTareas').then((m) => ({ default: m.VistaTareas })));
 const VistaLogros = lazy(() => import('./VistaLogros').then((m) => ({ default: m.VistaLogros })));
@@ -42,6 +54,7 @@ const VistaMiDiaBuzon = lazy(() =>
 );
 
 type SeccionNino = 'inicio' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'videos';
+type TarjetaClave = 'jugar' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'videos';
 
 const MS_PUERTA_FAMILIA = 2200;
 
@@ -50,7 +63,7 @@ export interface PropsCasaEstudiante {
   territorio: Territorio;
   onVolver: () => void;
   onJugar: () => void;
-  onAbrirTarea: (tarea: { id: string; motor: string; items: string[]; misionId?: string }) => void;
+  onAbrirMision: (misionId: string, tareaId: string) => void;
   onAbrirFamilia: () => void;
 }
 
@@ -59,7 +72,7 @@ export function CasaEstudiante({
   territorio,
   onVolver,
   onJugar,
-  onAbrirTarea,
+  onAbrirMision,
   onAbrirFamilia,
 }: PropsCasaEstudiante) {
   const progreso = useProgreso();
@@ -69,9 +82,69 @@ export function CasaEstudiante({
   const [seccion, setSeccion] = useState<SeccionNino>('inicio');
   const [pistaFamilia, setPistaFamilia] = useState(false);
   const [rebote, setRebote] = useState(0);
+  const [pelotaSinImagen, setPelotaSinImagen] = useState(false);
+  const [dobleToque, setDobleToque] = useState(() => leerDobleToque());
+  const [seleccionada, setSeleccionada] = useState<TarjetaClave | null>(null);
+  const [avisoJuegosCerrados, setAvisoJuegosCerrados] = useState(false);
+  const [tareaCelebrada, setTareaCelebrada] = useState<{ id: string; titulo: string } | null>(null);
+  const [tareasAdaptador, setTareasAdaptador] = useState<TareaJuego[]>([]);
+  const [versionTareas, setVersionTareas] = useState(0);
 
   const idioma = cartilla.idiomaHistoria || 'es-CO';
   useEffect(() => callar, [seccion]);
+
+  // Refresca el modo de doble toque al volver de "Para la familia" o enfocar la ventana.
+  useEffect(() => {
+    const actualizar = () => setDobleToque(leerDobleToque());
+    actualizar();
+    window.addEventListener('focus', actualizar);
+    return () => window.removeEventListener('focus', actualizar);
+  }, []);
+
+  const disenoPelota = pelotaDe(progreso.pelota);
+  useEffect(() => {
+    setPelotaSinImagen(false);
+  }, [disenoPelota]);
+
+  // Carga tareas desde el adaptador (024 o respaldo de ejemplo).
+  useEffect(() => {
+    let vivo = true;
+    void tareasJuego(activo).then((res) => {
+      if (vivo) setTareasAdaptador(res.tareas);
+    });
+    return () => {
+      vivo = false;
+    };
+  }, [activo, versionTareas]);
+
+  // Regreso del juego con ?tarea-hecha=<id>: suena fiesta, Goma celebra, muestra sello y limpia la URL.
+  useEffect(() => {
+    const idHecha = leerYLimpiarTareaHecha();
+    if (!idHecha) return;
+    let vivo = true;
+    void guardarResultadoTarea(activo, idHecha, 1, 1)
+      .catch(() => undefined)
+      .then(() => tareasJuego(activo))
+      .then((res) => {
+        if (!vivo) return;
+        setTareasAdaptador(res.tareas);
+        const encontrada = res.tareas.find((t) => t.id === idHecha);
+        const titulo = encontrada?.titulo ?? 'tu tarea';
+        setTareaCelebrada({ id: idHecha, titulo });
+        activarAudio();
+        sonar('fiesta');
+        decir(
+          encontrada
+            ? `¡Muy bien! La tarea ${encontrada.titulo} quedó hecha y ya tiene su sello.`
+            : '¡Muy bien! Tu tarea quedó hecha y ya tiene su sello.',
+          idioma,
+        );
+      });
+    return () => {
+      vivo = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activo]);
 
   const ninos = useMemo(
     () => [
@@ -85,13 +158,14 @@ export function CasaEstudiante({
 
   const ninoActual = ninos.find((n) => n.id === activo) ?? ninos[0];
   const apodo = ninoActual && ninoActual.id !== INVITADO ? ninoActual.apodo : '';
-  const disenoPelota = pelotaDe(progreso.pelota);
 
   const tareasReales = activo === INVITADO ? [] : tareasDe(activo);
   const pendientesCount = useMemo(() => {
-    const demoPendientes = obtenerTareasEjemplo().filter((t) => !t.hecha).length;
-    return tareasReales.length ? tareasReales.length + demoPendientes : demoPendientes;
-  }, [tareasReales]);
+    const idsReales = new Set(tareasReales.map((t) => t.id));
+    const realesPendientes = tareasReales.filter((t) => !t.hecha).length;
+    const adaptadorPendientes = tareasAdaptador.filter((t) => !t.hecha && !idsReales.has(t.id)).length;
+    return realesPendientes + adaptadorPendientes;
+  }, [tareasReales, tareasAdaptador]);
 
   const totalCalcomanias = useMemo(() => {
     if (progreso.registro.length > 0) return progreso.estrellas;
@@ -103,6 +177,7 @@ export function CasaEstudiante({
   const cambiarNino = (id: string) => {
     activarAudio();
     sonar('toque');
+    setSeleccionada(null);
     if (id === perfilActivo()) return;
     usarPerfil(id);
     olvidarMundo();
@@ -110,19 +185,52 @@ export function CasaEstudiante({
     decir(nombre && id !== INVITADO ? `Hola, ${nombre}.` : 'Modo sin tarjeta.', idioma);
   };
 
-  const abrirSeccion = (destino: SeccionNino, nombreVoz: string, efecto: 'toque' | 'estrella' = 'toque') => {
+  /** Ejecuta una tarjeta respetando el modo opcional "toco para oír, vuelvo a tocar para entrar". */
+  const manejarTarjeta = (
+    clave: TarjetaClave,
+    nombreVoz: string,
+    accion: () => void,
+    efecto: 'toque' | 'estrella' | 'fiesta' = 'toque',
+  ) => {
     activarAudio();
+    if (dobleToque && seleccionada !== clave) {
+      sonar('toque');
+      setSeleccionada(clave);
+      decir(`${nombreVoz}. Toca otra vez para entrar.`, idioma);
+      return;
+    }
+    setSeleccionada(null);
     sonar(efecto);
     decir(nombreVoz, idioma);
-    setSeccion(destino);
+    accion();
+  };
+
+  const abrirJugar = () => {
+    abrirJuegoPrincipal(
+      {
+        id: activo,
+        cartillaId: cartilla.id,
+        grado: gradoDeCartilla(cartilla.id, cartilla.grado),
+      },
+      {
+        onJuegoLocal: onJugar,
+        onCerrado: () => {
+          setAvisoJuegosCerrados(true);
+          sonar('toque');
+          decir(`${TITULO_JUEGOS_CERRADOS}. ${TEXTO_JUEGOS_CERRADOS}`, idioma);
+        },
+      },
+    );
   };
 
   const volverInicio = () => {
     activarAudio();
     callar();
     sonar('toque');
+    setSeleccionada(null);
     if (seccion !== 'inicio') {
       setSeccion('inicio');
+      setVersionTareas((v) => v + 1);
       decir('Mi casa', idioma);
     } else {
       onVolver();
@@ -147,15 +255,6 @@ export function CasaEstudiante({
       ? `¡Hola, ${apodo}! Soy tu pelota de ${infoPelota(disenoPelota).nombre}. Toca una tarjeta para empezar.`
       : `¡Hola! Soy tu pelota de ${infoPelota(disenoPelota).nombre}. Toca una tarjeta para empezar.`;
     decir(saludo, idioma);
-  };
-
-  const lanzarTarea = (tarea: TareaJuego) => {
-    onAbrirTarea({
-      id: tarea.id,
-      motor: tarea.contenido.motor,
-      items: tarea.contenido.items,
-      misionId: tarea.mision_id ?? undefined,
-    });
   };
 
   const tituloBarra =
@@ -210,6 +309,117 @@ export function CasaEstudiante({
       <main className="casa__cuerpo">
         {seccion === 'inicio' && (
           <>
+            {/* Aviso de celebración cuando el niño regresa de una tarea hecha (?tarea-hecha=<id>) */}
+            {tareaCelebrada && (
+              <section className="casa__aviso-goma casa__aviso-goma--fiesta" role="status" aria-live="polite">
+                <img
+                  className="casa__aviso-goma-img"
+                  src={dibujo('goma-celebrar')}
+                  alt=""
+                  width="64"
+                  height="74"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+                <div className="casa__aviso-goma-txt">
+                  <span className="casa__sello-celebracion">
+                    <SealCheck size={20} weight="duotone" aria-hidden="true" />
+                    <span>¡Tarea hecha!</span>
+                  </span>
+                  <strong>¡Muy bien! La tarea quedó hecha y ya tiene su sello.</strong>
+                  <p>
+                    Completaste «{tareaCelebrada.titulo}». Puedes abrir Tareas para ver su sello verde o seguir explorando tu casa.
+                  </p>
+                  <div className="casa__aviso-acciones">
+                    <button
+                      type="button"
+                      className="btn-nino-principal"
+                      onClick={() => {
+                        activarAudio();
+                        sonar('fiesta');
+                        decir(`¡Muy bien! La tarea ${tareaCelebrada.titulo} quedó hecha y ya tiene su sello.`, idioma);
+                      }}
+                    >
+                      <SpeakerHigh size={20} weight="duotone" aria-hidden="true" />
+                      <span>Escuchar a Goma</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-nino-suave"
+                      onClick={() => {
+                        activarAudio();
+                        sonar('toque');
+                        setSeccion('tareas');
+                        decir('Tareas', idioma);
+                      }}
+                    >
+                      <span>Ver mis tareas</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="casa__btn-icono"
+                      aria-label="Cerrar aviso de tarea hecha"
+                      onClick={() => {
+                        activarAudio();
+                        sonar('toque');
+                        setTareaCelebrada(null);
+                      }}
+                    >
+                      <X size={20} weight="bold" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* Aviso con Goma cuando los juegos están cerrados (JUEGOS_PUBLICOS = false y sin ?vista-previa=1) */}
+            {avisoJuegosCerrados && (
+              <section className="casa__aviso-goma" role="status" aria-live="polite">
+                <img
+                  className="casa__aviso-goma-img"
+                  src={dibujo('goma-saludar')}
+                  alt=""
+                  width="64"
+                  height="82"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+                <div className="casa__aviso-goma-txt">
+                  <strong>{TITULO_JUEGOS_CERRADOS}</strong>
+                  <p>{TEXTO_JUEGOS_CERRADOS}</p>
+                  <div className="casa__aviso-acciones">
+                    <button
+                      type="button"
+                      className="btn-nino-suave"
+                      onClick={() => {
+                        activarAudio();
+                        sonar('toque');
+                        decir(`${TITULO_JUEGOS_CERRADOS}. ${TEXTO_JUEGOS_CERRADOS}`, idioma);
+                      }}
+                    >
+                      <SpeakerHigh size={20} weight="duotone" aria-hidden="true" />
+                      <span>Escuchar</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="casa__btn-icono"
+                      aria-label="Cerrar aviso"
+                      onClick={() => {
+                        activarAudio();
+                        sonar('toque');
+                        setAvisoJuegosCerrados(false);
+                      }}
+                    >
+                      <X size={20} weight="bold" aria-hidden="true" />
+                      <span>Entendido</span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+            )}
+
             {/* Saludo con la pelota del niño (sin accesorios) rebotando arriba */}
             <section className="casa__saludo" aria-label="Saludo de bienvenida">
               <button
@@ -218,8 +428,11 @@ export function CasaEstudiante({
                 aria-label="Toca tu pelota para escuchar su saludo"
                 onClick={saludarConPelota}
               >
-                <span className="casa__pelota-respaldo" aria-hidden="true">
-                  <Basketball size={52} weight="duotone" />
+                <span
+                  className={`casa__pelota-respaldo${pelotaSinImagen ? ' casa__pelota-respaldo--visible' : ''}`}
+                  aria-hidden="true"
+                >
+                  <Basketball size={54} weight="duotone" />
                 </span>
                 <Pelota
                   key={`${disenoPelota}-${rebote}`}
@@ -228,11 +441,16 @@ export function CasaEstudiante({
                   rebotando
                   sonido={false}
                   mostrarEstela={false}
+                  onErrorImagen={() => setPelotaSinImagen(true)}
                 />
               </button>
               <div className="casa__saludo-txt">
                 <h2 className="casa__saludo-titulo">{apodo ? `¡Hola, ${apodo}!` : '¡Hola!'}</h2>
-                <p className="casa__saludo-sub">Toca tu pelota o elige una tarjeta para escucharla.</p>
+                <p className="casa__saludo-sub">
+                  {dobleToque
+                    ? 'Toca una tarjeta para oír su nombre y vuelve a tocarla para entrar.'
+                    : 'Toca tu pelota o elige una tarjeta para escucharla.'}
+                </p>
                 {ninos.length > 1 && (
                   <div className="casa__perfiles" role="group" aria-label="Cambiar de niño">
                     {ninos.map((n) => (
@@ -255,14 +473,10 @@ export function CasaEstudiante({
             <section className="casa__rejilla" aria-label="Tarjetas del estudiante">
               <button
                 type="button"
-                className="casa__tarjeta casa__tarjeta--jugar"
-                onClick={() => {
-                  activarAudio();
-                  sonar('fiesta');
-                  decir('Jugar', idioma);
-                  onJugar();
-                }}
+                className={`casa__tarjeta casa__tarjeta--jugar${seleccionada === 'jugar' ? ' casa__tarjeta--seleccionada' : ''}`}
+                onClick={() => manejarTarjeta('jugar', 'Jugar', abrirJugar, 'fiesta')}
               >
+                {seleccionada === 'jugar' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
                 <span className="casa__tarjeta-ico" aria-hidden="true">
                   <GameController size={48} weight="duotone" />
                 </span>
@@ -271,14 +485,22 @@ export function CasaEstudiante({
 
               <button
                 type="button"
-                className="casa__tarjeta casa__tarjeta--tareas"
-                onClick={() => abrirSeccion('tareas', 'Tareas')}
+                className={`casa__tarjeta casa__tarjeta--tareas${seleccionada === 'tareas' ? ' casa__tarjeta--seleccionada' : ''}`}
+                onClick={() => manejarTarjeta('tareas', 'Tareas', () => setSeccion('tareas'))}
               >
-                {pendientesCount > 0 && (
-                  <span className="casa__tarjeta-sello" aria-label={`${pendientesCount} pendientes`}>
-                    {pendientesCount}
+                {tareaCelebrada ? (
+                  <span className="casa__tarjeta-sello casa__tarjeta-sello--hecha" aria-label="Tarea hecha">
+                    <SealCheck size={16} weight="duotone" aria-hidden="true" />
+                    <span>Hecha</span>
                   </span>
+                ) : (
+                  pendientesCount > 0 && (
+                    <span className="casa__tarjeta-sello" aria-label={`${pendientesCount} pendientes`}>
+                      {pendientesCount}
+                    </span>
+                  )
                 )}
+                {seleccionada === 'tareas' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
                 <span className="casa__tarjeta-ico" aria-hidden="true">
                   <ClipboardText size={48} weight="duotone" />
                 </span>
@@ -287,12 +509,13 @@ export function CasaEstudiante({
 
               <button
                 type="button"
-                className="casa__tarjeta casa__tarjeta--logros"
-                onClick={() => abrirSeccion('logros', 'Mis logros', 'estrella')}
+                className={`casa__tarjeta casa__tarjeta--logros${seleccionada === 'logros' ? ' casa__tarjeta--seleccionada' : ''}`}
+                onClick={() => manejarTarjeta('logros', 'Mis logros', () => setSeccion('logros'), 'estrella')}
               >
                 <span className="casa__tarjeta-sello" aria-label={`${totalCalcomanias} calcomanías`}>
                   {totalCalcomanias}
                 </span>
+                {seleccionada === 'logros' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
                 <span className="casa__tarjeta-ico" aria-hidden="true">
                   <Medal size={48} weight="duotone" />
                 </span>
@@ -301,9 +524,10 @@ export function CasaEstudiante({
 
               <button
                 type="button"
-                className="casa__tarjeta casa__tarjeta--midia"
-                onClick={() => abrirSeccion('mi-dia', 'Mi día')}
+                className={`casa__tarjeta casa__tarjeta--midia${seleccionada === 'mi-dia' ? ' casa__tarjeta--seleccionada' : ''}`}
+                onClick={() => manejarTarjeta('mi-dia', 'Mi día', () => setSeccion('mi-dia'))}
               >
+                {seleccionada === 'mi-dia' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
                 <span className="casa__tarjeta-ico" aria-hidden="true">
                   <CalendarDots size={48} weight="duotone" />
                 </span>
@@ -312,9 +536,10 @@ export function CasaEstudiante({
 
               <button
                 type="button"
-                className="casa__tarjeta casa__tarjeta--aprendo"
-                onClick={() => abrirSeccion('aprendo', 'Lo que aprendo')}
+                className={`casa__tarjeta casa__tarjeta--aprendo${seleccionada === 'aprendo' ? ' casa__tarjeta--seleccionada' : ''}`}
+                onClick={() => manejarTarjeta('aprendo', 'Lo que aprendo', () => setSeccion('aprendo'))}
               >
+                {seleccionada === 'aprendo' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
                 <span className="casa__tarjeta-ico" aria-hidden="true">
                   <BookOpen size={48} weight="duotone" />
                 </span>
@@ -323,15 +548,17 @@ export function CasaEstudiante({
 
               <button
                 type="button"
-                className="casa__tarjeta casa__tarjeta--videos"
+                className={`casa__tarjeta casa__tarjeta--videos${seleccionada === 'videos' ? ' casa__tarjeta--seleccionada' : ''}`}
                 onClick={() =>
-                  abrirSeccion(
+                  manejarTarjeta(
                     'videos',
                     'Videos. Muy pronto podrás ver aquí los capítulos de Goma y sus amigos.',
+                    () => setSeccion('videos'),
                   )
                 }
               >
                 <span className="casa__tarjeta-sello">Muy pronto</span>
+                {seleccionada === 'videos' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
                 <span className="casa__tarjeta-ico" aria-hidden="true">
                   <FilmStrip size={48} weight="duotone" />
                 </span>
@@ -348,6 +575,7 @@ export function CasaEstudiante({
                   activarAudio();
                   sonar('acierto');
                   setPistaFamilia(false);
+                  setSeleccionada(null);
                   onAbrirFamilia();
                 }}
                 onCorto={() => {
@@ -360,7 +588,7 @@ export function CasaEstudiante({
                   <span className="casa__puerta-familia-ico" aria-hidden="true">
                     <LockSimple size={24} weight="duotone" />
                   </span>
-                  <span>
+                  <span className="casa__puerta-familia-textos">
                     <span className="casa__puerta-familia-titulo">Para la familia</span>
                     <span className="casa__puerta-familia-sub">
                       Progreso, asistencia, notas y buzón · Mantenga presionado
@@ -377,7 +605,14 @@ export function CasaEstudiante({
 
         {seccion === 'tareas' && (
           <Suspense fallback={<p>Cargando tareas…</p>}>
-            <VistaTareas tareasReales={tareasReales} idiomaVoz={idioma} onJugarTarea={lanzarTarea} />
+            <VistaTareas
+              estudianteId={activo}
+              cartillaId={cartilla.id}
+              grado={gradoDeCartilla(cartilla.id, cartilla.grado)}
+              tareasReales={tareasReales}
+              idiomaVoz={idioma}
+              onAbrirMision={onAbrirMision}
+            />
           </Suspense>
         )}
 

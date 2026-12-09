@@ -8,6 +8,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BotonSostenido } from '../BotonSostenido';
 import { sonar } from '../audio';
+import { dibujo } from '../marca';
 import type { PerfilNino } from '../perfiles';
 import { progresoDe } from '../progreso';
 import type { DisenoPelota } from '../pelotas';
@@ -43,9 +44,9 @@ function recordarSoy(valor: 'estudiante' | 'adulto' | null) {
 // Juegos cerrados al público mientras se terminan los mapas y juegos nuevos (decisión de Manuel, 8 dic). Para
 // probarlos se abre una vez el sitio con `?vista-previa=1` (o una vista previa `?cartilla=`), que queda en el
 // aparato; `?vista-previa=0` la quita. Cuando estén listos, basta con poner JUEGOS_PUBLICOS en true.
-const JUEGOS_PUBLICOS = false;
+export const JUEGOS_PUBLICOS = false;
 const LLAVE_VISTA = 'pc_vista_previa_v1';
-function juegosAbiertos(): boolean {
+export function juegosAbiertos(): boolean {
   if (JUEGOS_PUBLICOS) return true;
   try {
     const q = new URLSearchParams(location.search);
@@ -80,6 +81,8 @@ export function Quien({ paquete, perfiles, heroeInvitado, pelotaInvitado, onPerf
   const [elegido, setElegido] = useState<string | null>(null);
   const [pista, setPista] = useState(false);
   const [preguntar, setPreguntar] = useState(() => !perfiles.length && preguntarQuien());
+  const [gomaSrc, setGomaSrc] = useState(paquete.base + paquete.lumi);
+  const [sinGomaImg, setSinGomaImg] = useState(false);
   const espera = useRef<number | undefined>(undefined);
   useEffect(() => {
     if (preguntar) return;
@@ -124,8 +127,8 @@ export function Quien({ paquete, perfiles, heroeInvitado, pelotaInvitado, onPerf
     );
   }
 
-  if (!perfiles.length && !juegosAbiertos()) {
-    const volver = () => {
+  if (!perfiles.length) {
+    const volverAPortada = () => {
       sonar('toque');
       recordarSoy(null);
       setPreguntar(true);
@@ -133,42 +136,35 @@ export function Quien({ paquete, perfiles, heroeInvitado, pelotaInvitado, onPerf
     return (
       <main className="nino nino--quien">
         <div className="nino__centro">
-          <img className="nino__lumi" src={paquete.base + paquete.lumi} alt="" width="280" height="263" draggable={false} />
-          <h1 className="nino__titulo">Los juegos se están terminando</h1>
-          <p className="nino__aviso">
-            Goma y sus amigos están pintando los mapas nuevos y armando los juegos de cada grado, y muy pronto los podrás jugar
-            con tu profe en el colegio.
-          </p>
-        </div>
-        <div className="nino__abajo">
-          <Accion icono="jugar" tipo="jugar" onClick={() => (sonar('fiesta'), onFamilia())}>
-            Entrar a mi casa
-          </Accion>
-          <Accion icono="atras" tipo="tarjeta" onClick={volver}>
-            Volver
-          </Accion>
-        </div>
-        {pie}
-      </main>
-    );
-  }
-
-  if (!perfiles.length) {
-    return (
-      <main className="nino nino--quien">
-        <div className="nino__centro">
-          <img className="nino__lumi" src={paquete.base + paquete.lumi} alt="" width="280" height="263" draggable={false} />
+          {!sinGomaImg && (
+            <img
+              className="nino__lumi"
+              src={gomaSrc}
+              alt=""
+              width="280"
+              height="263"
+              draggable={false}
+              onError={() => {
+                const respaldo = dibujo('goma-saludar');
+                if (gomaSrc !== respaldo) setGomaSrc(respaldo);
+                else setSinGomaImg(true);
+              }}
+            />
+          )}
           <h1 className="nino__titulo">{paquete.titulo}</h1>
           <Globo paquete={paquete} clave="entrada-quien" imagen={undefined} />
         </div>
         <div className="nino__abajo">
           <Accion icono="jugar" tipo="jugar" className="jugar-invitado" onClick={() => (sonar('fiesta'), onInvitado())}>
-            Jugar sin tarjeta
+            Entrar sin tarjeta
           </Accion>
           <Accion icono="tarjeta" tipo="tarjeta" onClick={onTarjeta}>
             Tengo una tarjeta
           </Accion>
         </div>
+        <button type="button" className="pie-adulto" onClick={volverAPortada}>
+          Cambiar quién entra
+        </button>
         {pie}
       </main>
     );
@@ -194,12 +190,6 @@ export function Quien({ paquete, perfiles, heroeInvitado, pelotaInvitado, onPerf
           <Icono nombre="mas" tam={28} />
         </span>
         <span>Otro niño con tarjeta</span>
-      </button>
-      <button type="button" className="accion accion--jugar accion--otro" onClick={() => (sonar('fiesta'), onFamilia())}>
-        <span className="accion__ico">
-          <Icono nombre="jugar" tam={28} />
-        </span>
-        <span>Entrar a mi casa</span>
       </button>
       {pie}
     </main>

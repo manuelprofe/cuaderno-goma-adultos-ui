@@ -1,6 +1,6 @@
 // Subvista infantil "Mis logros": pelota sin accesorios, estelas y calcomanías por conductas.
 // Sin puntajes, sin rankings y sin emojis; todo suena y se dice en voz alta al tocarlo.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Basketball,
   Hash,
@@ -24,7 +24,7 @@ import {
   type IdEstelaPelota,
 } from '../pelotas';
 import { elegirEstela, elegirPelota, useProgreso, type Conducta } from '../progreso';
-import { CALCOMANIAS_EJEMPLO } from './datosEjemplo';
+import { CALCOMANIAS_EJEMPLO } from './datosFamilia';
 
 interface Props {
   idiomaVoz: string;
@@ -55,9 +55,14 @@ function IconoEstela({ id, colores }: { id: IdEstelaPelota; colores: readonly st
 export function VistaLogros({ idiomaVoz }: Props) {
   const progreso = useProgreso();
   const [rebote, setRebote] = useState(0);
+  const [pelotaSinImagen, setPelotaSinImagen] = useState(false);
   const diseno: DisenoPelota = pelotaDe(progreso.pelota);
   const misionesHechas = Object.keys(progreso.misiones).length;
   const estelaActiva = resolverEstelaPelota(progreso.estela, misionesHechas);
+
+  useEffect(() => {
+    setPelotaSinImagen(false);
+  }, [diseno]);
 
   const usarEjemplo = progreso.registro.length === 0;
   const conteoPorConducta = (conducta: Exclude<Conducta, 'anterior'>): number => {
@@ -119,16 +124,25 @@ export function VistaLogros({ idiomaVoz }: Props) {
             decir(infoPelota(diseno).saludo, idiomaVoz || 'es-CO');
           }}
         >
-          <Pelota
-            key={`${diseno}-${estelaActiva.id}-${rebote}`}
-            diseno={diseno}
-            estela={estelaActiva.id}
-            misionesHechas={Math.max(misionesHechas, 4)}
-            tam={88}
-            rebotando
-            sonido={false}
-            mostrarEstela
-          />
+          <span className="logros__pelota-caja">
+            <span
+              className={`casa__pelota-respaldo${pelotaSinImagen ? ' casa__pelota-respaldo--visible' : ''}`}
+              aria-hidden="true"
+            >
+              <Basketball size={68} weight="duotone" />
+            </span>
+            <Pelota
+              key={`${diseno}-${estelaActiva.id}-${rebote}`}
+              diseno={diseno}
+              estela={estelaActiva.id}
+              misionesHechas={Math.max(misionesHechas, 4)}
+              tam={88}
+              rebotando
+              sonido={false}
+              mostrarEstela
+              onErrorImagen={() => setPelotaSinImagen(true)}
+            />
+          </span>
           <span style={{ fontWeight: 700, fontSize: 16 }}>Pelota de {infoPelota(diseno).nombre}</span>
         </button>
 

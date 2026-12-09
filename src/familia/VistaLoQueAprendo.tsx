@@ -6,7 +6,7 @@ import { activarAudio, decir, sonar } from '../audio';
 import { cargarPensum, porPeriodo, type Pensum } from '../pensum/datos';
 import { useProgreso } from '../progreso';
 import type { Cartilla, Territorio } from '../tipos';
-import { TEMAS_APRENDO_EJEMPLO, type TemaAprendo } from './datosEjemplo';
+import { TEMAS_APRENDO_EJEMPLO, type TemaAprendo } from './datosFamilia';
 
 interface Props {
   cartilla: Cartilla;

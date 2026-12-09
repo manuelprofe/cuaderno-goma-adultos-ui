@@ -39,10 +39,10 @@ interface Props {
   onVolver: () => void;
   /** Borra el avance del dispositivo (ya confirmado por el adulto). */
   onBorrar: () => void;
-  /** Enlaza al juego principal del niño desde la tarjeta "Jugar". */
+  /** Enlaza al juego local del niño cuando el puente decide abrir la cartilla actual. */
   onJugar?: () => void;
-  /** Enlaza a una tarea juego desde la subvista "Tareas". */
-  onAbrirTarea?: (tarea: { id: string; motor: string; items: string[]; misionId?: string }) => void;
+  /** Enlaza a una misión local cuando el puente abre una tarea con misionId. */
+  onAbrirMision?: (misionId: string, tareaId: string) => void;
 }
 
 const MAX_PRACTICAR = 3;
@@ -81,14 +81,14 @@ export function Familia(props: Props) {
 
   const apodoActual = ninos.find((n) => n.id === activo)?.apodo ?? 'Sin tarjeta';
 
-  const abrirJuego = () => {
+  const abrirJuegoLocal = () => {
     if (props.onJugar) props.onJugar();
     else navegar('/mapa');
   };
 
-  const abrirTarea = (tarea: { id: string; motor: string; items: string[]; misionId?: string }) => {
-    if (props.onAbrirTarea) props.onAbrirTarea(tarea);
-    else abrirJuego();
+  const abrirMisionLocal = (misionId: string, tareaId: string) => {
+    if (props.onAbrirMision) props.onAbrirMision(misionId, tareaId);
+    else navegar(`/mision/${encodeURIComponent(misionId)}`);
   };
 
   if (modo === 'adulto') {
@@ -113,8 +113,8 @@ export function Familia(props: Props) {
       cartilla={props.cartilla}
       territorio={props.territorio}
       onVolver={props.onVolver}
-      onJugar={abrirJuego}
-      onAbrirTarea={abrirTarea}
+      onJugar={abrirJuegoLocal}
+      onAbrirMision={abrirMisionLocal}
       onAbrirFamilia={() => setModo('adulto')}
     />
   );
@@ -244,7 +244,15 @@ function ResumenProgreso({ cartilla, territorio, base, onVolver, onBorrar }: Pro
 
   const ficha = (p: Palabra) => (
     <li key={p.en}>
-      <img src={base + p.icono} alt="" width="36" height="36" />
+      <img
+        src={base + p.icono}
+        alt=""
+        width="36"
+        height="36"
+        onError={(e) => {
+          e.currentTarget.style.display = 'none';
+        }}
+      />
       <span>
         <strong lang="en">{p.en}</strong> <small>{p.es}</small>
       </span>
@@ -412,7 +420,15 @@ function ResumenProgreso({ cartilla, territorio, base, onVolver, onBorrar }: Pro
             <ul className="familia__lista-ninos">
               {perfiles.map((p) => (
                 <li key={p.id}>
-                  <img src={imagenDe(p.avatar)} alt="" width="40" height="40" />
+                  <img
+                    src={imagenDe(p.avatar)}
+                    alt=""
+                    width="40"
+                    height="40"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
                   <span>
                     {p.apodo} <small>{p.grupo}</small>
                   </span>
@@ -503,7 +519,15 @@ function ResumenProgreso({ cartilla, territorio, base, onVolver, onBorrar }: Pro
         <div className="familia__confirmar" role="alertdialog" aria-label="Borrar el avance">
           <div>
             <p className="familia__quien">
-              <img src={imagenDe(progreso.heroe)} alt="" width="48" height="48" />
+              <img
+                src={imagenDe(progreso.heroe)}
+                alt=""
+                width="48"
+                height="48"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
               <strong>Sin tarjeta</strong>
             </p>
             <p>

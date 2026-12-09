@@ -1,7 +1,7 @@
 // Pelota animada del niño: recorre los 12 cuadros WebP del rebote con su sombra,
 // suena "bum" en cada impacto con el piso (si el sonido está encendido) y deja
 // detrás la estela elegida (números, signos, útiles del salón o chispas de colores).
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ALTURAS_PELOTA,
   CUADROS_PELOTA,
@@ -39,6 +39,8 @@ export interface PropsPelota {
   mostrarEstela?: boolean;
   /** Etiqueta accesible opcional; si no se indica, se trata como elemento decorativo. */
   etiqueta?: string;
+  /** Aviso opcional si la tira WebP no pudo cargarse (por ejemplo en una copia sin public/pelotas). */
+  onErrorImagen?: () => void;
   className?: string;
 }
 
@@ -54,12 +56,18 @@ export function Pelota({
   fps = 18,
   mostrarEstela = true,
   etiqueta,
+  onErrorImagen,
   className = '',
 }: PropsPelota) {
   const tiraRef = useRef<HTMLImageElement>(null);
   const estelaRef = useRef<HTMLDivElement>(null);
+  const [sinImagen, setSinImagen] = useState(false);
   const alto = Math.round(tam * PROPORCION_PELOTA);
   const datosEstela = resolverEstelaPelota(estela, misionesHechas, coloresEstela);
+
+  useEffect(() => {
+    setSinImagen(false);
+  }, [diseno]);
 
   // Referencia viva para leer props dentro de requestAnimationFrame sin reiniciar el bucle.
   const cfg = useRef({ sonido, direccion, fps, mostrarEstela, datosEstela, tam, alto });
@@ -159,14 +167,20 @@ export function Pelota({
         </div>
       )}
       <div className="pelota__visor">
-        <img
-          ref={tiraRef}
-          className="pelota__tira"
-          src={spritePelota(diseno)}
-          alt={etiqueta ? `Pelota de ${info.nombre}` : ''}
-          decoding="async"
-          draggable={false}
-        />
+        {!sinImagen && (
+          <img
+            ref={tiraRef}
+            className="pelota__tira"
+            src={spritePelota(diseno)}
+            alt={etiqueta ? `Pelota de ${info.nombre}` : ''}
+            decoding="async"
+            draggable={false}
+            onError={() => {
+              setSinImagen(true);
+              onErrorImagen?.();
+            }}
+          />
+        )}
       </div>
     </div>
   );

@@ -37,3 +37,7 @@ Un solo módulo que exponga las funciones que usan las vistas: `asistencia`, `av
 1. `npm.cmd run build` debe pasar.
 2. Commit en `panel-estudiante` con el mensaje "Panel del estudiante, ronda 2: puente a los juegos, regreso con sello, adaptador de datos y recomendaciones 1, 3 y 4", y `git push origin panel-estudiante`.
 3. Lista los archivos que cambiaste, con una línea por archivo.
+
+## 5. El grado no se vuelve a preguntar (aprobado por Manuel)
+
+Como el docente crea el perfil del niño dentro de un grupo, el grado ya se sabe por la cartilla del grupo, así que el niño que entra con su perfil o con tarjeta y PIN nunca ve una pregunta de grado ni de cartilla, y la pantalla de escoger grado (`escoger`) queda solo para el invitado sin tarjeta y para la vista previa. El puente a los juegos pasa también `grado=<n>` (0 = transición) en la URL del juego 3D, junto a `nino`, para que el juego cargue ese grado directamente.

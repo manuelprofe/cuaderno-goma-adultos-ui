@@ -1,0 +1,493 @@
+// Adaptador único de datos para el panel del estudiante y la familia (/familia).
+// Llama por RPC a las funciones de la migración 024 con la misma sesión anónima del aparato
+// que usa src/nube.ts. Si no hay nube, si el niño es invitado o si la función aún no existe
+// en Supabase, devuelve los datos de respaldo de datosEjemplo.ts sin romper ninguna vista.
+import { ahoraColombia, esFaltaMigracion } from '../horarioEscolar';
+import { hayNube } from '../perfiles';
+import { INVITADO } from '../progreso';
+import { campo, ErrorCuenta, errorDe, pedir, renovarTokens, tokensDe, type Tokens } from '../supabase';
+import {
+  aceptarNormasChatEjemplo,
+  agregarMensajeChatEjemplo,
+  CALCOMANIAS_EJEMPLO,
+  CAPITULOS_VIDEO_EJEMPLO,
+  crearMiDiaEjemplo,
+  etiquetaMotor,
+  marcarTareaHechaEjemplo,
+  MOTIVOS_INASISTENCIA,
+  obtenerAsistenciaEjemplo,
+  obtenerChatGrupoEjemplo,
+  obtenerNotasEjemplo,
+  obtenerTareasEjemplo,
+  registrarAvisoInasistenciaEjemplo,
+  TEMAS_APRENDO_EJEMPLO,
+  type CapituloVideoEjemplo,
+  type ContenidoTareaJuego,
+  type EstadoChatGrupo,
+  type MensajeChatGrupo,
+  type NotaPublicada,
+  type RegistroAsistencia,
+  type ResumenAsistencia,
+  type TareaJuego,
+  type TemaAprendo,
+} from './datosEjemplo';
+
+export {
+  CALCOMANIAS_EJEMPLO,
+  CAPITULOS_VIDEO_EJEMPLO,
+  crearMiDiaEjemplo,
+  etiquetaMotor,
+  MOTIVOS_INASISTENCIA,
+  TEMAS_APRENDO_EJEMPLO,
+  type CapituloVideoEjemplo,
+  type ContenidoTareaJuego,
+  type EstadoChatGrupo,
+  type MensajeChatGrupo,
+  type NotaPublicada,
+  type RegistroAsistencia,
+  type ResumenAsistencia,
+  type TareaJuego,
+  type TemaAprendo,
+};
+
+// ---------------------------------------------------------------- Preferencias locales de familia
+
+export const CLAVE_DOBLE_TOQUE = 'cuaderno.familia.dobleToque';
+const PREFIJO_ENTENDIDO = 'cuaderno.familia.entendido.';
+
+export function leerDobleToque(): boolean {
+  try {
+    return localStorage.getItem(CLAVE_DOBLE_TOQUE) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function guardarDobleToque(activo: boolean): void {
+  try {
+    if (activo) localStorage.setItem(CLAVE_DOBLE_TOQUE, '1');
+    else localStorage.removeItem(CLAVE_DOBLE_TOQUE);
+  } catch {
+    /* sin almacenamiento local */
+  }
+}
+
+export function leerAnuncioEntendido(id: string): boolean {
+  try {
+    return localStorage.getItem(PREFIJO_ENTENDIDO + id) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function marcarAnuncioEntendido(id: string): void {
+  try {
+    localStorage.setItem(PREFIJO_ENTENDIDO + id, '1');
+  } catch {
+    /* sin almacenamiento local */
+  }
+}
+
+// ---------------------------------------------------------------- Sesión RPC del aparato (mismo mecanismo de src/nube.ts)
+
+const LLAVE_APARATO = 'pc_aparato_v1';
+
+function leerSesion(): Tokens | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(LLAVE_APARATO) ?? 'null') as Tokens | null;
+    return s && typeof s.access === 'string' && typeof s.refresh === 'string' ? s : null;
+  } catch {
+    return null;
+  }
+}
+
+function guardarSesion(s: Tokens) {
+  try {
+    localStorage.setItem(LLAVE_APARATO, JSON.stringify({ access: s.access, refresh: s.refresh, vence: s.vence }));
+  } catch {
+    /* sin almacenamiento */
+  }
+}
+
+let sesion = leerSesion();
+
+async function tokenAparato(): Promise<string> {
+  if (sesion && sesion.vence - Date.now() > 60_000) return sesion.access;
+  if (sesion) {
+    const r = await renovarTokens(sesion.refresh);
+    if (r) {
+      sesion = r.tokens;
+      guardarSesion(sesion);
+      return sesion.access;
+    }
+  }
+  const r = await pedir('/auth/v1/signup', { cuerpo: { data: {} } });
+  if (!r.ok) throw new ErrorCuenta('otro', campo(r.datos, 'msg') || `HTTP ${r.status}`);
+  sesion = tokensDe(r.datos);
+  guardarSesion(sesion);
+  return sesion.access;
+}
+
+async function rpc<T>(funcion: string, args: Record<string, unknown>): Promise<T> {
+  const r = await pedir(`/rest/v1/rpc/${funcion}`, { cuerpo: args, token: await tokenAparato() });
+  if (!r.ok) throw errorDe(r);
+  return r.datos as T;
+}
+
+function usarRespaldoPorError(e: unknown): boolean {
+  if (esFaltaMigracion(e)) return true;
+  if (e instanceof ErrorCuenta && e.falla === 'sin-config') return true;
+  return false;
+}
+
+function esInvitadoOSinNube(estudianteId: string): boolean {
+  return !hayNube || !estudianteId || estudianteId === INVITADO;
+}
+
+// ---------------------------------------------------------------- Rangos de periodo (Calendario A)
+
+export function rangoFechasPeriodo(periodo: number, anio = Number(ahoraColombia().fechaIso.slice(0, 4)) || 2026): {
+  desde: string;
+  hasta: string;
+} {
+  switch (periodo) {
+    case 1:
+      return { desde: `${anio}-01-15`, hasta: `${anio}-04-10` };
+    case 2:
+      return { desde: `${anio}-04-11`, hasta: `${anio}-06-30` };
+    case 3:
+      return { desde: `${anio}-07-01`, hasta: `${anio}-09-30` };
+    case 4:
+    default:
+      return { desde: `${anio}-10-01`, hasta: `${anio}-12-31` };
+  }
+}
+
+// ---------------------------------------------------------------- Normalizadores de respuesta 024
+
+function normalizarMateria(valor: unknown): TareaJuego['materia'] {
+  const s = String(valor ?? '').toLowerCase();
+  if (s.includes('mat')) return 'Matemáticas';
+  if (s.includes('esp') || s.includes('leng')) return 'Español';
+  if (s.includes('ing')) return 'Inglés';
+  if (s.includes('art')) return 'Artística';
+  return 'Matemáticas';
+}
+
+function normalizarEstadoAsistencia(valor: unknown): RegistroAsistencia['estado'] {
+  const s = String(valor ?? '').toLowerCase();
+  if (s === 'excusa' || s === 'aviso' || s === 'justificada') return 'excusa';
+  if (s === 'falto' || s === 'ausente') return 'falto';
+  return 'asistio';
+}
+
+function normalizarAsistencia(crudo: unknown, periodo: number, hoyIso: string): ResumenAsistencia {
+  if (crudo && typeof crudo === 'object' && !Array.isArray(crudo)) {
+    const obj = crudo as Record<string, unknown>;
+    const registros = Array.isArray(obj.registros)
+      ? (obj.registros as Record<string, unknown>[]).map((r) => ({
+          fecha: String(r.fecha ?? ''),
+          estado: normalizarEstadoAsistencia(r.estado),
+          nota: r.nota ? String(r.nota) : null,
+        }))
+      : [];
+    const asistidos =
+      typeof obj.dias_asistidos === 'number'
+        ? obj.dias_asistidos
+        : registros.filter((r) => r.estado === 'asistio').length;
+    const faltados =
+      typeof obj.dias_faltados === 'number'
+        ? obj.dias_faltados
+        : registros.filter((r) => r.estado !== 'asistio').length;
+    return {
+      periodo: typeof obj.periodo === 'number' ? obj.periodo : periodo,
+      dias_asistidos: asistidos,
+      dias_faltados: faltados,
+      aviso_hoy_enviado:
+        typeof obj.aviso_hoy_enviado === 'boolean'
+          ? obj.aviso_hoy_enviado
+          : registros.some((r) => r.fecha === hoyIso && r.estado === 'excusa'),
+      registros,
+    };
+  }
+  const filas = Array.isArray(crudo) ? (crudo as Record<string, unknown>[]) : [];
+  const registros: RegistroAsistencia[] = filas.map((r) => ({
+    fecha: String(r.fecha ?? ''),
+    estado: normalizarEstadoAsistencia(r.estado),
+    nota: r.nota ? String(r.nota) : r.motivo ? String(r.motivo) : null,
+  }));
+  return {
+    periodo,
+    dias_asistidos: registros.filter((r) => r.estado === 'asistio').length,
+    dias_faltados: registros.filter((r) => r.estado !== 'asistio').length,
+    aviso_hoy_enviado: registros.some((r) => r.fecha === hoyIso && r.estado === 'excusa'),
+    registros,
+  };
+}
+
+function normalizarNotas(crudo: unknown, periodo?: number): NotaPublicada[] {
+  const filas = Array.isArray(crudo) ? (crudo as Record<string, unknown>[]) : [];
+  const lista: NotaPublicada[] = filas.map((f, idx) => {
+    const publicada = Boolean(f.publicada ?? f.valoracion !== null);
+    return {
+      id: String(f.id ?? `nota-${idx}`),
+      materia: String(f.materia ?? 'Materia'),
+      periodo: typeof f.periodo === 'number' ? f.periodo : 1,
+      publicada,
+      desempeno: publicada && f.desempeno ? (String(f.desempeno) as NotaPublicada['desempeno']) : null,
+      valoracion: publicada && typeof f.valoracion === 'number' ? f.valoracion : null,
+      comentario: publicada && f.comentario ? String(f.comentario) : null,
+      publicada_en: publicada && f.publicada_en ? String(f.publicada_en) : null,
+    };
+  });
+  return periodo ? lista.filter((n) => n.periodo === periodo) : lista;
+}
+
+function normalizarTareas(crudo: unknown): TareaJuego[] {
+  const filas = Array.isArray(crudo) ? (crudo as Record<string, unknown>[]) : [];
+  return filas.map((f, idx) => {
+    const cont = (f.contenido && typeof f.contenido === 'object' ? f.contenido : {}) as Record<string, unknown>;
+    const motor = String(cont.motor ?? f.motor ?? 'recta');
+    const items = Array.isArray(cont.items)
+      ? cont.items.map(String)
+      : Array.isArray(f.items)
+        ? f.items.map(String)
+        : [];
+    return {
+      id: String(f.id ?? `tarea-${idx}`),
+      titulo: String(f.titulo ?? f.tema ?? `Tarea ${idx + 1}`),
+      materia: normalizarMateria(f.materia ?? f.cartilla_id),
+      tema: String(f.tema ?? ''),
+      cartilla_id: String(f.cartilla_id ?? f.cartilla ?? ''),
+      mision_id: f.mision_id ? String(f.mision_id) : null,
+      contenido: { motor, items },
+      hasta: f.hasta ? String(f.hasta) : null,
+      hecha: Boolean(f.hecha),
+      hecha_en: f.hecha_en ? String(f.hecha_en) : null,
+      descripcionNino: String(
+        f.descripcion ?? 'Toca el botón verde para abrir esta tarea de tu profe y practicar jugando.',
+      ),
+    };
+  });
+}
+
+function normalizarMensajeChat(f: Record<string, unknown>, idx: number): MensajeChatGrupo {
+  const rol: 'docente' | 'familia' = f.rol === 'docente' ? 'docente' : 'familia';
+  const autor =
+    rol === 'docente'
+      ? 'El docente'
+      : f.autor_visible === 'Ustedes' || f.es_propio === true
+        ? 'Ustedes'
+        : 'Una familia';
+  return {
+    id: String(f.id ?? `chat-${idx}`),
+    rol,
+    autor_visible: autor,
+    texto: String(f.texto ?? f.mensaje ?? ''),
+    creado: String(f.creado ?? new Date().toISOString()),
+  };
+}
+
+function normalizarChat(crudo: unknown): EstadoChatGrupo {
+  if (crudo && typeof crudo === 'object' && !Array.isArray(crudo)) {
+    const obj = crudo as Record<string, unknown>;
+    const msgs = Array.isArray(obj.mensajes)
+      ? (obj.mensajes as Record<string, unknown>[]).map(normalizarMensajeChat)
+      : [];
+    return {
+      modo_anuncios: Boolean(obj.modo_anuncios),
+      normas_aceptadas: typeof obj.normas_aceptadas === 'boolean' ? obj.normas_aceptadas : undefined,
+      mensajes: msgs,
+    };
+  }
+  const filas = Array.isArray(crudo) ? (crudo as Record<string, unknown>[]) : [];
+  return {
+    modo_anuncios: false,
+    mensajes: filas.map(normalizarMensajeChat),
+  };
+}
+
+// ---------------------------------------------------------------- API pública del adaptador (migración 024)
+
+export async function asistencia(
+  estudianteId: string,
+  desde?: string,
+  hasta?: string,
+  periodo = 1,
+): Promise<ResumenAsistencia & { esEjemplo: boolean }> {
+  const hoyIso = ahoraColombia().fechaIso;
+  if (esInvitadoOSinNube(estudianteId)) {
+    return { ...obtenerAsistenciaEjemplo(hoyIso, periodo), esEjemplo: true };
+  }
+  const rango = rangoFechasPeriodo(periodo);
+  try {
+    const datos = await rpc<unknown>('asistencia_familia', {
+      p_estudiante: estudianteId,
+      p_desde: desde ?? rango.desde,
+      p_hasta: hasta ?? rango.hasta,
+    });
+    return { ...normalizarAsistencia(datos, periodo, hoyIso), esEjemplo: false };
+  } catch (e) {
+    if (usarRespaldoPorError(e)) {
+      return { ...obtenerAsistenciaEjemplo(hoyIso, periodo), esEjemplo: true };
+    }
+    throw e;
+  }
+}
+
+export async function avisarAusencia(
+  estudianteId: string,
+  fecha: string,
+  motivo: string,
+  nota = '',
+  periodo = 1,
+): Promise<ResumenAsistencia & { esEjemplo: boolean }> {
+  const motivoFinal = nota.trim() ? `${motivo}: ${nota.trim()}` : motivo;
+  if (esInvitadoOSinNube(estudianteId)) {
+    return { ...registrarAvisoInasistenciaEjemplo(fecha, motivo, nota, periodo), esEjemplo: true };
+  }
+  try {
+    await rpc<unknown>('avisar_ausencia', {
+      p_estudiante: estudianteId,
+      p_fecha: fecha,
+      p_motivo: motivoFinal,
+    });
+    return await asistencia(estudianteId, undefined, undefined, periodo);
+  } catch (e) {
+    if (usarRespaldoPorError(e)) {
+      return { ...registrarAvisoInasistenciaEjemplo(fecha, motivo, nota, periodo), esEjemplo: true };
+    }
+    throw e;
+  }
+}
+
+export async function notas(
+  estudianteId: string,
+  periodo = 1,
+): Promise<{ notas: NotaPublicada[]; esEjemplo: boolean }> {
+  if (esInvitadoOSinNube(estudianteId)) {
+    return { notas: obtenerNotasEjemplo(periodo), esEjemplo: true };
+  }
+  try {
+    const datos = await rpc<unknown>('notas_familia', {
+      p_estudiante: estudianteId,
+    });
+    return { notas: normalizarNotas(datos, periodo), esEjemplo: false };
+  } catch (e) {
+    if (usarRespaldoPorError(e)) {
+      return { notas: obtenerNotasEjemplo(periodo), esEjemplo: true };
+    }
+    throw e;
+  }
+}
+
+export async function tareasJuego(
+  estudianteId: string,
+): Promise<{ tareas: TareaJuego[]; esEjemplo: boolean }> {
+  if (esInvitadoOSinNube(estudianteId)) {
+    return { tareas: obtenerTareasEjemplo(), esEjemplo: true };
+  }
+  try {
+    const datos = await rpc<unknown>('mis_tareas_juego', {
+      p_estudiante: estudianteId,
+    });
+    return { tareas: normalizarTareas(datos), esEjemplo: false };
+  } catch (e) {
+    if (usarRespaldoPorError(e)) {
+      return { tareas: obtenerTareasEjemplo(), esEjemplo: true };
+    }
+    throw e;
+  }
+}
+
+export async function guardarResultadoTarea(
+  estudianteId: string,
+  tareaId: string,
+  aciertos: number,
+  total: number,
+): Promise<{ ok: boolean; esEjemplo: boolean }> {
+  if (esInvitadoOSinNube(estudianteId)) {
+    marcarTareaHechaEjemplo(tareaId);
+    return { ok: true, esEjemplo: true };
+  }
+  try {
+    await rpc<unknown>('guardar_resultado_tarea', {
+      p_estudiante: estudianteId,
+      p_tarea: tareaId,
+      p_aciertos: aciertos,
+      p_total: total,
+    });
+    return { ok: true, esEjemplo: false };
+  } catch (e) {
+    if (usarRespaldoPorError(e)) {
+      marcarTareaHechaEjemplo(tareaId);
+      return { ok: true, esEjemplo: true };
+    }
+    throw e;
+  }
+}
+
+export async function chat(
+  estudianteId: string,
+  antes: string | null = null,
+): Promise<EstadoChatGrupo & { esEjemplo: boolean }> {
+  if (esInvitadoOSinNube(estudianteId)) {
+    return { ...obtenerChatGrupoEjemplo(), esEjemplo: true };
+  }
+  try {
+    const datos = await rpc<unknown>('chat_familia', {
+      p_estudiante: estudianteId,
+      p_antes: antes,
+    });
+    return { ...normalizarChat(datos), esEjemplo: false };
+  } catch (e) {
+    if (usarRespaldoPorError(e)) {
+      return { ...obtenerChatGrupoEjemplo(), esEjemplo: true };
+    }
+    throw e;
+  }
+}
+
+export async function aceptarNormasChat(
+  estudianteId: string,
+): Promise<{ ok: boolean; esEjemplo: boolean }> {
+  if (esInvitadoOSinNube(estudianteId)) {
+    aceptarNormasChatEjemplo();
+    return { ok: true, esEjemplo: true };
+  }
+  try {
+    await rpc<unknown>('chat_aceptar_normas', {
+      p_estudiante: estudianteId,
+    });
+    aceptarNormasChatEjemplo();
+    return { ok: true, esEjemplo: false };
+  } catch (e) {
+    if (usarRespaldoPorError(e)) {
+      aceptarNormasChatEjemplo();
+      return { ok: true, esEjemplo: true };
+    }
+    throw e;
+  }
+}
+
+export async function enviarChat(
+  estudianteId: string,
+  mensaje: string,
+): Promise<{ estado: EstadoChatGrupo; esEjemplo: boolean }> {
+  if (esInvitadoOSinNube(estudianteId)) {
+    return { estado: agregarMensajeChatEjemplo('', mensaje), esEjemplo: true };
+  }
+  try {
+    await rpc<unknown>('chat_enviar_familia', {
+      p_estudiante: estudianteId,
+      p_mensaje: mensaje,
+    });
+    const actualizado = await chat(estudianteId, null);
+    return { estado: actualizado, esEjemplo: actualizado.esEjemplo };
+  } catch (e) {
+    if (usarRespaldoPorError(e)) {
+      return { estado: agregarMensajeChatEjemplo('', mensaje), esEjemplo: true };
+    }
+    throw e;
+  }
+}

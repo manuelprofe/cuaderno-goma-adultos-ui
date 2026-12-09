@@ -62,6 +62,7 @@ export interface MensajeChatGrupo {
 
 export interface EstadoChatGrupo {
   modo_anuncios: boolean;
+  normas_aceptadas?: boolean;
   mensajes: MensajeChatGrupo[];
 }
 
@@ -425,6 +426,7 @@ interface EstadoDemoGuardado {
   asistenciaAvisoHoy?: { fecha: string; motivo: string; nota: string };
   mensajesChatExtra?: MensajeChatGrupo[];
   tareasHechasDemo?: string[];
+  normasChatAceptadas?: boolean;
 }
 
 function leerDemo(): EstadoDemoGuardado {
@@ -451,14 +453,53 @@ export function obtenerTareasEjemplo(): TareaJuego[] {
   );
 }
 
-export function obtenerAsistenciaEjemplo(fechaHoyIso: string): ResumenAsistencia {
+export function marcarTareaHechaEjemplo(tareaId: string): TareaJuego[] {
   const demo = leerDemo();
-  const aviso = demo.asistenciaAvisoHoy?.fecha === fechaHoyIso ? demo.asistenciaAvisoHoy : null;
-  if (!aviso) return ASISTENCIA_EJEMPLO;
-  const sinHoy = ASISTENCIA_EJEMPLO.registros.filter((r) => r.fecha !== fechaHoyIso);
+  const actuales = new Set(demo.tareasHechasDemo ?? []);
+  actuales.add(tareaId);
+  guardarDemo({ ...demo, tareasHechasDemo: [...actuales] });
+  return obtenerTareasEjemplo();
+}
+
+const ASISTENCIA_POR_PERIODO: Record<number, ResumenAsistencia> = {
+  1: ASISTENCIA_EJEMPLO,
+  2: {
+    periodo: 2,
+    dias_asistidos: 14,
+    dias_faltados: 1,
+    aviso_hoy_enviado: false,
+    registros: [
+      { fecha: '2026-05-15', estado: 'asistio', nota: null },
+      { fecha: '2026-05-14', estado: 'asistio', nota: null },
+      { fecha: '2026-05-13', estado: 'excusa', nota: 'Control odontológico informado por la familia.' },
+      { fecha: '2026-05-12', estado: 'asistio', nota: null },
+    ],
+  },
+  3: {
+    periodo: 3,
+    dias_asistidos: 0,
+    dias_faltados: 0,
+    aviso_hoy_enviado: false,
+    registros: [],
+  },
+  4: {
+    periodo: 4,
+    dias_asistidos: 0,
+    dias_faltados: 0,
+    aviso_hoy_enviado: false,
+    registros: [],
+  },
+};
+
+export function obtenerAsistenciaEjemplo(fechaHoyIso: string, periodo = 1): ResumenAsistencia {
+  const base = ASISTENCIA_POR_PERIODO[periodo] ?? ASISTENCIA_EJEMPLO;
+  const demo = leerDemo();
+  const aviso = periodo === 1 && demo.asistenciaAvisoHoy?.fecha === fechaHoyIso ? demo.asistenciaAvisoHoy : null;
+  if (!aviso) return base;
+  const sinHoy = base.registros.filter((r) => r.fecha !== fechaHoyIso);
   return {
-    ...ASISTENCIA_EJEMPLO,
-    dias_faltados: ASISTENCIA_EJEMPLO.dias_faltados + 1,
+    ...base,
+    dias_faltados: base.dias_faltados + 1,
     aviso_hoy_enviado: true,
     registros: [
       {
@@ -471,18 +512,88 @@ export function obtenerAsistenciaEjemplo(fechaHoyIso: string): ResumenAsistencia
   };
 }
 
-export function registrarAvisoInasistenciaEjemplo(fechaHoyIso: string, motivo: string, nota: string): ResumenAsistencia {
+export function registrarAvisoInasistenciaEjemplo(
+  fechaHoyIso: string,
+  motivo: string,
+  nota: string,
+  periodo = 1,
+): ResumenAsistencia {
   const demo = leerDemo();
   guardarDemo({ ...demo, asistenciaAvisoHoy: { fecha: fechaHoyIso, motivo, nota } });
-  return obtenerAsistenciaEjemplo(fechaHoyIso);
+  return obtenerAsistenciaEjemplo(fechaHoyIso, periodo);
+}
+
+export function obtenerNotasEjemplo(periodo = 1): NotaPublicada[] {
+  if (periodo === 1) return [...NOTAS_EJEMPLO];
+  if (periodo === 2) {
+    return [
+      {
+        id: 'nota-p2-mate',
+        materia: 'Matemáticas',
+        periodo: 2,
+        publicada: true,
+        desempeno: 'Alto',
+        valoracion: 4.5,
+        comentario: 'Agrupa decenas con facilidad y explica paso a paso cómo cuenta objetos.',
+        publicada_en: '2026-06-12T15:00:00-05:00',
+      },
+      {
+        id: 'nota-p2-espa',
+        materia: 'Español',
+        periodo: 2,
+        publicada: false,
+        desempeno: null,
+        valoracion: null,
+        comentario: null,
+        publicada_en: null,
+      },
+      {
+        id: 'nota-p2-ingl',
+        materia: 'Inglés',
+        periodo: 2,
+        publicada: false,
+        desempeno: null,
+        valoracion: null,
+        comentario: null,
+        publicada_en: null,
+      },
+      {
+        id: 'nota-p2-arti',
+        materia: 'Artística',
+        periodo: 2,
+        publicada: false,
+        desempeno: null,
+        valoracion: null,
+        comentario: null,
+        publicada_en: null,
+      },
+    ];
+  }
+  return ['Matemáticas', 'Español', 'Inglés', 'Artística'].map((materia) => ({
+    id: `nota-p${periodo}-${materia.toLowerCase()}`,
+    materia,
+    periodo,
+    publicada: false,
+    desempeno: null,
+    valoracion: null,
+    comentario: null,
+    publicada_en: null,
+  }));
 }
 
 export function obtenerChatGrupoEjemplo(): EstadoChatGrupo {
-  const extra = leerDemo().mensajesChatExtra ?? [];
+  const demo = leerDemo();
+  const extra = demo.mensajesChatExtra ?? [];
   return {
     ...CHAT_GRUPO_EJEMPLO,
+    normas_aceptadas: Boolean(demo.normasChatAceptadas),
     mensajes: [...CHAT_GRUPO_EJEMPLO.mensajes, ...extra],
   };
+}
+
+export function aceptarNormasChatEjemplo(): void {
+  const demo = leerDemo();
+  guardarDemo({ ...demo, normasChatAceptadas: true });
 }
 
 export function agregarMensajeChatEjemplo(_apodo: string, texto: string): EstadoChatGrupo {
@@ -494,6 +605,6 @@ export function agregarMensajeChatEjemplo(_apodo: string, texto: string): Estado
     texto,
     creado: new Date().toISOString(),
   };
-  guardarDemo({ ...demo, mensajesChatExtra: [...(demo.mensajesChatExtra ?? []), nuevo] });
+  guardarDemo({ ...demo, normasChatAceptadas: true, mensajesChatExtra: [...(demo.mensajesChatExtra ?? []), nuevo] });
   return obtenerChatGrupoEjemplo();
 }

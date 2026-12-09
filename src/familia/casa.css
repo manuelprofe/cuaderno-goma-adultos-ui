@@ -192,6 +192,82 @@
   pointer-events: none;
 }
 
+.casa__pelota-respaldo--visible {
+  opacity: 1;
+}
+
+/* Avisos de Goma en la casa del niño (celebración de tarea hecha y juegos cerrados / muy pronto) */
+.casa__aviso-goma {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 22px;
+  background: var(--superficie);
+  border: 2px solid var(--goma-borde);
+  border-top: 5px solid var(--goma);
+  box-shadow: var(--capa-2);
+}
+
+.casa__aviso-goma--fiesta {
+  border-color: var(--z-colegio-borde);
+  border-top-color: var(--z-colegio);
+  background: linear-gradient(165deg, #f3fcf8 0%, #ffffff 70%);
+}
+
+.casa__aviso-goma-img {
+  width: 64px;
+  height: auto;
+  flex: none;
+}
+
+.casa__aviso-goma-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.casa__aviso-goma-txt strong {
+  font: 700 19px / 1.25 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.casa__aviso-goma-txt p {
+  margin: 0;
+  font: 400 15px / 1.45 var(--f-nino);
+  color: var(--texto-2);
+}
+
+.casa__sello-celebracion {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--z-colegio-suave);
+  border: 1.5px solid var(--z-colegio);
+  color: var(--z-colegio);
+  font: 700 14px / 1.2 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.casa__aviso-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media screen and (min-width: 560px) {
+  .casa__aviso-goma {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
 .casa__saludo-txt {
   display: flex;
   flex-direction: column;
@@ -266,6 +342,29 @@
 
 .casa__tarjeta:active {
   transform: translateY(3px) scale(0.98);
+}
+
+.casa__tarjeta--seleccionada {
+  box-shadow: 0 0 0 4px var(--foco), 0 6px 0 rgb(14 124 109 / 0.28);
+  transform: translateY(-2px);
+}
+
+.casa__tarjeta-paso {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--foco);
+  color: #ffffff;
+  font: 700 12px / 1.3 var(--f-nino);
+  white-space: nowrap;
+}
+
+.casa__tarjeta-sello--hecha {
+  background: var(--z-colegio) !important;
+  color: #ffffff !important;
 }
 
 .casa__tarjeta-ico {
@@ -380,8 +479,9 @@
 
 .casa__puerta-familia {
   width: 100%;
-  min-height: 68px;
-  padding: 12px 18px;
+  min-height: 76px;
+  height: auto;
+  padding: 14px 16px;
   border-radius: 20px;
   border: 2px solid var(--z-familia-borde);
   background: var(--superficie);
@@ -402,12 +502,23 @@
   gap: 12px;
   width: 100%;
   text-align: left;
+  white-space: normal;
 }
 
 .casa__puerta-familia-izq {
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.casa__puerta-familia-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
 }
 
 .casa__puerta-familia-ico {
@@ -423,14 +534,16 @@
 
 .casa__puerta-familia-titulo {
   display: block;
-  font: 700 17px / 1.2 var(--f-ui);
+  font: 700 17px / 1.25 var(--f-ui);
   color: var(--z-familia);
 }
 
 .casa__puerta-familia-sub {
   display: block;
-  font: 500 13px / 1.3 var(--f-ui);
+  font: 500 13.5px / 1.35 var(--f-ui);
   color: var(--texto-3);
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .casa__pista-familia {
@@ -633,6 +746,14 @@
   cursor: pointer;
 }
 
+.logros__pelota-caja {
+  position: relative;
+  width: 96px;
+  height: 136px;
+  display: grid;
+  place-items: end center;
+}
+
 .logros__pelotas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -752,8 +873,14 @@
   border: 2px solid var(--z-colegio-borde);
   background: var(--superficie);
   color: var(--z-colegio);
-  font: 700 15px / 1.15 var(--f-nino);
+  font: 700 14px / 1.15 var(--f-nino);
   cursor: pointer;
+}
+
+@media screen and (min-width: 440px) {
+  .aprendo__periodo-btn {
+    font-size: 15px;
+  }
 }
 
 .aprendo__periodo-btn[aria-pressed='true'] {
@@ -979,6 +1106,96 @@
   color: var(--texto-2);
 }
 
+/* Preferencia modo doble toque en Para la familia */
+.zfamilia__preferencia {
+  gap: 14px;
+}
+
+.zfamilia__preferencia-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.zfamilia__preferencia-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--z-familia-suave);
+  color: var(--z-familia);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.zfamilia__toggle {
+  min-height: var(--toque);
+  padding: 0 18px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--z-familia-borde);
+  background: var(--papel);
+  color: var(--z-familia);
+  font: 700 15px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  align-self: flex-start;
+  flex: none;
+}
+
+.zfamilia__toggle--activo {
+  background: var(--z-colegio);
+  border-color: var(--z-colegio);
+  color: #ffffff;
+}
+
+@media screen and (min-width: 760px) {
+  .zfamilia__preferencia {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .zfamilia__toggle {
+    align-self: center;
+  }
+}
+
+/* Selector de periodos 1 a 4 en Asistencia y Notas (botones >= 56 px) */
+.zfamilia__periodos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.zfamilia__periodo-btn {
+  min-height: var(--toque);
+  padding: 6px 4px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--z-colegio-borde);
+  background: var(--superficie);
+  color: var(--z-colegio);
+  font: 700 14px / 1.15 var(--f-ui);
+  cursor: pointer;
+}
+
+.zfamilia__periodo-btn[aria-pressed='true'] {
+  background: var(--z-colegio);
+  border-color: var(--z-colegio);
+  color: #ffffff;
+  box-shadow: var(--capa-1);
+}
+
+@media screen and (min-width: 440px) {
+  .zfamilia__periodo-btn {
+    font-size: 15px;
+    padding: 6px 10px;
+  }
+}
+
 /* Asistencia */
 .asistencia__resumen {
   display: grid;
@@ -1187,6 +1404,57 @@
 .chat__hora {
   font: 500 13px / 1.2 var(--f-ui);
   color: var(--texto-3);
+}
+
+.chat__entendido-fila {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.chat__entendido-btn {
+  min-height: var(--toque);
+  padding: 0 16px;
+  border-radius: var(--r-control);
+  border: 1.5px solid var(--z-colegio);
+  background: var(--superficie);
+  color: var(--z-colegio);
+  font: 700 15px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.chat__entendido-ok {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--superficie);
+  border: 1.5px solid var(--z-colegio-borde);
+  color: var(--z-colegio);
+  font: 700 14px / 1.2 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat__normas {
+  padding: 16px;
+  border-radius: var(--r-control);
+  background: var(--papel);
+  border: 1.5px solid var(--z-colegio-borde);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat__normas-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--z-colegio);
+  font: 700 16px / 1.25 var(--f-ui);
 }
 
 .zfamilia__exito {

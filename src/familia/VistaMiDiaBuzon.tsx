@@ -338,7 +338,15 @@ function MiDiaFamilia({
             aria-pressed={leyendo}
             onClick={leerEnVozAlta}
           >
-            <img src={dibujo('goma-saludar')} alt="" width="36" height="46" />
+            <img
+              src={dibujo('goma-saludar')}
+              alt=""
+              width="36"
+              height="46"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
             <span>{leyendo ? 'Detener la lectura de Goma' : 'Goma lee mi día en voz alta'}</span>
           </button>
         )}
@@ -628,7 +636,15 @@ function BuzonFamilia({
     <section className="fmidia" aria-label="Buzón de familias">
       <div className="fmidia__tarjeta">
         <div className="fbuzon__goma-cabeza">
-          <img src={dibujo('goma-saludar')} alt="" width="48" height="61" />
+          <img
+            src={dibujo('goma-saludar')}
+            alt=""
+            width="48"
+            height="61"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+          />
           <div>
             <h2>Pregúntele primero a Goma</h2>
             <p className="fmidia__sub">
@@ -752,7 +768,15 @@ function BuzonFamilia({
             <>
               {horarioEstado.fueraHorario && !avisoEnvio && (
                 <div className="fbuzon__auto" role="status">
-                  <img src={dibujo('goma-senalar')} alt="" width="40" height="46" />
+                  <img
+                    src={dibujo('goma-senalar')}
+                    alt=""
+                    width="40"
+                    height="46"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
                   <p>
                     En este momento estamos fuera del horario escolar, pero puede dejar su mensaje y el docente le contestará {horarioEstado.cuandoResponden}{horarioEstado.cuandoResponden?.endsWith('.') ? '' : '.'}
                   </p>
@@ -790,7 +814,17 @@ function BuzonFamilia({
                   role="status"
                   data-respuesta-automatica={avisoEnvio.auto ? 'si' : 'no'}
                 >
-                  {avisoEnvio.auto && <img src={dibujo('goma-saludar')} alt="" width="40" height="51" />}
+                  {avisoEnvio.auto && (
+                    <img
+                      src={dibujo('goma-saludar')}
+                      alt=""
+                      width="40"
+                      height="51"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  )}
                   <p>{avisoEnvio.texto}</p>
                 </div>
               )}
