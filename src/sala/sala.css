@@ -7,8 +7,8 @@
   background: var(--a-superficie); color: var(--a-texto-2);
 }
 .sala-buscar:focus-within { border-color: var(--a-tinta); }
-.sala-buscar input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; font: inherit; color: var(--a-tinta); outline: none; }
-.sala-buscar__limpiar { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--a-texto-2); cursor: pointer; }
+.sala-buscar input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; font: inherit; color: var(--a-tinta); align-self: stretch; min-height: 46px; }
+.sala-buscar__limpiar { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent; color: var(--a-texto-2); cursor: pointer; }
 .sala-filtros__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2); }
 .sala-chips { display: flex; gap: var(--e-2); overflow-x: auto; padding: 2px 2px var(--e-1); margin: 0 -2px; scrollbar-width: none; }
 .sala-chips::-webkit-scrollbar { display: none; }
