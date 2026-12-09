@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import './docente.css';
 import { navegar } from '../navegacion';
-import { Boton, Encabezado, Enlace, Panel, RejillaTarjetas, TarjetaNav, Vacio } from './base';
+import { AvisoEncabezado, Boton, Encabezado, Enlace, Panel, RejillaTarjetas, TarjetaNav, Vacio } from './base';
 import { Campo, CampoOpciones, Cargado, Confirmar, textoAccion, useCarga, useTitulo } from './comun';
 import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, ponerAutorizacion, ponerPersonaje, reconocidosHoy, archivarNino, archivarGrupo, gruposArchivados, type GrupoDoc, type Nino, type Paquete } from './docente';
 import { Cara, ConCortina, fechaCorta, useAhora } from './docenteComun';
@@ -258,7 +258,7 @@ export function PaginaGrupo({
 
   return (
     <ConCortina>
-      {esArchivado && (
+      <AvisoEncabezado.Provider value={esArchivado && (
         <div className="nota nota--archivo no-imprimir" role="status">
           <div className="nota--archivo__fila">
             <p>Este grupo está archivado, por eso lo ve en modo de solo lectura y puede sacarlo del archivo cuando lo necesite.</p>
@@ -272,7 +272,7 @@ export function PaginaGrupo({
             </p>
           )}
         </div>
-      )}
+      )}>
       {sub === 'avance' ? (
         <AvanceGrupo grupo={grupo} ninos={ninos.datos} soloLectura={esArchivado} />
       ) : sub === 'informe' ? (
@@ -296,6 +296,7 @@ export function PaginaGrupo({
           recargar={() => (todos.recargar(), grupos.recargar())}
         />
       )}
+      </AvisoEncabezado.Provider>
     </ConCortina>
   );
 }
@@ -387,7 +388,7 @@ function Grupo({
                   texto={
                     soloLectura
                       ? 'Este grupo archivado no tiene niños registrados.'
-                      : 'Todavía no hay niños en este grupo, así que puede agregarlos con sus nombres o apodos, sin apellidos.'
+                      : 'Puede agregarlos con sus nombres o apodos, sin apellidos.'
                   }
                 >
                   {!soloLectura && (
@@ -670,7 +671,7 @@ function Estrellas({ grupo, ninos, paquete }: { grupo: GrupoDoc; ninos: Nino[]; 
         <Panel>
           <Vacio
             titulo="Todavía no hay niños en este grupo"
-            texto="Todavía no hay niños en este grupo, así que puede agregarlos con sus nombres o apodos para entregarles calcomanías en clase."
+            texto="Puede agregarlos con sus nombres o apodos para entregarles calcomanías en clase."
           >
             <Boton variante="primario" icono="crear" ruta={rutaGrupo(grupo.id)}>
               Agregar niños

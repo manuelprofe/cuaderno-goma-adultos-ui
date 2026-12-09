@@ -193,7 +193,8 @@
   color: var(--a-texto);
 }
 .ayuda-buscar__input:focus-visible {
-  outline: none;
+  outline: 3px solid var(--a-foco);
+  outline-offset: 2px;
 }
 .ayuda-buscar__limpiar {
   min-width: var(--toque);
