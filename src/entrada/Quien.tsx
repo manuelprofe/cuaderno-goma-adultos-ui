@@ -1,23 +1,24 @@
-// "¿Quién va a jugar?" (`/`): la entrada compartida del estudiante y la familia.
-// Sin niños con tarjeta: Goma, "Entrar sin tarjeta" y "Tengo una tarjeta". Con niños guardados:
-// una pelota por niño, "Sin tarjeta" y "Otro niño con tarjeta". Abajo vive el enlace discreto
-// "Soy el acudiente" para abrir la zona "Para la familia" del niño elegido (o directo si solo
-// hay uno), junto al enlace para docentes y coordinadores.
+// Bienvenida del estudiante y la familia (`/`): Goma saluda en el estilo de la casa del niño.
+// Si el celular ya recuerda niños, sus pelotas aparecen primero para entrar sin PIN. Para quien
+// entra por primera vez, "Entrar con mi tarjeta" es la opción principal y "Probar sin tarjeta"
+// queda como alternativa secundaria y discreta. Abajo viven "Soy el acudiente", "Cambiar quién
+// entra" (sin niños guardados) y "Soy profe o coordinador".
 // La primera vez en un aparato sin niños ni avance se muestra la portada con dos puertas grandes:
 // "Estudiante y familia" y "Soy profe" (más la entrada discreta del colegio abajo).
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { LockSimple, X } from '@phosphor-icons/react';
+import { IdentificationCard, LockSimple, PlayCircle, SpeakerHigh, X } from '@phosphor-icons/react';
 import { activarAudio, decir, sonar } from '../audio';
 import { dibujo } from '../marca';
 import type { PerfilNino } from '../perfiles';
 import { progresoDe } from '../progreso';
 import { colorPelotaDe, pelotaDe, type ColorPelota, type DisenoPelota } from '../pelotas';
-import { Accion, Disco, Globo, Icono, type Paquete } from './comun';
+import { Disco, type Paquete } from './comun';
 import './entrada.css';
 
 // La portada se ve una sola vez por aparato: se carga aparte para no pesar en cada visita.
 const Portada = lazy(() => import('./Portada').then((m) => ({ default: m.Portada })));
 
+const BIENVENIDA = '¡Hola! Bienvenido a El Cuaderno de Goma';
 const MS_ELEGIR = 320;
 const LLAVE_SOY = 'pc_soy_v1';
 const LLAVE_PROGRESO = 'pc_progreso_v4';
@@ -83,9 +84,6 @@ interface Props {
 export function Quien({
   paquete,
   perfiles,
-  heroeInvitado,
-  pelotaInvitado,
-  colorPelotaInvitado,
   onPerfil,
   onInvitado,
   onTarjeta,
@@ -95,19 +93,25 @@ export function Quien({
   const [modoAcudiente, setModoAcudiente] = useState(false);
   const [preguntar, setPreguntar] = useState(() => !perfiles.length && preguntarQuien());
   const [gomaSrc, setGomaSrc] = useState(paquete.base + paquete.lumi);
+  const [gomaFiestaSrc, setGomaFiestaSrc] = useState(paquete.base + paquete.lumiFiesta);
   const [sinGomaImg, setSinGomaImg] = useState(false);
   const espera = useRef<number | undefined>(undefined);
+
   useEffect(() => {
     if (preguntar) return;
-    paquete.hablar('entrada-quien');
+    decir(BIENVENIDA, 'es-CO');
     return () => clearTimeout(espera.current);
-    // Solo al entrar a la pantalla (o al elegir "Estudiante y familia").
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preguntar]);
 
   useEffect(() => {
     if (perfiles.length <= 1 && modoAcudiente) setModoAcudiente(false);
   }, [perfiles.length, modoAcudiente]);
+
+  const hablarBienvenida = () => {
+    activarAudio();
+    sonar('toque');
+    decir(BIENVENIDA, 'es-CO');
+  };
 
   const elegir = (id: string, luego: () => void) => {
     if (elegido) return;
@@ -135,21 +139,12 @@ export function Quien({
     decir('Elija el niño para abrir la zona Para la familia.', 'es-CO');
   };
 
-  const apodo = perfiles.find((p) => p.id === elegido)?.apodo;
-
-  const pie = (
-    <div className="quien__pie">
-      {!modoAcudiente && (
-        <button type="button" className="pie-acudiente" onClick={abrirComoAcudiente}>
-          <LockSimple size={18} weight="duotone" aria-hidden="true" />
-          <span>Soy el acudiente</span>
-        </button>
-      )}
-      <button type="button" className="pie-adulto" onClick={irAAdultos}>
-        Soy profe o coordinador
-      </button>
-    </div>
-  );
+  const volverAPortada = () => {
+    activarAudio();
+    sonar('toque');
+    recordarSoy(null);
+    setPreguntar(true);
+  };
 
   if (preguntar) {
     const elegirEstudiante = () => {
@@ -165,165 +160,174 @@ export function Quien({
     );
   }
 
-  if (!perfiles.length) {
-    const volverAPortada = () => {
-      activarAudio();
-      sonar('toque');
-      recordarSoy(null);
-      setPreguntar(true);
-    };
-    return (
-      <main className="nino nino--quien">
-        <div className="nino__centro">
+  const apodo = perfiles.find((p) => p.id === elegido)?.apodo;
+  const hayPerfiles = perfiles.length > 0;
+
+  return (
+    <main className={`nino nino--quien bienvenida${hayPerfiles ? ' bienvenida--con-ninos' : ''}`}>
+      <div className="bienvenida__marco">
+        <section className="bienvenida__saludo" aria-label="Bienvenida de Goma">
           {!sinGomaImg && (
             <img
-              className="nino__lumi"
-              src={gomaSrc}
+              className={`bienvenida__goma${elegido ? ' bienvenida__goma--fiesta' : ''}`}
+              src={elegido ? gomaFiestaSrc : gomaSrc}
               alt=""
               width="280"
               height="263"
               draggable={false}
+              onClick={hablarBienvenida}
               onError={() => {
-                const respaldo = dibujo('goma-saludar');
-                if (gomaSrc !== respaldo) setGomaSrc(respaldo);
-                else setSinGomaImg(true);
+                if (elegido) {
+                  const respaldo = dibujo('goma-celebrar');
+                  if (gomaFiestaSrc !== respaldo) setGomaFiestaSrc(respaldo);
+                  else setSinGomaImg(true);
+                } else {
+                  const respaldo = dibujo('goma-saludar');
+                  if (gomaSrc !== respaldo) setGomaSrc(respaldo);
+                  else setSinGomaImg(true);
+                }
               }}
             />
           )}
-          <h1 className="nino__titulo">{paquete.titulo}</h1>
-          <Globo paquete={paquete} clave="entrada-quien" imagen={undefined} />
-        </div>
-        <div className="nino__abajo">
-          <Accion
-            icono="jugar"
-            tipo="jugar"
-            className="jugar-invitado"
-            onClick={() => {
-              activarAudio();
-              sonar('fiesta');
-              onInvitado();
-            }}
-          >
-            Entrar sin tarjeta
-          </Accion>
-          <Accion
-            icono="tarjeta"
-            tipo="tarjeta"
-            onClick={() => {
-              activarAudio();
-              sonar('toque');
-              onTarjeta();
-            }}
-          >
-            Tengo una tarjeta
-          </Accion>
-        </div>
-        <button type="button" className="pie-adulto" onClick={volverAPortada}>
-          Cambiar quién entra
-        </button>
-        {pie}
-      </main>
-    );
-  }
 
-  return (
-    <main className="nino nino--quien">
-      {modoAcudiente ? (
-        <section className="quien__acudiente-aviso" aria-label="Elegir estudiante para la zona Para la familia">
-          <div className="quien__acudiente-texto">
-            <span className="quien__acudiente-etiqueta">
-              <LockSimple size={18} weight="duotone" aria-hidden="true" />
-              <span>Para la familia</span>
-            </span>
-            <h1 className="quien__acudiente-titulo">¿De qué niño quiere abrir la zona para la familia?</h1>
-            <p className="quien__acudiente-sub">
-              Toque su pelota para consultar su progreso, asistencia, notas y buzón.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="quien__acudiente-cancelar"
-            onClick={() => {
-              activarAudio();
-              sonar('toque');
-              setModoAcudiente(false);
-            }}
-          >
-            <X size={18} weight="bold" aria-hidden="true" />
-            <span>Cancelar</span>
-          </button>
-        </section>
-      ) : (
-        <Globo
-          paquete={paquete}
-          clave={elegido ? undefined : 'entrada-quien'}
-          texto={elegido ? `¡Hola${apodo ? `, ${apodo}` : ''}!` : undefined}
-          imagen={elegido ? paquete.lumiFiesta : undefined}
-        />
-      )}
-
-      <div className={`rejilla${elegido ? ' rejilla--eligiendo' : ''}`}>
-        {perfiles.map((p) => {
-          const prog = progresoDe(p.id);
-          return (
+          <div className="bienvenida__globo" onClick={hablarBienvenida}>
+            <h1 className="bienvenida__titulo" aria-live="polite">
+              {elegido ? `¡Hola${apodo ? `, ${apodo}` : ''}!` : BIENVENIDA}
+            </h1>
             <button
-              key={p.id}
               type="button"
-              className={`cara${elegido === p.id ? ' cara--elegida' : ''}${modoAcudiente ? ' cara--acudiente' : ''}`}
-              onClick={() => {
-                if (modoAcudiente) {
-                  activarAudio();
-                  sonar('acierto');
-                  onAcudiente(p);
-                } else {
-                  elegir(p.id, () => onPerfil(p));
-                }
+              className="bienvenida__voz"
+              aria-label="Escuchar saludo de Goma"
+              title="Escuchar a Goma"
+              onClick={(e) => {
+                e.stopPropagation();
+                hablarBienvenida();
               }}
             >
-              <Disco
-                paquete={paquete}
-                avatar={p.avatar}
-                pelota={pelotaDe(prog.pelota)}
-                colorPelota={colorPelotaDe(prog.colorPelota)}
-              />
-              <span className="cara__apodo">{p.apodo}</span>
+              <SpeakerHigh size={26} weight="duotone" aria-hidden="true" />
             </button>
-          );
-        })}
-        {!modoAcudiente && (
-          <button
-            type="button"
-            className={`cara cara--invitado jugar-invitado${elegido === 'invitado' ? ' cara--elegida' : ''}`}
-            onClick={() => elegir('invitado', onInvitado)}
-          >
-            <Disco
-              paquete={paquete}
-              avatar={heroeInvitado}
-              pelota={pelotaDe(pelotaInvitado)}
-              colorPelota={colorPelotaDe(colorPelotaInvitado)}
-            />
-            <span className="cara__apodo">Sin tarjeta</span>
-          </button>
-        )}
-      </div>
+          </div>
+        </section>
 
-      {!modoAcudiente && (
-        <button
-          type="button"
-          className="accion accion--tarjeta accion--otro"
-          onClick={() => {
-            activarAudio();
-            sonar('toque');
-            onTarjeta();
-          }}
-        >
-          <span className="accion__ico">
-            <Icono nombre="mas" tam={28} />
-          </span>
-          <span>Otro niño con tarjeta</span>
-        </button>
-      )}
-      {pie}
+        <section className="bienvenida__panel" aria-label="Opciones de entrada">
+          {modoAcudiente && (
+            <div className="quien__acudiente-aviso" role="region" aria-label="Elegir estudiante para la zona Para la familia">
+              <div className="quien__acudiente-texto">
+                <span className="quien__acudiente-etiqueta">
+                  <LockSimple size={18} weight="duotone" aria-hidden="true" />
+                  <span>Para la familia</span>
+                </span>
+                <h2 className="quien__acudiente-titulo">¿De qué niño quiere abrir la zona para la familia?</h2>
+                <p className="quien__acudiente-sub">
+                  Toque su pelota para consultar su progreso, asistencia, notas y buzón.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="quien__acudiente-cancelar"
+                onClick={() => {
+                  activarAudio();
+                  sonar('toque');
+                  setModoAcudiente(false);
+                }}
+              >
+                <X size={20} weight="bold" aria-hidden="true" />
+                <span>Cancelar</span>
+              </button>
+            </div>
+          )}
+
+          {hayPerfiles && (
+            <div className="bienvenida__ninos">
+              {!modoAcudiente && (
+                <h2 className="bienvenida__subtitulo">Toca tu pelota para entrar</h2>
+              )}
+              <div
+                className={`rejilla bienvenida__pelotas${perfiles.length === 1 ? ' bienvenida__pelotas--uno' : ''}${elegido ? ' rejilla--eligiendo' : ''}`}
+              >
+                {perfiles.map((p) => {
+                  const prog = progresoDe(p.id);
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className={`cara bienvenida__cara${elegido === p.id ? ' cara--elegida' : ''}${modoAcudiente ? ' cara--acudiente' : ''}`}
+                      onClick={() => {
+                        if (modoAcudiente) {
+                          activarAudio();
+                          sonar('acierto');
+                          onAcudiente(p);
+                        } else {
+                          elegir(p.id, () => onPerfil(p));
+                        }
+                      }}
+                    >
+                      <Disco
+                        paquete={paquete}
+                        avatar={p.avatar}
+                        pelota={pelotaDe(prog.pelota)}
+                        colorPelota={colorPelotaDe(prog.colorPelota)}
+                      />
+                      <span className="cara__apodo">{p.apodo}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {!modoAcudiente && (
+            <div className="bienvenida__acciones">
+              <button
+                type="button"
+                className="bienvenida__btn-tarjeta"
+                onClick={() => {
+                  activarAudio();
+                  sonar('acierto');
+                  onTarjeta();
+                }}
+              >
+                <span className="bienvenida__btn-ico" aria-hidden="true">
+                  <IdentificationCard size={30} weight="duotone" />
+                </span>
+                <span className="bienvenida__btn-txt">Entrar con mi tarjeta</span>
+              </button>
+
+              <button
+                type="button"
+                className="bienvenida__btn-invitado jugar-invitado"
+                onClick={() => {
+                  activarAudio();
+                  sonar('toque');
+                  onInvitado();
+                }}
+              >
+                <PlayCircle size={24} weight="duotone" aria-hidden="true" />
+                <span>Probar sin tarjeta</span>
+              </button>
+            </div>
+          )}
+
+          <footer className="quien__pie">
+            {!modoAcudiente && (
+              <button type="button" className="pie-acudiente" onClick={abrirComoAcudiente}>
+                <LockSimple size={20} weight="duotone" aria-hidden="true" />
+                <span>Soy el acudiente</span>
+              </button>
+            )}
+            <div className="quien__pie-enlaces">
+              {!hayPerfiles && (
+                <button type="button" className="pie-adulto" onClick={volverAPortada}>
+                  Cambiar quién entra
+                </button>
+              )}
+              <button type="button" className="pie-adulto" onClick={irAAdultos}>
+                Soy profe o coordinador
+              </button>
+            </div>
+          </footer>
+        </section>
+      </div>
     </main>
   );
 }
