@@ -3,7 +3,7 @@
 // que usa src/nube.ts. Si no hay nube, si el niño es invitado o si la función aún no existe
 // en Supabase, devuelve los datos de respaldo de datosEjemplo.ts sin romper ninguna vista.
 import { ahoraColombia, esFaltaMigracion } from '../horarioEscolar';
-import { hayNube } from '../perfiles';
+import { hayNube, type TareaNino } from '../perfiles';
 import { INVITADO } from '../progreso';
 import { campo, ErrorCuenta, errorDe, pedir, renovarTokens, tokensDe, type Tokens } from '../supabase';
 import {
@@ -49,6 +49,35 @@ export {
   type TareaJuego,
   type TemaAprendo,
 };
+
+export function combinarTareasEstudiante(
+  tareasReales: readonly TareaNino[],
+  tareasAdaptador: readonly TareaJuego[],
+): TareaJuego[] {
+  if (!tareasReales.length) return [...tareasAdaptador];
+  const idsReales = new Set(tareasReales.map((t) => t.id));
+  const convertidas: TareaJuego[] = tareasReales.map((t, idx) => ({
+    id: t.id,
+    titulo: `Tarea de tu profe ${idx + 1}`,
+    materia: t.cartilla.startsWith('matematicas')
+      ? 'Matemáticas'
+      : t.cartilla.startsWith('espanol')
+        ? 'Español'
+        : t.cartilla.startsWith('artistica')
+          ? 'Artística'
+          : 'Inglés',
+    tema: t.mision.replace(/-/g, ' '),
+    cartilla_id: t.cartilla,
+    mision_id: t.mision,
+    contenido: { motor: 'escucha', items: [t.mision] },
+    hasta: t.hasta,
+    hecha: t.hecha,
+    hecha_en: null,
+    descripcionNino: 'Toca el botón verde para abrir esta tarea de tu profe y practicar jugando.',
+  }));
+  const adicionales = tareasAdaptador.filter((t) => !idsReales.has(t.id));
+  return [...convertidas, ...adicionales];
+}
 
 // ---------------------------------------------------------------- Preferencias locales de familia
 

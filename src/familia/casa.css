@@ -271,9 +271,16 @@
 .casa__saludo-txt {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   min-width: 0;
   flex: 1;
+}
+
+.casa__saludo-cabeza {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .casa__saludo-titulo {
@@ -282,9 +289,24 @@
   color: var(--z-nino-tinta);
 }
 
+.casa__saludo-goma {
+  margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 15.5px / 1.35 var(--f-nino);
+  color: var(--z-colegio);
+}
+
+.casa__saludo-goma-ico {
+  width: 28px;
+  height: auto;
+  flex: none;
+}
+
 .casa__saludo-sub {
   margin: 0;
-  font: 400 15px / 1.35 var(--f-nino);
+  font: 400 14.5px / 1.35 var(--f-nino);
   color: var(--texto-2);
 }
 
@@ -347,6 +369,43 @@
 .casa__tarjeta--seleccionada {
   box-shadow: 0 0 0 4px var(--foco), 0 6px 0 rgb(14 124 109 / 0.28);
   transform: translateY(-2px);
+}
+
+.casa__tarjeta--sugerida {
+  box-shadow:
+    0 0 0 3px rgb(25 198 177 / 0.45),
+    0 0 18px rgb(255 207 58 / 0.48),
+    0 5px 0 rgb(29 100 184 / 0.28);
+  animation: casa-brillo-suave 2.6s ease-in-out infinite;
+}
+
+@keyframes casa-brillo-suave {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgb(25 198 177 / 0.35),
+      0 0 10px rgb(255 207 58 / 0.28),
+      0 5px 0 rgb(29 100 184 / 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 0 5px rgb(25 198 177 / 0.58),
+      0 0 26px rgb(255 207 58 / 0.65),
+      0 5px 0 rgb(29 100 184 / 0.32);
+  }
+}
+
+.casa__tarjeta-hoy {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--z-nino-oro);
+  color: #573600;
+  border: 1.5px solid var(--z-nino-oro-hondo);
+  font: 700 12px / 1.35 var(--f-nino);
+  white-space: nowrap;
 }
 
 .casa__tarjeta-paso {
@@ -1583,7 +1642,8 @@
 /* ---------- Movimiento reducido y gama baja ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .casa::before {
+  .casa::before,
+  .casa__tarjeta--sugerida {
     animation: none;
   }
   .casa__tarjeta,
@@ -1593,7 +1653,8 @@
   }
 }
 
-.gama-baja .casa::before {
+.gama-baja .casa::before,
+.gama-baja .casa__tarjeta--sugerida {
   animation: none;
 }
 

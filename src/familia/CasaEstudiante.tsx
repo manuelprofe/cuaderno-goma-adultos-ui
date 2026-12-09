@@ -2,7 +2,7 @@
 // Aspecto infantil (Andika en títulos y textos, colores alegres sobre crema, tarjetas grandes
 // tipo miniatura de video que dicen su nombre en voz alta al tocarlas y pelota rebotando sin
 // accesorios). Abajo vive la puerta sostenida "Para la familia" hacia la zona sobria de adultos.
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Basketball,
@@ -30,6 +30,7 @@ import type { Cartilla, Territorio } from '../tipos';
 import {
   CALCOMANIAS_EJEMPLO,
   CAPITULOS_VIDEO_EJEMPLO,
+  combinarTareasEstudiante,
   crearMiDiaEjemplo,
   guardarResultadoTarea,
   leerDobleToque,
@@ -57,6 +58,31 @@ type SeccionNino = 'inicio' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'vide
 type TarjetaClave = 'jugar' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'videos';
 
 const MS_PUERTA_FAMILIA = 2200;
+
+function temaCortoParaSaludo(tarea: TareaJuego): string {
+  const base = (tarea.tema || tarea.titulo || tarea.materia).trim();
+  if (!base) return tarea.materia.toLowerCase();
+  return base.charAt(0).toLowerCase() + base.slice(1);
+}
+
+function construirSaludoRegreso(
+  apodo: string,
+  primeraPendiente: TareaJuego | null,
+): { frase: string; tarjetaSugerida: TarjetaClave; etiquetaSugerida: string } {
+  const inicio = apodo ? `Hola, ${apodo},` : 'Hola,';
+  if (primeraPendiente) {
+    return {
+      frase: `${inicio} te espera una tarea de ${temaCortoParaSaludo(primeraPendiente)}.`,
+      tarjetaSugerida: 'tareas',
+      etiquetaSugerida: 'Para hoy',
+    };
+  }
+  return {
+    frase: `${inicio} hoy puedes entrar a jugar en tu cuaderno.`,
+    tarjetaSugerida: 'jugar',
+    etiquetaSugerida: 'Para hoy',
+  };
+}
 
 export interface PropsCasaEstudiante {
   cartilla: Cartilla;
@@ -88,7 +114,10 @@ export function CasaEstudiante({
   const [avisoJuegosCerrados, setAvisoJuegosCerrados] = useState(false);
   const [tareaCelebrada, setTareaCelebrada] = useState<{ id: string; titulo: string } | null>(null);
   const [tareasAdaptador, setTareasAdaptador] = useState<TareaJuego[]>([]);
+  const [tareasCargadas, setTareasCargadas] = useState(false);
   const [versionTareas, setVersionTareas] = useState(0);
+  const saludoReproducidoRef = useRef<string | null>(null);
+  const celebracionAlEntrarRef = useRef(false);
 
   const idioma = cartilla.idiomaHistoria || 'es-CO';
   useEffect(() => callar, [seccion]);
@@ -109,9 +138,16 @@ export function CasaEstudiante({
   // Carga tareas desde el adaptador (024 o respaldo de ejemplo).
   useEffect(() => {
     let vivo = true;
-    void tareasJuego(activo).then((res) => {
-      if (vivo) setTareasAdaptador(res.tareas);
-    });
+    setTareasCargadas(false);
+    void tareasJuego(activo)
+      .then((res) => {
+        if (!vivo) return;
+        setTareasAdaptador(res.tareas);
+        setTareasCargadas(true);
+      })
+      .catch(() => {
+        if (vivo) setTareasCargadas(true);
+      });
     return () => {
       vivo = false;
     };
@@ -121,6 +157,7 @@ export function CasaEstudiante({
   useEffect(() => {
     const idHecha = leerYLimpiarTareaHecha();
     if (!idHecha) return;
+    celebracionAlEntrarRef.current = true;
     let vivo = true;
     void guardarResultadoTarea(activo, idHecha, 1, 1)
       .catch(() => undefined)
@@ -160,12 +197,32 @@ export function CasaEstudiante({
   const apodo = ninoActual && ninoActual.id !== INVITADO ? ninoActual.apodo : '';
 
   const tareasReales = activo === INVITADO ? [] : tareasDe(activo);
-  const pendientesCount = useMemo(() => {
-    const idsReales = new Set(tareasReales.map((t) => t.id));
-    const realesPendientes = tareasReales.filter((t) => !t.hecha).length;
-    const adaptadorPendientes = tareasAdaptador.filter((t) => !t.hecha && !idsReales.has(t.id)).length;
-    return realesPendientes + adaptadorPendientes;
-  }, [tareasReales, tareasAdaptador]);
+  const tareasCombinadas = useMemo(
+    () => combinarTareasEstudiante(tareasReales, tareasAdaptador),
+    [tareasReales, tareasAdaptador],
+  );
+  const primeraPendiente = useMemo(
+    () => tareasCombinadas.find((t) => !t.hecha) ?? null,
+    [tareasCombinadas],
+  );
+  const pendientesCount = useMemo(
+    () => tareasCombinadas.filter((t) => !t.hecha).length,
+    [tareasCombinadas],
+  );
+  const saludoRegreso = useMemo(
+    () => construirSaludoRegreso(apodo, primeraPendiente),
+    [apodo, primeraPendiente],
+  );
+
+  // Saludo de regreso: al abrir la casa, Goma dice en voz alta el apodo del niño y lo que le toca hoy.
+  useEffect(() => {
+    if (seccion !== 'inicio' || !tareasCargadas) return;
+    if (tareaCelebrada || celebracionAlEntrarRef.current) return;
+    const claveSaludo = `${activo}:${primeraPendiente?.id ?? 'libre'}`;
+    if (saludoReproducidoRef.current === claveSaludo) return;
+    saludoReproducidoRef.current = claveSaludo;
+    decir(saludoRegreso.frase, idioma);
+  }, [seccion, tareasCargadas, tareaCelebrada, activo, primeraPendiente?.id, saludoRegreso.frase, idioma]);
 
   const totalCalcomanias = useMemo(() => {
     if (progreso.registro.length > 0) return progreso.estrellas;
@@ -445,12 +502,41 @@ export function CasaEstudiante({
                 />
               </button>
               <div className="casa__saludo-txt">
-                <h2 className="casa__saludo-titulo">{apodo ? `¡Hola, ${apodo}!` : '¡Hola!'}</h2>
-                <p className="casa__saludo-sub">
-                  {dobleToque
-                    ? 'Toca una tarjeta para oír su nombre y vuelve a tocarla para entrar.'
-                    : 'Toca tu pelota o elige una tarjeta para escucharla.'}
-                </p>
+                <div className="casa__saludo-cabeza">
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <h2 className="casa__saludo-titulo">{apodo ? `¡Hola, ${apodo}!` : '¡Hola!'}</h2>
+                    <p className="casa__saludo-goma">
+                      <img
+                        className="casa__saludo-goma-ico"
+                        src={dibujo('goma-saludar')}
+                        alt=""
+                        width="28"
+                        height="35"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                      <span>{saludoRegreso.frase}</span>
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="casa__btn-icono casa__btn-icono--voz"
+                    aria-label="Escuchar el saludo de Goma"
+                    onClick={() => {
+                      activarAudio();
+                      sonar('toque');
+                      decir(saludoRegreso.frase, idioma);
+                    }}
+                  >
+                    <SpeakerHigh size={24} weight="duotone" aria-hidden="true" />
+                  </button>
+                </div>
+                {dobleToque && (
+                  <p className="casa__saludo-sub">
+                    Toca una tarjeta para oír su nombre y vuelve a tocarla para entrar.
+                  </p>
+                )}
                 {ninos.length > 1 && (
                   <div className="casa__perfiles" role="group" aria-label="Cambiar de niño">
                     {ninos.map((n) => (
@@ -473,9 +559,12 @@ export function CasaEstudiante({
             <section className="casa__rejilla" aria-label="Tarjetas del estudiante">
               <button
                 type="button"
-                className={`casa__tarjeta casa__tarjeta--jugar${seleccionada === 'jugar' ? ' casa__tarjeta--seleccionada' : ''}`}
+                className={`casa__tarjeta casa__tarjeta--jugar${seleccionada === 'jugar' ? ' casa__tarjeta--seleccionada' : ''}${saludoRegreso.tarjetaSugerida === 'jugar' ? ' casa__tarjeta--sugerida' : ''}`}
                 onClick={() => manejarTarjeta('jugar', 'Jugar', abrirJugar, 'fiesta')}
               >
+                {saludoRegreso.tarjetaSugerida === 'jugar' && (
+                  <span className="casa__tarjeta-hoy">{saludoRegreso.etiquetaSugerida}</span>
+                )}
                 {seleccionada === 'jugar' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
                 <span className="casa__tarjeta-ico" aria-hidden="true">
                   <GameController size={48} weight="duotone" />
@@ -485,9 +574,12 @@ export function CasaEstudiante({
 
               <button
                 type="button"
-                className={`casa__tarjeta casa__tarjeta--tareas${seleccionada === 'tareas' ? ' casa__tarjeta--seleccionada' : ''}`}
+                className={`casa__tarjeta casa__tarjeta--tareas${seleccionada === 'tareas' ? ' casa__tarjeta--seleccionada' : ''}${saludoRegreso.tarjetaSugerida === 'tareas' ? ' casa__tarjeta--sugerida' : ''}`}
                 onClick={() => manejarTarjeta('tareas', 'Tareas', () => setSeccion('tareas'))}
               >
+                {saludoRegreso.tarjetaSugerida === 'tareas' && !tareaCelebrada && (
+                  <span className="casa__tarjeta-hoy">{saludoRegreso.etiquetaSugerida}</span>
+                )}
                 {tareaCelebrada ? (
                   <span className="casa__tarjeta-sello casa__tarjeta-sello--hecha" aria-label="Tarea hecha">
                     <SealCheck size={16} weight="duotone" aria-hidden="true" />

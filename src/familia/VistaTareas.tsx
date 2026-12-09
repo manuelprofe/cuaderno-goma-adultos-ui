@@ -17,7 +17,7 @@ import { activarAudio, decir, sonar } from '../audio';
 import { fechaLargaCo } from '../horarioEscolar';
 import { dibujo } from '../marca';
 import type { TareaNino } from '../perfiles';
-import { etiquetaMotor, tareasJuego, type TareaJuego } from './datosFamilia';
+import { combinarTareasEstudiante, etiquetaMotor, tareasJuego, type TareaJuego } from './datosFamilia';
 import { abrirTareaJuego, TEXTO_JUEGOS_CERRADOS, TITULO_JUEGOS_CERRADOS } from './puenteJuegos';
 
 interface Props {
@@ -53,29 +53,10 @@ export function VistaTareas({ estudianteId, cartillaId, grado, tareasReales, idi
     };
   }, [estudianteId]);
 
-  const tareas = useMemo<TareaJuego[]>(() => {
-    if (!tareasReales.length) return tareasAdaptador;
-    const idsReales = new Set(tareasReales.map((t) => t.id));
-    const convertidas: TareaJuego[] = tareasReales.map((t, idx) => ({
-      id: t.id,
-      titulo: `Tarea de tu profe ${idx + 1}`,
-      materia: t.cartilla.startsWith('matematicas')
-        ? 'Matemáticas'
-        : t.cartilla.startsWith('espanol')
-          ? 'Español'
-          : 'Inglés',
-      tema: t.mision.replace(/-/g, ' '),
-      cartilla_id: t.cartilla,
-      mision_id: t.mision,
-      contenido: { motor: 'escucha', items: [t.mision] },
-      hasta: t.hasta,
-      hecha: t.hecha,
-      hecha_en: null,
-      descripcionNino: 'Toca el botón verde para abrir esta tarea de tu profe y practicar jugando.',
-    }));
-    const adicionales = tareasAdaptador.filter((t) => !idsReales.has(t.id));
-    return [...convertidas, ...adicionales];
-  }, [tareasReales, tareasAdaptador]);
+  const tareas = useMemo<TareaJuego[]>(
+    () => combinarTareasEstudiante(tareasReales, tareasAdaptador),
+    [tareasReales, tareasAdaptador],
+  );
 
   const pendientes = tareas.filter((t) => !t.hecha).length;
   const hechas = tareas.length - pendientes;
