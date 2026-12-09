@@ -48,7 +48,7 @@ El panel del estudiante y la familia vive en una sola entrada (`/familia`) con d
      1. **Progreso:** conserva íntegro el resumen actual de `src/Familia.tsx` (escuchar resumen, palabras que reconoce, repasos, palabras para seguir practicando, cómo se sintió usando íconos Phosphor sin emojis, idea para hacer juntos, imprimir, recuperar avance borrado, niños en este celular y entrada discreta de docentes o directivos).
      2. **Asistencia:** muestra días que asistió y días que faltó en el periodo actual, el historial por fecha y el botón **"Avisar que hoy no va"**, que despliega un formulario rápido de texto y motivos frecuentes (sin fotos ni archivos) para notificar a la docente.
      3. **Notas:** muestra la valoración por materia del periodo **únicamente cuando la docente la ha publicado**; las materias sin publicar muestran un aviso tranquilo indicando que todavía están pendientes de publicación. Incluye lectura en voz alta e impresión.
-     4. **Buzón:** combina dos subvistas claras: el **Canal privado con la profe** (reutilizando `VistaMiDiaBuzon` en `vista="buzon"` con las preguntas frecuentes de Goma) y el **Chat del grupo**, donde solo participan adultos (identificados como "Familia de [apodo]", sin apellidos, fotos ni archivos) y se respeta el **modo anuncios** (cuando la docente lo activa, se muestra el aviso correspondiente y se oculta el campo de escritura).
+     4. **Buzón:** combina dos subvistas claras: el **Canal privado con la profe** (reutilizando `VistaMiDiaBuzon` en `vista="buzon"` con las preguntas frecuentes de Goma) y el **Chat del grupo**, donde solo participan adultos (identificados como "Una familia" (y "Ustedes" para la propia), sin apellidos, fotos ni archivos) y se respeta el **modo anuncios** (cuando la docente lo activa, se muestra el aviso correspondiente y se oculta el campo de escritura).
 
 ### Comportamiento a 390 px y a 1280 px
 
@@ -114,7 +114,7 @@ Todas las funciones siguientes se diseñan como RPC de PostgreSQL en Supabase (m
    - **Recibe:** `p_estudiante uuid`, `p_limite int`.
    - **Devuelve:** objeto JSON:
      `{ modo_anuncios: boolean, mensajes: { id: uuid, rol: 'docente' | 'familia', autor_visible: text, texto: text, creado: timestamptz }[] }`.
-   - **Privacidad:** `autor_visible` para familias es únicamente `"Familia de " || apodo` (nunca apellidos ni datos personales).
+   - **Privacidad:** `autor_visible` para familias es "Una familia" (o "Ustedes" para la propia), nunca el apodo de otro niño (nunca apellidos ni datos personales).
 
 6. **`enviar_mensaje_chat_grupo(p_estudiante uuid, p_texto text)`**
    - **Recibe:** `p_estudiante uuid`, `p_texto text` (texto plano, máximo 500 caracteres).

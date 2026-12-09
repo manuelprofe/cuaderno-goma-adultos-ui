@@ -54,7 +54,7 @@ export interface NotaPublicada {
 export interface MensajeChatGrupo {
   id: string;
   rol: 'docente' | 'familia';
-  /** Solo nombre o "Familia de [apodo]" (Ley 1581 de 2012, nunca apellidos). */
+  /** "El docente", "Ustedes" o "Una familia": nunca el apodo de otro niño (Ley 1581 de 2012). */
   autor_visible: string;
   texto: string;
   creado: string;
@@ -330,21 +330,21 @@ export const CHAT_GRUPO_EJEMPLO: EstadoChatGrupo = {
     {
       id: 'chat-1',
       rol: 'docente',
-      autor_visible: 'Profe Camila · Grupo 1.° A',
+      autor_visible: 'El docente',
       texto: 'Buenas tardes, familias. Recuerden que mañana miércoles es día de sudadera de educación física y conviene traer termo con agua.',
       creado: '2026-12-08T13:20:00-05:00',
     },
     {
       id: 'chat-2',
       rol: 'familia',
-      autor_visible: 'Familia de Sofía',
+      autor_visible: 'Una familia',
       texto: 'Muchas gracias por el recordatorio, profe. ¿También deben llevar la cartilla de matemáticas?',
       creado: '2026-12-08T14:05:00-05:00',
     },
     {
       id: 'chat-3',
       rol: 'docente',
-      autor_visible: 'Profe Camila · Grupo 1.° A',
+      autor_visible: 'El docente',
       texto: 'Sí, por favor, porque haremos el taller de saltos en la recta numérica durante la primera hora.',
       creado: '2026-12-08T14:18:00-05:00',
     },
@@ -485,12 +485,12 @@ export function obtenerChatGrupoEjemplo(): EstadoChatGrupo {
   };
 }
 
-export function agregarMensajeChatEjemplo(apodo: string, texto: string): EstadoChatGrupo {
+export function agregarMensajeChatEjemplo(_apodo: string, texto: string): EstadoChatGrupo {
   const demo = leerDemo();
   const nuevo: MensajeChatGrupo = {
     id: `chat-local-${Date.now()}`,
     rol: 'familia',
-    autor_visible: apodo && apodo !== 'Sin tarjeta' ? `Familia de ${apodo}` : 'Familia invitada',
+    autor_visible: 'Ustedes',
     texto,
     creado: new Date().toISOString(),
   };
