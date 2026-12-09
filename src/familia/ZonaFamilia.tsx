@@ -2,7 +2,8 @@
 // Contiene 5 pestañas: Mi semana (lunes a viernes con asistencia, tareas hechas y novedades en una sola pantalla),
 // Progreso (resumen conservado + modo doble toque para preescolares), Asistencia (periodos 1 a 4 + aviso "hoy no va"),
 // Notas (periodos 1 a 4, solo publicadas) y Buzón (canal privado + chat del grupo con normas previas y "Entendido").
-import { lazy, Suspense, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
+// Protegida: se cierra sola al salir de ella o después de 5 minutos sin tocarla, y permite olvidar al niño del aparato.
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
   ArrowLeft,
   CalendarCheck,
@@ -15,18 +16,20 @@ import {
   EnvelopeSimple,
   GraduationCap,
   HandTap,
+  LockSimple,
   Megaphone,
   PaperPlaneTilt,
   Printer,
   SealCheck,
   ShieldCheck,
+  SignOut,
   SpeakerHigh,
   Users,
   WifiSlash,
 } from '@phosphor-icons/react';
 import { activarAudio, callar, decir, sonar } from '../audio';
 import { ahoraColombia, fechaHoraCo, fechaLargaCo } from '../horarioEscolar';
-import { tareasDe } from '../perfiles';
+import { quitarPerfil, tareasDe } from '../perfiles';
 import { INVITADO } from '../progreso';
 import {
   aceptarNormasChat,
@@ -44,6 +47,7 @@ import {
   miSemana as cargarMiSemana,
   MOTIVOS_INASISTENCIA,
   notas as cargarNotas,
+  olvidarCacheEstudiante,
   tareasJuego as cargarTareasJuego,
   useEstadoConexion,
   type EstadoChatGrupo,
@@ -53,6 +57,7 @@ import {
   type TareaJuego,
 } from './datosFamilia';
 import { HojaTareaImprimir } from './HojaTareaImprimir';
+import { limpiarMisionEnCurso } from './puenteJuegos';
 
 const VistaMiDiaBuzon = lazy(() =>
   import('./VistaMiDiaBuzon').then((m) => ({ default: m.VistaMiDiaBuzon })),
@@ -61,6 +66,8 @@ const VistaMiDiaBuzon = lazy(() =>
 export type PestanaAdulto = 'semana' | 'progreso' | 'asistencia' | 'notas' | 'buzon';
 
 const PERIODOS = [1, 2, 3, 4] as const;
+/** La zona de adultos se cierra sola tras 5 minutos sin tocarla para proteger notas, asistencia y buzón. */
+const MS_INACTIVIDAD_FAMILIA = 5 * 60_000;
 
 interface Props {
   estudianteId: string;
@@ -70,6 +77,8 @@ interface Props {
   ninos: { id: string; apodo: string }[];
   onCambiarNino: (id: string) => void;
   onVolverACasa: () => void;
+  /** Se llama después de olvidar al estudiante de este celular para volver a la entrada. */
+  onNinoQuitado: () => void;
   /** Renderiza el resumen de progreso conservado de src/Familia.tsx. */
   renderProgreso: () => ReactNode;
 }
@@ -82,15 +91,113 @@ export function ZonaFamilia({
   ninos,
   onCambiarNino,
   onVolverACasa,
+  onNinoQuitado,
   renderProgreso,
 }: Props) {
   const [pestana, setPestana] = useState<PestanaAdulto>('progreso');
   const [dobleToque, setDobleToque] = useState(() => leerDobleToque());
   const [tareaAImprimir, setTareaAImprimir] = useState<TareaJuego | null>(null);
+  const [pasoQuitar, setPasoQuitar] = useState<'cerrado' | 'confirmar' | 'pendiente'>('cerrado');
+  const [quitando, setQuitando] = useState(false);
   const conexion = useEstadoConexion(estudianteId);
   const idioma = idiomaVoz || 'es-CO';
 
+  const cerrarRef = useRef(onVolverACasa);
+  cerrarRef.current = onVolverACasa;
+  const ultimoToqueRef = useRef(Date.now());
+  const imprimiendoRef = useRef(false);
+
   useEffect(() => callar, [pestana]);
+  useEffect(() => {
+    setPasoQuitar('cerrado');
+    setQuitando(false);
+  }, [estudianteId]);
+
+  // Cierre automático de la zona de adultos al salir de ella o tras 5 minutos sin tocarla.
+  useEffect(() => {
+    let espera = 0;
+
+    const cerrarZona = () => {
+      window.clearTimeout(espera);
+      callar();
+      cerrarRef.current();
+    };
+
+    const reprogramar = () => {
+      ultimoToqueRef.current = Date.now();
+      window.clearTimeout(espera);
+      espera = window.setTimeout(cerrarZona, MS_INACTIVIDAD_FAMILIA);
+    };
+
+    const alVisibilidad = () => {
+      if (document.visibilityState === 'hidden') {
+        if (!imprimiendoRef.current) cerrarZona();
+        return;
+      }
+      if (Date.now() - ultimoToqueRef.current >= MS_INACTIVIDAD_FAMILIA) {
+        cerrarZona();
+      } else {
+        reprogramar();
+      }
+    };
+
+    const alSalirPagina = () => {
+      if (!imprimiendoRef.current) cerrarZona();
+    };
+
+    const alAntesImprimir = () => {
+      imprimiendoRef.current = true;
+    };
+
+    const alDespuesImprimir = () => {
+      imprimiendoRef.current = false;
+      reprogramar();
+    };
+
+    reprogramar();
+
+    const eventosActividad = ['pointerdown', 'keydown', 'touchstart', 'input', 'scroll', 'wheel'] as const;
+    for (const ev of eventosActividad) {
+      window.addEventListener(ev, reprogramar, { passive: true, capture: true });
+    }
+    document.addEventListener('visibilitychange', alVisibilidad);
+    window.addEventListener('pagehide', alSalirPagina);
+    window.addEventListener('beforeprint', alAntesImprimir);
+    window.addEventListener('afterprint', alDespuesImprimir);
+
+    return () => {
+      window.clearTimeout(espera);
+      for (const ev of eventosActividad) {
+        window.removeEventListener(ev, reprogramar, { capture: true });
+      }
+      document.removeEventListener('visibilitychange', alVisibilidad);
+      window.removeEventListener('pagehide', alSalirPagina);
+      window.removeEventListener('beforeprint', alAntesImprimir);
+      window.removeEventListener('afterprint', alDespuesImprimir);
+    };
+  }, []);
+
+  const ejecutarQuitar = async (descartar: boolean) => {
+    if (quitando || estudianteId === INVITADO) return;
+    activarAudio();
+    sonar('toque');
+    setQuitando(true);
+    try {
+      const resultado = await quitarPerfil(estudianteId, descartar);
+      if (resultado === 'pendiente') {
+        sonar('intenta');
+        setPasoQuitar('pendiente');
+        return;
+      }
+      olvidarCacheEstudiante(estudianteId);
+      limpiarMisionEnCurso(estudianteId);
+      sonar('acierto');
+      setPasoQuitar('cerrado');
+      onNinoQuitado();
+    } finally {
+      setQuitando(false);
+    }
+  };
 
   const abrirImpresionTarea = (tarea: TareaJuego) => {
     activarAudio();
@@ -296,7 +403,108 @@ export function ZonaFamilia({
             idioma={idioma}
           />
         )}
+
+        {estudianteId !== INVITADO && (
+          <section className="zfamilia__card zfamilia__dispositivo" aria-label="Sesión de este niño en este celular">
+            <div className="zfamilia__dispositivo-txt">
+              <h2>Sesión en este celular</h2>
+              <p>
+                Este aparato recuerda a {apodo} para entrar directo sin volver a escribir el PIN; si es un celular prestado o del colegio, puede quitarlo aquí al terminar, ya que esto solo olvida el aparato y no borra nada de su avance.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="zfamilia__boton-peligro"
+              onClick={() => {
+                activarAudio();
+                sonar('toque');
+                setPasoQuitar('confirmar');
+              }}
+            >
+              <SignOut size={20} weight="duotone" aria-hidden="true" />
+              <span>Quitar a este niño de este celular</span>
+            </button>
+          </section>
+        )}
+
+        <p className="zfamilia__proteccion">
+          <LockSimple size={16} weight="duotone" aria-hidden="true" />
+          <span>Por seguridad, esta zona se cierra sola al salir o después de cinco minutos sin tocarla.</span>
+        </p>
       </main>
+
+      {pasoQuitar !== 'cerrado' && estudianteId !== INVITADO && (
+        <div
+          className="zfamilia__modal"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="titulo-quitar-nino"
+        >
+          <div className="zfamilia__modal-caja">
+            {pasoQuitar === 'confirmar' ? (
+              <>
+                <h2 id="titulo-quitar-nino">¿Quitar a {apodo} de este celular?</h2>
+                <p>
+                  Se olvidará su sesión únicamente en este aparato para que nadie más entre sin su tarjeta y PIN, mientras que sus juegos, tareas y calcomanías siguen guardados sin perderse en su cuenta del colegio.
+                </p>
+                <div className="zfamilia__modal-acciones">
+                  <button
+                    type="button"
+                    className="zfamilia__boton-peligro"
+                    disabled={quitando}
+                    onClick={() => void ejecutarQuitar(false)}
+                  >
+                    <SignOut size={20} weight="duotone" aria-hidden="true" />
+                    <span>{quitando ? 'Quitando…' : 'Sí, quitar de este celular'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="zfamilia__volver"
+                    disabled={quitando}
+                    onClick={() => {
+                      activarAudio();
+                      sonar('toque');
+                      setPasoQuitar('cerrado');
+                    }}
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <h2 id="titulo-quitar-nino">Hay actividades sin subir todavía</h2>
+                <p>
+                  {apodo} tiene juego guardado en este celular que aún no se ha podido subir a su cuenta, por lo que le recomendamos conectarse a internet primero; si necesita entregar el aparato ahora, puede quitarlo igual y el avance previo de su cuenta seguirá intacto.
+                </p>
+                <div className="zfamilia__modal-acciones">
+                  <button
+                    type="button"
+                    className="zfamilia__boton-peligro"
+                    disabled={quitando}
+                    onClick={() => void ejecutarQuitar(true)}
+                  >
+                    <SignOut size={20} weight="duotone" aria-hidden="true" />
+                    <span>{quitando ? 'Quitando…' : 'Quitar y descartar lo pendiente'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="zfamilia__volver"
+                    disabled={quitando}
+                    onClick={() => {
+                      activarAudio();
+                      sonar('toque');
+                      setPasoQuitar('cerrado');
+                    }}
+                  >
+                    Esperar y no quitar
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
 
       {tareaAImprimir && (
         <HojaTareaImprimir

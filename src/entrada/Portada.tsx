@@ -1,13 +1,13 @@
 // Portada de un aparato nuevo: los mapas de los cuatro periodos pasan despacio al fondo, Goma
-// saluda y hay tres puertas visibles: "Soy estudiante", "Soy profe" y "Soy familia" (con reto de
-// adulto antes de abrir datos). Sin movimiento si el aparato pide menos movimiento (portada.css).
+// saluda y hay dos puertas grandes ("Estudiante y familia" con la pelota y "Soy profe"), además
+// de la entrada discreta del colegio abajo. Sin movimiento si el aparato pide menos movimiento.
 import { useState } from 'react';
 import '@fontsource/outfit/latin-400.css';
 import '@fontsource/outfit/latin-600.css';
 import '@fontsource/outfit/latin-700.css';
 import '@fontsource/outfit/latin-800.css';
-import { Basketball, Buildings, CaretRight, Chalkboard, House, LockSimple } from '@phosphor-icons/react';
-import { activarAudio } from '../audio';
+import { Basketball, Buildings, CaretRight, Chalkboard } from '@phosphor-icons/react';
+import { activarAudio, sonar } from '../audio';
 import { dibujo } from '../marca';
 import { iconoPelota } from '../pelotas';
 import type { Paquete } from './comun';
@@ -17,12 +17,10 @@ export function Portada({
   paquete,
   onEstudiante,
   onAdulto,
-  onFamilia,
 }: {
   paquete: Paquete;
   onEstudiante: () => void;
   onAdulto: () => void;
-  onFamilia: () => void;
 }) {
   const [sinPelotaImg, setSinPelotaImg] = useState(false);
   const [gomaSrc, setGomaSrc] = useState(paquete.base + paquete.lumi);
@@ -95,8 +93,8 @@ export function Portada({
               )}
             </span>
             <span className="rol-card__txt">
-              <span className="rol-card__titulo">Soy estudiante</span>
-              <span className="rol-card__sub">Tu casa: juegos, tareas y logros</span>
+              <span className="rol-card__titulo">Estudiante y familia</span>
+              <span className="rol-card__sub">La casa del niño: juegos, tareas, logros y la zona para la familia</span>
             </span>
             <span className="rol-card__flecha" aria-hidden="true">
               <CaretRight size={20} weight="bold" />
@@ -122,30 +120,6 @@ export function Portada({
               <CaretRight size={20} weight="bold" />
             </span>
           </button>
-
-          <button
-            type="button"
-            className="rol-card rol-card--familia soy-familia"
-            onClick={() => {
-              activarAudio();
-              onFamilia();
-            }}
-          >
-            <span className="rol-card__ico" aria-hidden="true">
-              <House size={28} weight="duotone" />
-            </span>
-            <span className="rol-card__txt">
-              <span className="rol-card__titulo">Soy familia</span>
-              <span className="rol-card__sub">Horario, uniforme del día, novedades y buzón privado</span>
-              <span className="rol-card__sello">
-                <LockSimple size={15} weight="duotone" aria-hidden="true" />
-                <span>Pide reto sencillo antes de abrir datos</span>
-              </span>
-            </span>
-            <span className="rol-card__flecha" aria-hidden="true">
-              <CaretRight size={20} weight="bold" />
-            </span>
-          </button>
         </div>
 
         <div className="portada__pie">
@@ -160,7 +134,14 @@ export function Portada({
             <Buildings size={22} weight="duotone" aria-hidden="true" />
             <span>Zona Colegio · Coordinación y rectoría</span>
           </button>
-          <a className="portada__priv" href="/privacidad/">
+          <a
+            className="portada__priv"
+            href="/privacidad/"
+            onClick={() => {
+              activarAudio();
+              sonar('toque');
+            }}
+          >
             Política de privacidad (Ley 1581)
           </a>
         </div>

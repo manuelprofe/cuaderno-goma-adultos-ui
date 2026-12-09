@@ -1220,3 +1220,28 @@ export async function miSemana(
     desdeCache: Boolean(resAsist.desdeCache || resTareas.desdeCache || resMiDia.desdeCache),
   };
 }
+
+/**
+ * Limpia del almacenamiento local las cachés de familia asociadas a un estudiante
+ * cuando el adulto elige "Quitar a este niño de este celular". Nunca borra datos de la nube.
+ */
+export function olvidarCacheEstudiante(estudianteId: string): void {
+  if (!estudianteId || estudianteId === INVITADO) return;
+  try {
+    localStorage.removeItem(claveCalcomaniasVistas(estudianteId));
+    const llavesABorrar: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      if (k.startsWith(PREFIJO_CACHE_FAMILIA) && k.includes(`.${estudianteId}`)) {
+        llavesABorrar.push(k);
+      }
+    }
+    for (const k of llavesABorrar) localStorage.removeItem(k);
+    const cola = leerColaResultados().filter((item) => item.estudianteId !== estudianteId);
+    guardarColaResultados(cola);
+    avisarCambioCola();
+  } catch {
+    /* sin almacenamiento local */
+  }
+}

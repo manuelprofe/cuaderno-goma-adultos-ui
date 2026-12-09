@@ -135,6 +135,10 @@ export function App() {
   const [aMateria, setAMateria] = useState(false);
   // Si el niño abrió una tarea desde su casa (/familia), al terminarla vuelve a /familia?tarea-hecha=<id>.
   const [tareaEnJuego, setTareaEnJuego] = useState<string | null>(null);
+  // Si el adulto tocó "Soy el acudiente" en "¿Quién va a jugar?", /familia abre directo en ZonaFamilia una sola vez.
+  const [abrirZonaFamilia, setAbrirZonaFamilia] = useState(false);
+  // Evita volver a redirigir automáticamente cuando el usuario regresa manualmente a "/" desde la casa.
+  const autoEntradoRef = useRef(false);
   const esperas = useRef<number[]>([]);
 
   const territorio = useMemo(() => (cartilla ? unirPeriodos(cartilla) : undefined), [cartilla]);
@@ -299,6 +303,36 @@ export function App() {
     seguirEntrada(pendiente);
   });
 
+  // Sesión iniciada: al abrir la app con un solo niño guardado en el celular, entra directo a su
+  // casa con el saludo sin volver a pedir el PIN ni detenerse en "¿Quién va a jugar?".
+  const esperandoAutoEntrada =
+    Boolean(cartilla) &&
+    pantalla.tipo === 'inicio' &&
+    !autoEntradoRef.current &&
+    perfiles.length === 1 &&
+    !hayVistaPrevia;
+  useEffect(() => {
+    if (!cartilla || autoEntradoRef.current) return;
+    if (pantalla.tipo !== 'inicio') {
+      autoEntradoRef.current = true;
+      return;
+    }
+    autoEntradoRef.current = true;
+    if (perfiles.length === 1 && !hayVistaPrevia) {
+      const unico = perfiles[0];
+      cambiarA(unico.id);
+      if (cartillaDe(unico.id) !== cartillaId) {
+        setPendiente(unico);
+      } else {
+        if (!progresoDe(unico.id).heroe && cartilla.heroes.some((h) => h.id === unico.avatar)) {
+          elegirHeroe(unico.avatar);
+        }
+        navegar(preguntarSiEsSuyo(unico.id) ? RUTAS.unir : RUTAS.familia, true);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cartilla, pantalla.tipo, perfiles.length]);
+
   // Solo en la portada, sin cortina, puede entrar una versión nueva de la app (recarga).
   useEffect(() => fijarMomentoSeguro(pantalla.tipo === 'inicio' && !cortina), [pantalla.tipo, cortina]);
 
@@ -411,8 +445,29 @@ export function App() {
   function seguirEntrada(nino: Cara) {
     if (!cartilla) return;
     if (!progresoDe(nino.id).heroe && cartilla.heroes.some((h) => h.id === nino.avatar)) elegirHeroe(nino.avatar);
-    irA(preguntarSiEsSuyo(nino.id) ? { tipo: 'unir' } : { tipo: 'familia' }, pantalla.tipo === 'inicio' ? 'sumar' : 'reemplazar', true);
+    const destino: Pantalla = abrirZonaFamilia
+      ? { tipo: 'familia' }
+      : preguntarSiEsSuyo(nino.id)
+        ? { tipo: 'unir' }
+        : { tipo: 'familia' };
+    irA(destino, pantalla.tipo === 'inicio' ? 'sumar' : 'reemplazar', true);
   }
+  /** El acudiente entra desde "¿Quién va a jugar?" directo a la zona "Para la familia" del niño elegido. */
+  const abrirComoAcudiente = (nino?: Cara) => {
+    setAbrirZonaFamilia(true);
+    if (!nino) {
+      cambiarA(INVITADO);
+      irA({ tipo: 'familia' });
+      return;
+    }
+    cambiarA(nino.id);
+    if (cartillaDe(nino.id) !== cartillaId) {
+      setPendiente(nino);
+    } else {
+      if (!progresoDe(nino.id).heroe && cartilla.heroes.some((h) => h.id === nino.avatar)) elegirHeroe(nino.avatar);
+      irA({ tipo: 'familia' });
+    }
+  };
   /** Con varias materias en su grupo, el niño pasa primero por la puerta al tocar Jugar. */
   const alEntrar = (perfil: string): Pantalla => (materiasDe(perfil).length > 1 ? { tipo: 'materias' } : destinoDe(perfil));
   /** Abre el juego local actual (mapa, puerta de materias o selector de grado) desde el puente de juegos. */
@@ -437,30 +492,34 @@ export function App() {
 
   return (
     <>
-      {pantalla.tipo === 'inicio' && (
-        <Quien
-          paquete={paquete}
-          perfiles={perfiles}
-          heroeInvitado={progresoDe(INVITADO).heroe}
-          pelotaInvitado={progresoDe(INVITADO).pelota}
-          onPerfil={(p) => {
-            // Un solo niño en el celular: entra directo, sin PIN (ronda-2-docente §2.1).
-            if (perfiles.length + (invitadoUsado() ? 1 : 0) === 1) entrarComo(p);
-            else {
-              setElegido(p);
+      {pantalla.tipo === 'inicio' &&
+        (esperandoAutoEntrada ? (
+          <div className="inicio" aria-busy="true" />
+        ) : (
+          <Quien
+            paquete={paquete}
+            perfiles={perfiles}
+            heroeInvitado={progresoDe(INVITADO).heroe}
+            pelotaInvitado={progresoDe(INVITADO).pelota}
+            colorPelotaInvitado={progresoDe(INVITADO).colorPelota}
+            onPerfil={(p) => {
+              // El celular recuerda a los niños que ya entraron: entran directo sin pedir el PIN otra vez.
+              setAbrirZonaFamilia(false);
+              entrarComo(p);
+            }}
+            onInvitado={() => {
+              setAbrirZonaFamilia(false);
+              jugarInvitado();
+            }}
+            onTarjeta={() => {
+              setAbrirZonaFamilia(false);
+              setCodigoQR(undefined);
               prepararNube();
-              irA({ tipo: 'clave' });
-            }
-          }}
-          onInvitado={jugarInvitado}
-          onTarjeta={() => {
-            setCodigoQR(undefined);
-            prepararNube();
-            irA({ tipo: 'tarjeta' });
-          }}
-          onFamilia={() => irA({ tipo: 'familia' })}
-        />
-      )}
+              irA({ tipo: 'tarjeta' });
+            }}
+            onAcudiente={abrirComoAcudiente}
+          />
+        ))}
 
       {pantalla.tipo === 'tarjeta' && (
         <TarjetaCodigo
@@ -551,7 +610,12 @@ export function App() {
             cartilla={cartilla}
             territorio={territorio}
             base={BASE}
-            onVolver={() => irA({ tipo: 'inicio' }, 'volver')}
+            abrirAdultoInicial={abrirZonaFamilia}
+            onConsumirAdultoInicial={() => setAbrirZonaFamilia(false)}
+            onVolver={() => {
+              setAbrirZonaFamilia(false);
+              irA({ tipo: 'inicio' }, 'volver');
+            }}
             onJugar={irAlJuegoLocal}
             onAbrirMision={irAMisionDesdeCasa}
             onBorrar={() => {

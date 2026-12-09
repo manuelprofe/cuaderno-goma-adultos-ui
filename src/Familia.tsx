@@ -25,7 +25,7 @@ import {
   usarPerfil,
 } from './progreso';
 import { olvidarMundo } from './estadoMundo';
-import { invitadoUsado, quitarPerfil, usePerfiles } from './perfiles';
+import { invitadoUsado, usePerfiles } from './perfiles';
 import { BotonSostenido } from './BotonSostenido';
 import { navegar } from './navegacion';
 import { CasaEstudiante } from './familia/CasaEstudiante';
@@ -43,6 +43,10 @@ interface Props {
   onJugar?: () => void;
   /** Enlaza a una misión local cuando el puente abre una tarea o continúa una misión a medias. */
   onAbrirMision?: (misionId: string, tareaId?: string) => void;
+  /** Si el acudiente entró por "Soy el acudiente", abre la zona adulta una sola vez. */
+  abrirAdultoInicial?: boolean;
+  /** Limpia el indicador transitorio apenas se abre la zona adulta. */
+  onConsumirAdultoInicial?: () => void;
 }
 
 const MAX_PRACTICAR = 3;
@@ -53,9 +57,17 @@ const lista = (partes: string[]) =>
   partes.length < 2 ? partes.join('') : `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`;
 
 export function Familia(props: Props) {
-  const [modo, setModo] = useState<'casa' | 'adulto'>('casa');
+  const [modo, setModo] = useState<'casa' | 'adulto'>(() => (props.abrirAdultoInicial ? 'adulto' : 'casa'));
   const activo = useActivo();
   const perfiles = usePerfiles();
+
+  useEffect(() => {
+    if (!props.abrirAdultoInicial) return;
+    setModo('adulto');
+    props.onConsumirAdultoInicial?.();
+    // Solo cuando se solicita abrir la zona de adultos desde la entrada.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.abrirAdultoInicial]);
 
   const ninos = [
     ...perfiles.map((p) => ({ id: p.id, apodo: p.apodo, avatar: p.avatar })),
@@ -102,6 +114,11 @@ export function Familia(props: Props) {
           ninos={ninos.map((n) => ({ id: n.id, apodo: n.apodo }))}
           onCambiarNino={cambiarNino}
           onVolverACasa={() => setModo('casa')}
+          onNinoQuitado={() => {
+            setModo('casa');
+            olvidarMundo();
+            props.onVolver();
+          }}
           renderProgreso={() => <ResumenProgreso {...props} />}
         />
       </Suspense>
@@ -123,35 +140,13 @@ export function Familia(props: Props) {
 function ResumenProgreso({ cartilla, territorio, base, onVolver, onBorrar }: Props) {
   const progreso = useProgreso();
   const activo = useActivo();
-  const perfiles = usePerfiles();
   const [leyendo, setLeyendo] = useState(false);
   const [borrar, setBorrar] = useState(false);
-  const [aviso, setAviso] = useState('');
-  // Niño con juego sin subir que el adulto quiere quitar igual (pide confirmación).
-  const [descartando, setDescartando] = useState<string | null>(null);
-  const [confirmarDescarte, setConfirmarDescarte] = useState(false);
 
   useEffect(() => callar, []);
 
   const imagenDe = (avatar?: string) =>
     base + (cartilla.heroes.find((h) => h.id === avatar)?.imagen ?? cartilla.imagenes?.portada ?? '');
-
-  const quitar = (id: string, descartar = false) => {
-    activarAudio();
-    sonar('toque');
-    setAviso('');
-    setDescartando(null);
-    const activoAntes = perfilActivo();
-    void quitarPerfil(id, descartar).then((r) => {
-      if (r === 'pendiente') {
-        setDescartando(id);
-        setAviso(
-          'Ese niño tiene juego sin subir, así que conéctese a internet y vuelva a intentarlo para no perderlo; además, para subirlo, el niño debe volver a entrar con su tarjeta y tener internet.',
-        );
-      } else if (activoAntes === id) olvidarMundo();
-    });
-  };
-  const nombreDescartando = perfiles.find((p) => p.id === descartando)?.apodo;
 
   const hechas = territorio.misiones.filter((m) => progreso.misiones[m.id]);
   const principales = territorio.misiones.filter((m) => !m.opcional);
@@ -413,48 +408,6 @@ function ResumenProgreso({ cartilla, territorio, base, onVolver, onBorrar }: Pro
           </button>
         )}
 
-        {perfiles.length > 0 && (
-          <section className="familia__celular">
-            <h2>En este celular</h2>
-            <p>Niños que entraron con su tarjeta: quitar uno lo borra de este celular, pero no de su cuenta del colegio.</p>
-            <ul className="familia__lista-ninos">
-              {perfiles.map((p) => (
-                <li key={p.id}>
-                  <img
-                    src={imagenDe(p.avatar)}
-                    alt=""
-                    width="40"
-                    height="40"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                    }}
-                  />
-                  <span>
-                    {p.apodo} <small>{p.grupo}</small>
-                  </span>
-                  <button type="button" className="familia__boton familia__boton--claro" onClick={() => quitar(p.id)}>
-                    Quitar de este celular
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <p role="status">{aviso}</p>
-            {descartando && (
-              <button
-                type="button"
-                className="familia__boton familia__boton--peligro"
-                onClick={() => {
-                  activarAudio();
-                  sonar('toque');
-                  setConfirmarDescarte(true);
-                }}
-              >
-                Quitar y descartar lo pendiente
-              </button>
-            )}
-          </section>
-        )}
-
         {activo === INVITADO && (hechas.length > 0 || progreso.heroe) && (
           <button
             type="button"
@@ -483,37 +436,6 @@ function ResumenProgreso({ cartilla, territorio, base, onVolver, onBorrar }: Pro
           </button>
         </p>
       </div>
-
-      {confirmarDescarte && descartando && (
-        <div className="familia__confirmar" role="alertdialog" aria-label="Quitar y descartar lo pendiente">
-          <div>
-            <p>
-              ¿Quitar a {nombreDescartando} de este celular y descartar lo que no ha subido? Esas actividades no llegarán a su cuenta del colegio desde este celular, aunque el avance que ya está en su cuenta no se toca.
-            </p>
-            <button
-              type="button"
-              className="familia__boton familia__boton--peligro"
-              onClick={() => {
-                setConfirmarDescarte(false);
-                quitar(descartando, true);
-              }}
-            >
-              Sí, quitar y descartar
-            </button>
-            <button
-              type="button"
-              className="familia__boton familia__boton--claro"
-              onClick={() => {
-                activarAudio();
-                sonar('toque');
-                setConfirmarDescarte(false);
-              }}
-            >
-              No quitar
-            </button>
-          </div>
-        </div>
-      )}
 
       {borrar && (
         <div className="familia__confirmar" role="alertdialog" aria-label="Borrar el avance">

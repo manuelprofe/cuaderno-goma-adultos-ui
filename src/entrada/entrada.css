@@ -284,6 +284,16 @@
   background: var(--crema);
 }
 
+.disco--pelota {
+  display: grid;
+  place-items: center;
+  border: 2.5px solid #e7cfa0;
+}
+
+.disco--pelota .pelota {
+  transform: translateY(-6px);
+}
+
 .disco img {
   width: 100%;
   height: 100%;
@@ -588,11 +598,115 @@
   }
 }
 
-/* Enlace discreto a la entrada de los adultos, debajo de "Para la familia". */
+/* Pie discreto en "¿Quién va a jugar?": "Soy el acudiente" y "Soy profe o coordinador". */
+.quien__pie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.pie-acudiente {
+  align-self: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--z-familia);
+  font-family: var(--f-ui);
+  font-size: 0.98rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pie-acudiente:focus-visible,
+.pie-adulto:focus-visible,
+.quien__acudiente-cancelar:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.quien__acudiente-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--superficie);
+  border: 2px solid var(--z-familia-borde);
+  box-shadow: var(--capa-1);
+  font-family: var(--f-ui);
+  text-align: left;
+}
+
+.quien__acudiente-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.quien__acudiente-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--z-familia);
+}
+
+.quien__acudiente-titulo {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--texto);
+}
+
+.quien__acudiente-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.38;
+  color: var(--texto-2);
+}
+
+.quien__acudiente-cancelar {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--z-familia-borde);
+  background: var(--z-familia-suave);
+  color: var(--z-familia);
+  font-family: var(--f-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  flex: none;
+}
+
+.cara--acudiente {
+  border-color: var(--z-familia-borde);
+}
+
+/* Enlace discreto a la entrada de los adultos, debajo de "Soy el acudiente". */
 .pie-adulto {
   align-self: center;
-  min-height: var(--toque);
-  margin-top: -8px;
+  min-height: 48px;
+  margin-top: -4px;
   padding: 0 20px;
   border: 0;
   background: none;

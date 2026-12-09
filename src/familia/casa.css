@@ -2769,6 +2769,138 @@
   line-height: 1.38;
 }
 
+/* Aviso de protección automática y bloque "Quitar a este niño de este celular" */
+.zfamilia__dispositivo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-color: rgb(180 56 68 / 0.28);
+  background: linear-gradient(180deg, #fffdfd 0%, #ffffff 100%);
+}
+
+.zfamilia__dispositivo-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zfamilia__dispositivo-txt h2 {
+  margin: 0;
+  font: 700 18px / 1.25 var(--f-ui);
+  color: var(--texto);
+}
+
+.zfamilia__dispositivo-txt p {
+  margin: 0;
+  font: 400 15px / 1.48 var(--f-ui);
+  color: var(--texto-2);
+}
+
+.zfamilia__boton-peligro {
+  min-height: var(--toque);
+  padding: 0 18px;
+  border-radius: var(--r-control);
+  border: 1.5px solid #b43844;
+  background: #fdf2f3;
+  color: #9e2632;
+  font: 700 15.5px / 1.2 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+.zfamilia__boton-peligro:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.zfamilia__proteccion {
+  margin: 0;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 500 13.5px / 1.4 var(--f-ui);
+  color: var(--texto-3);
+  text-align: center;
+}
+
+.zfamilia__modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  padding: 18px;
+  background: rgb(25 32 48 / 0.56);
+  display: grid;
+  place-items: center;
+}
+
+.zfamilia__modal-caja {
+  width: min(100%, 460px);
+  padding: 22px 20px;
+  border-radius: var(--r-panel);
+  background: var(--superficie);
+  border: 1.5px solid var(--linea-fuerte);
+  box-shadow: var(--capa-3);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zfamilia__modal-caja h2 {
+  margin: 0;
+  font: 800 20px / 1.2 var(--f-ui);
+  color: var(--texto);
+}
+
+.zfamilia__modal-caja p {
+  margin: 0;
+  font: 400 15px / 1.5 var(--f-ui);
+  color: var(--texto-2);
+}
+
+.zfamilia__modal-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.zfamilia__modal-acciones .zfamilia__boton-peligro,
+.zfamilia__modal-acciones .zfamilia__volver {
+  width: 100%;
+  justify-content: center;
+}
+
+@media screen and (min-width: 640px) {
+  .zfamilia__dispositivo {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .zfamilia__dispositivo-txt {
+    flex: 1;
+    min-width: 0;
+  }
+  .zfamilia__dispositivo .zfamilia__boton-peligro {
+    align-self: center;
+    flex: none;
+  }
+  .zfamilia__modal-acciones {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .zfamilia__modal-acciones .zfamilia__boton-peligro,
+  .zfamilia__modal-acciones .zfamilia__volver {
+    width: auto;
+    flex: 1;
+  }
+}
+
 @media print {
   .zfamilia {
     height: auto;
@@ -2779,6 +2911,9 @@
   .zfamilia__pestanas,
   .buzon__subtabs,
   .zfamilia__aviso-demo,
+  .zfamilia__dispositivo,
+  .zfamilia__proteccion,
+  .zfamilia__modal,
   .zfamilia button,
   .hoja-tarea__barra-pantalla,
   .aviso-sin-internet {
