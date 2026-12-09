@@ -1,11 +1,12 @@
 // Subvista infantil "Mis logros": pelota sin accesorios, estelas y calcomanías por conductas.
 // Sin puntajes, sin rankings y sin emojis; todo suena y se dice en voz alta al tocarlo.
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Basketball,
   Hash,
   LockSimple,
   Medal,
+  Palette,
   PencilSimple,
   PlusMinus,
   Sparkle,
@@ -15,15 +16,19 @@ import { activarAudio, decir, sonar, sonarBum } from '../audio';
 import { CALCOMANIAS, Calcomania } from '../Calcomania';
 import { Pelota } from '../Pelota';
 import {
+  COLORES_PELOTA,
+  colorPelotaDe,
   DISENOS_PELOTA,
   ESTELAS_PELOTA,
+  infoColorPelota,
   infoPelota,
   pelotaDe,
   resolverEstelaPelota,
+  type ColorPelota,
   type DisenoPelota,
   type IdEstelaPelota,
 } from '../pelotas';
-import { elegirEstela, elegirPelota, useProgreso, type Conducta } from '../progreso';
+import { elegirColorPelota, elegirEstela, elegirPelota, useProgreso, type Conducta } from '../progreso';
 import { CALCOMANIAS_EJEMPLO } from './datosFamilia';
 
 interface Props {
@@ -55,14 +60,11 @@ function IconoEstela({ id, colores }: { id: IdEstelaPelota; colores: readonly st
 export function VistaLogros({ idiomaVoz }: Props) {
   const progreso = useProgreso();
   const [rebote, setRebote] = useState(0);
-  const [pelotaSinImagen, setPelotaSinImagen] = useState(false);
   const diseno: DisenoPelota = pelotaDe(progreso.pelota);
+  const color: ColorPelota = colorPelotaDe(progreso.colorPelota);
+  const infoColor = infoColorPelota(color);
   const misionesHechas = Object.keys(progreso.misiones).length;
   const estelaActiva = resolverEstelaPelota(progreso.estela, misionesHechas);
-
-  useEffect(() => {
-    setPelotaSinImagen(false);
-  }, [diseno]);
 
   const usarEjemplo = progreso.registro.length === 0;
   const conteoPorConducta = (conducta: Exclude<Conducta, 'anterior'>): number => {
@@ -86,6 +88,20 @@ export function VistaLogros({ idiomaVoz }: Props) {
     sonarBum();
     setRebote((n) => n + 1);
     decir(infoPelota(id).saludo, idiomaVoz || 'es-CO');
+  };
+
+  const seleccionarColor = (id: ColorPelota) => {
+    activarAudio();
+    elegirColorPelota(id);
+    sonarBum();
+    setRebote((n) => n + 1);
+    const nuevoColor = infoColorPelota(id);
+    decir(
+      id === 'original'
+        ? `Tu pelota volvió a su color clásico.`
+        : `Elegiste el color ${nuevoColor.nombre} para tu pelota.`,
+      idiomaVoz || 'es-CO',
+    );
   };
 
   return (
@@ -116,7 +132,11 @@ export function VistaLogros({ idiomaVoz }: Props) {
         <button
           type="button"
           className="logros__escenario"
-          aria-label={`Tu pelota de ${infoPelota(diseno).nombre}, tócala para hacerla rebotar y escuchar su saludo`}
+          style={{
+            background: `radial-gradient(circle at 50% 35%, #ffffff 0%, ${infoColor.suave} 100%)`,
+            borderColor: infoColor.borde,
+          }}
+          aria-label={`Tu pelota de ${infoPelota(diseno).nombre}, color ${infoColor.nombre}, tócala para hacerla rebotar y escuchar su saludo`}
           onClick={() => {
             activarAudio();
             sonarBum();
@@ -125,25 +145,22 @@ export function VistaLogros({ idiomaVoz }: Props) {
           }}
         >
           <span className="logros__pelota-caja">
-            <span
-              className={`casa__pelota-respaldo${pelotaSinImagen ? ' casa__pelota-respaldo--visible' : ''}`}
-              aria-hidden="true"
-            >
-              <Basketball size={68} weight="duotone" />
-            </span>
             <Pelota
-              key={`${diseno}-${estelaActiva.id}-${rebote}`}
+              key={`${diseno}-${color}-${estelaActiva.id}-${rebote}`}
               diseno={diseno}
+              color={color}
               estela={estelaActiva.id}
               misionesHechas={Math.max(misionesHechas, 4)}
               tam={88}
               rebotando
               sonido={false}
               mostrarEstela
-              onErrorImagen={() => setPelotaSinImagen(true)}
             />
           </span>
-          <span style={{ fontWeight: 700, fontSize: 16 }}>Pelota de {infoPelota(diseno).nombre}</span>
+          <span style={{ fontWeight: 700, fontSize: 16 }}>
+            Pelota de {infoPelota(diseno).nombre}
+            {color !== 'original' ? ` · ${infoColor.nombre}` : ''}
+          </span>
         </button>
 
         <div className="logros__pelotas" role="group" aria-label="Elegir diseño de tu pelota">
@@ -157,6 +174,29 @@ export function VistaLogros({ idiomaVoz }: Props) {
             >
               <Basketball size={24} weight="duotone" aria-hidden="true" />
               <span>{p.nombre}</span>
+            </button>
+          ))}
+        </div>
+
+        <h4 className="logros__subtitulo">
+          <Palette size={22} weight="duotone" aria-hidden="true" />
+          <span>Color de tu pelota</span>
+        </h4>
+        <div className="logros__colores" role="group" aria-label="Elegir color de tu pelota">
+          {COLORES_PELOTA.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className="logros__color-item"
+              aria-pressed={color === c.id}
+              onClick={() => seleccionarColor(c.id)}
+            >
+              <span
+                className="logros__color-muestra"
+                style={{ background: c.hex, borderColor: c.borde }}
+                aria-hidden="true"
+              />
+              <span>{c.nombre}</span>
             </button>
           ))}
         </div>

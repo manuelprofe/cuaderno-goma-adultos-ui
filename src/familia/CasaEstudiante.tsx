@@ -5,7 +5,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
-  Basketball,
   BookOpen,
   CalendarBlank,
   CalendarDots,
@@ -26,7 +25,7 @@ import { olvidarMundo } from '../estadoMundo';
 import { fechaLargaCo } from '../horarioEscolar';
 import { dibujo } from '../marca';
 import { Pelota } from '../Pelota';
-import { infoPelota, pelotaDe } from '../pelotas';
+import { colorPelotaDe, infoColorPelota, infoPelota, pelotaDe } from '../pelotas';
 import { invitadoUsado, tareasDe, usePerfiles } from '../perfiles';
 import { hayRespaldoInvitado, INVITADO, perfilActivo, useActivo, useProgreso, usarPerfil } from '../progreso';
 import type { Cartilla, Territorio } from '../tipos';
@@ -122,7 +121,6 @@ export function CasaEstudiante({
   const [seccion, setSeccion] = useState<SeccionNino>('inicio');
   const [pistaFamilia, setPistaFamilia] = useState(false);
   const [rebote, setRebote] = useState(0);
-  const [pelotaSinImagen, setPelotaSinImagen] = useState(false);
   const [dobleToque, setDobleToque] = useState(() => leerDobleToque());
   const [seleccionada, setSeleccionada] = useState<TarjetaClave | null>(null);
   const [avisoJuegosCerrados, setAvisoJuegosCerrados] = useState(false);
@@ -146,9 +144,8 @@ export function CasaEstudiante({
   }, []);
 
   const disenoPelota = pelotaDe(progreso.pelota);
-  useEffect(() => {
-    setPelotaSinImagen(false);
-  }, [disenoPelota]);
+  const colorPelota = colorPelotaDe(progreso.colorPelota);
+  const infoColor = infoColorPelota(colorPelota);
 
   // Carga tareas desde el adaptador (024 o respaldo de ejemplo).
   useEffect(() => {
@@ -369,9 +366,10 @@ export function CasaEstudiante({
     activarAudio();
     sonarBum();
     setRebote((n) => n + 1);
+    const detalleColor = colorPelota !== 'original' ? ` de color ${infoColor.nombre.toLowerCase()}` : '';
     const saludo = apodo
-      ? `¡Hola, ${apodo}! Soy tu pelota de ${infoPelota(disenoPelota).nombre}. Toca una tarjeta para empezar.`
-      : `¡Hola! Soy tu pelota de ${infoPelota(disenoPelota).nombre}. Toca una tarjeta para empezar.`;
+      ? `¡Hola, ${apodo}! Soy tu pelota de ${infoPelota(disenoPelota).nombre}${detalleColor}. Toca una tarjeta para empezar.`
+      : `¡Hola! Soy tu pelota de ${infoPelota(disenoPelota).nombre}${detalleColor}. Toca una tarjeta para empezar.`;
     decir(saludo, idioma);
   };
 
@@ -538,28 +536,26 @@ export function CasaEstudiante({
               </section>
             )}
 
-            {/* Saludo con la pelota del niño (sin accesorios) rebotando arriba */}
+            {/* Saludo con la pelota del niño (con su color y diseño, sin accesorios) rebotando arriba */}
             <section className="casa__saludo" aria-label="Saludo de bienvenida">
               <button
                 type="button"
                 className="casa__pelota-btn"
-                aria-label="Toca tu pelota para escuchar su saludo"
+                style={{
+                  background: `radial-gradient(circle at 50% 35%, #ffffff 0%, ${infoColor.suave} 100%)`,
+                  borderColor: infoColor.borde,
+                }}
+                aria-label={`Tu pelota de ${infoPelota(disenoPelota).nombre}${colorPelota !== 'original' ? `, color ${infoColor.nombre}` : ''}. Tócala para escuchar su bum`}
                 onClick={saludarConPelota}
               >
-                <span
-                  className={`casa__pelota-respaldo${pelotaSinImagen ? ' casa__pelota-respaldo--visible' : ''}`}
-                  aria-hidden="true"
-                >
-                  <Basketball size={54} weight="duotone" />
-                </span>
                 <Pelota
-                  key={`${disenoPelota}-${rebote}`}
+                  key={`${disenoPelota}-${colorPelota}-${rebote}`}
                   diseno={disenoPelota}
+                  color={colorPelota}
                   tam={74}
                   rebotando
                   sonido={false}
                   mostrarEstela={false}
-                  onErrorImagen={() => setPelotaSinImagen(true)}
                 />
               </button>
               <div className="casa__saludo-txt">
