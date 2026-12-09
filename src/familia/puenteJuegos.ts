@@ -126,6 +126,116 @@ export function abrirJuegoPrincipal(
   return { tipo: 'juego-local' };
 }
 
+export interface MisionEnCurso {
+  misionId: string;
+  cartillaId: string;
+  titulo?: string;
+  guardadaEn: string;
+}
+
+const claveMisionEnCurso = (estudianteId: string) =>
+  `cuaderno.nino.${estudianteId || INVITADO}.misionEnCurso`;
+
+export function leerMisionEnCurso(estudianteId: string): MisionEnCurso | null {
+  try {
+    const crudo = localStorage.getItem(claveMisionEnCurso(estudianteId));
+    if (!crudo) return null;
+    const dato = JSON.parse(crudo) as Partial<MisionEnCurso>;
+    if (typeof dato.misionId === 'string' && typeof dato.cartillaId === 'string') {
+      return {
+        misionId: dato.misionId,
+        cartillaId: dato.cartillaId,
+        titulo: typeof dato.titulo === 'string' ? dato.titulo : undefined,
+        guardadaEn: typeof dato.guardadaEn === 'string' ? dato.guardadaEn : '',
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function guardarMisionEnCurso(
+  estudianteId: string,
+  mision: Omit<MisionEnCurso, 'guardadaEn'>,
+): void {
+  try {
+    localStorage.setItem(
+      claveMisionEnCurso(estudianteId),
+      JSON.stringify({ ...mision, guardadaEn: new Date().toISOString() }),
+    );
+  } catch {
+    /* sin almacenamiento local */
+  }
+}
+
+export function limpiarMisionEnCurso(estudianteId: string, misionId?: string): void {
+  try {
+    if (misionId) {
+      const actual = leerMisionEnCurso(estudianteId);
+      if (actual && actual.misionId !== misionId) return;
+    }
+    localStorage.removeItem(claveMisionEnCurso(estudianteId));
+  } catch {
+    /* sin almacenamiento local */
+  }
+}
+
+/**
+ * Busca la última misión que el niño dejó a medias según el progreso local:
+ * 1) Una misión en curso guardada al entrar sin terminarla en esta cartilla.
+ * 2) El destino elegido en progreso local que todavía no esté completado.
+ */
+export function misionParaContinuar(
+  estudianteId: string,
+  cartillaId: string,
+  misionesCartilla: readonly { id: string; titulo: string }[],
+  progreso: { destino?: string; misiones: Record<string, unknown> },
+): { id: string; titulo: string } | null {
+  const guardada = leerMisionEnCurso(estudianteId);
+  if (guardada && guardada.cartillaId === cartillaId) {
+    const encontrada = misionesCartilla.find((m) => m.id === guardada.misionId);
+    if (encontrada) return { id: encontrada.id, titulo: encontrada.titulo };
+  }
+  if (progreso.destino && !progreso.misiones[progreso.destino]) {
+    const destino = misionesCartilla.find((m) => m.id === progreso.destino);
+    if (destino) return { id: destino.id, titulo: destino.titulo };
+  }
+  return null;
+}
+
+/**
+ * Abre la última misión que el niño dejó a medias o, si no hay ninguna, el juego principal.
+ */
+export function abrirJuegoOContinuar(
+  nino: NinoPuente | string,
+  misionPendiente: { id: string; titulo?: string } | null,
+  opciones?: {
+    onContinuarMision?: (misionId: string) => void;
+    onJuegoLocal?: () => void;
+    onCerrado?: () => void;
+  },
+): ResultadoPuente {
+  if (!puedeAbrirJuegos()) {
+    opciones?.onCerrado?.();
+    return { tipo: 'cerrado' };
+  }
+  if (misionPendiente) {
+    const url = urlJuegoPrincipal3D(nino);
+    if (url) {
+      const separador = url.includes('?') ? '&' : '?';
+      const urlConMision = `${url}${separador}mision=${encodeURIComponent(misionPendiente.id)}`;
+      location.assign(urlConMision);
+      return { tipo: 'juego-3d', url: urlConMision };
+    }
+    if (opciones?.onContinuarMision) {
+      opciones.onContinuarMision(misionPendiente.id);
+      return { tipo: 'mision-local', misionId: misionPendiente.id };
+    }
+  }
+  return abrirJuegoPrincipal(nino, opciones);
+}
+
 /**
  * Abre una tarea juego:
  * - Si trae `misionId`, abre la misión local como hoy (respetando juegosAbiertos).

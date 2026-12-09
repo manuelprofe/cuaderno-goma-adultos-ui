@@ -538,6 +538,20 @@
   letter-spacing: -0.01em;
 }
 
+.casa__tarjeta-sub {
+  max-width: 100%;
+  font: 700 13px / 1.2 var(--f-nino);
+  color: #6b4600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.casa__tarjeta-sello--seguir {
+  background: var(--z-colegio);
+  color: #ffffff;
+}
+
 .casa__tarjeta-sello {
   position: absolute;
   top: 10px;

@@ -41,8 +41,8 @@ interface Props {
   onBorrar: () => void;
   /** Enlaza al juego local del niño cuando el puente decide abrir la cartilla actual. */
   onJugar?: () => void;
-  /** Enlaza a una misión local cuando el puente abre una tarea con misionId. */
-  onAbrirMision?: (misionId: string, tareaId: string) => void;
+  /** Enlaza a una misión local cuando el puente abre una tarea o continúa una misión a medias. */
+  onAbrirMision?: (misionId: string, tareaId?: string) => void;
 }
 
 const MAX_PRACTICAR = 3;
@@ -86,7 +86,7 @@ export function Familia(props: Props) {
     else navegar('/mapa');
   };
 
-  const abrirMisionLocal = (misionId: string, tareaId: string) => {
+  const abrirMisionLocal = (misionId: string, tareaId?: string) => {
     if (props.onAbrirMision) props.onAbrirMision(misionId, tareaId);
     else navegar(`/mision/${encodeURIComponent(misionId)}`);
   };

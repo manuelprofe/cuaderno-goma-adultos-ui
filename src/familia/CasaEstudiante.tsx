@@ -42,10 +42,11 @@ import {
   type TareaJuego,
 } from './datosFamilia';
 import {
-  abrirJuegoPrincipal,
+  abrirJuegoOContinuar,
   abrirTareaJuego,
   gradoDeCartilla,
   leerYLimpiarTareaHecha,
+  misionParaContinuar,
   TEXTO_JUEGOS_CERRADOS,
   TITULO_JUEGOS_CERRADOS,
 } from './puenteJuegos';
@@ -73,12 +74,20 @@ function temaCortoParaSaludo(tarea: TareaJuego): string {
 function construirSaludoRegreso(
   apodo: string,
   primeraPendiente: TareaJuego | null,
+  misionPendiente: { id: string; titulo: string } | null,
 ): { frase: string; tarjetaSugerida: TarjetaClave; etiquetaSugerida: string } {
   const inicio = apodo ? `Hola, ${apodo},` : 'Hola,';
   if (primeraPendiente) {
     return {
       frase: `${inicio} te espera una tarea de ${temaCortoParaSaludo(primeraPendiente)}.`,
       tarjetaSugerida: 'tareas',
+      etiquetaSugerida: 'Para hoy',
+    };
+  }
+  if (misionPendiente) {
+    return {
+      frase: `${inicio} puedes seguir jugando ${misionPendiente.titulo} donde quedaste.`,
+      tarjetaSugerida: 'jugar',
       etiquetaSugerida: 'Para hoy',
     };
   }
@@ -94,7 +103,7 @@ export interface PropsCasaEstudiante {
   territorio: Territorio;
   onVolver: () => void;
   onJugar: () => void;
-  onAbrirMision: (misionId: string, tareaId: string) => void;
+  onAbrirMision: (misionId: string, tareaId?: string) => void;
   onAbrirFamilia: () => void;
 }
 
@@ -215,9 +224,13 @@ export function CasaEstudiante({
     () => tareasCombinadas.filter((t) => !t.hecha).length,
     [tareasCombinadas],
   );
+  const misionAContinuar = useMemo(
+    () => misionParaContinuar(activo, cartilla.id, territorio.misiones, progreso),
+    [activo, cartilla.id, territorio.misiones, progreso],
+  );
   const saludoRegreso = useMemo(
-    () => construirSaludoRegreso(apodo, primeraPendiente),
-    [apodo, primeraPendiente],
+    () => construirSaludoRegreso(apodo, primeraPendiente, misionAContinuar),
+    [apodo, primeraPendiente, misionAContinuar],
   );
 
   // Saludo de regreso: al abrir la casa, Goma dice en voz alta el apodo del niño y lo que le toca hoy.
@@ -269,13 +282,17 @@ export function CasaEstudiante({
   };
 
   const abrirJugar = () => {
-    abrirJuegoPrincipal(
+    abrirJuegoOContinuar(
       {
         id: activo,
         cartillaId: cartilla.id,
         grado: gradoDeCartilla(cartilla.id, cartilla.grado),
       },
+      misionAContinuar,
       {
+        onContinuarMision: (misionId) => {
+          onAbrirMision(misionId);
+        },
         onJuegoLocal: onJugar,
         onCerrado: () => {
           setAvisoJuegosCerrados(true);
@@ -669,16 +686,29 @@ export function CasaEstudiante({
               <button
                 type="button"
                 className={`casa__tarjeta casa__tarjeta--jugar${seleccionada === 'jugar' ? ' casa__tarjeta--seleccionada' : ''}${saludoRegreso.tarjetaSugerida === 'jugar' ? ' casa__tarjeta--sugerida' : ''}`}
-                onClick={() => manejarTarjeta('jugar', 'Jugar', abrirJugar, 'fiesta')}
+                onClick={() =>
+                  manejarTarjeta(
+                    'jugar',
+                    misionAContinuar ? `Jugar. Seguir en ${misionAContinuar.titulo}` : 'Jugar',
+                    abrirJugar,
+                    'fiesta',
+                  )
+                }
               >
                 {saludoRegreso.tarjetaSugerida === 'jugar' && (
                   <span className="casa__tarjeta-hoy">{saludoRegreso.etiquetaSugerida}</span>
+                )}
+                {misionAContinuar && (
+                  <span className="casa__tarjeta-sello casa__tarjeta-sello--seguir">Seguir</span>
                 )}
                 {seleccionada === 'jugar' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
                 <span className="casa__tarjeta-ico" aria-hidden="true">
                   <GameController size={48} weight="duotone" />
                 </span>
                 <span className="casa__tarjeta-nombre">Jugar</span>
+                {misionAContinuar && (
+                  <span className="casa__tarjeta-sub">{misionAContinuar.titulo}</span>
+                )}
               </button>
 
               <button

@@ -23,7 +23,7 @@ import { Unir } from './entrada/Unir';
 import { Disco, type Paquete } from './entrada/comun';
 import { rutaCartilla } from './cartillas';
 import { fijarCartillasEnUso, fijarMomentoSeguro } from './sinConexion';
-import { rutaRegresoTareaHecha } from './familia/puenteJuegos';
+import { guardarMisionEnCurso, limpiarMisionEnCurso, rutaRegresoTareaHecha } from './familia/puenteJuegos';
 
 const MS_CORTINA = 420;
 /** Celular quieto este rato con más de un niño: al volver se pregunta otra vez quién juega. */
@@ -214,6 +214,13 @@ export function App() {
     };
   }, [varios, territorio]);
 
+  // Guarda la última misión abierta por el niño para retomarla si sale a medias ("Seguir donde quedé").
+  useEffect(() => {
+    if (pantalla.tipo === 'mision' && mision) {
+      guardarMisionEnCurso(activo, { misionId: mision.id, cartillaId, titulo: mision.titulo });
+    }
+  }, [pantalla.tipo, mision, activo, cartillaId]);
+
   // Salir de una misión con el atrás del celular: que no siga sonando la voz del juego.
   const tipoAnterior = useRef(pantalla.tipo);
   useEffect(() => {
@@ -389,15 +396,15 @@ export function App() {
   /** Abre el juego local actual (mapa, puerta de materias o selector de grado) desde el puente de juegos. */
   const irAlJuegoLocal = () =>
     irA(activo === INVITADO && !hayVistaPrevia && !invitadoUsado() ? { tipo: 'escoger' } : alEntrar(activo));
-  /** Abre una misión local desde una tarea de la casa del niño, recordando volver a /familia. */
-  const irAMisionDesdeCasa = (misionId: string, tareaId: string) => {
+  /** Abre una misión local desde la casa del niño (por tarea o para seguir donde quedó). */
+  const irAMisionDesdeCasa = (misionId: string, tareaId?: string) => {
     const indice = territorio.misiones.findIndex((m) => m.id === misionId);
     if (indice < 0) {
       irAlJuegoLocal();
       return;
     }
     if (sinHeroe && cartilla.heroes[0]) elegirHeroe(cartilla.heroes[0].id);
-    setTareaEnJuego(tareaId);
+    setTareaEnJuego(tareaId ?? null);
     irA({ tipo: 'mision', indice });
   };
   const materias = activo === INVITADO ? [] : materiasDe(activo);
@@ -639,6 +646,7 @@ export function App() {
             vozHistoria={cartilla.idiomaHistoria}
             imagenHeroe={heroe?.imagen}
             onTerminar={() => {
+              limpiarMisionEnCurso(activo, mision.id);
               if (activo !== INVITADO) marcarTarea(activo, cartillaId, mision.id);
               const tareaId = tareaEnJuego;
               setTareaEnJuego(null);
