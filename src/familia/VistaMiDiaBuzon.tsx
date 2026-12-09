@@ -1,6 +1,7 @@
 // Pantallas de la familia: "Mi día" y "Buzón de familias" (ficha docs/fichas/mi-dia-y-buzon.md).
 // Se cargan bajo demanda desde Familia.tsx para no sumar peso a la portada del niño.
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { WifiSlash } from '@phosphor-icons/react';
 import './miDia.css';
 import { activarAudio, callar, decir, sonar } from '../audio';
 import { rutaCartilla } from '../cartillas';
@@ -8,6 +9,13 @@ import { dibujo } from '../marca';
 import { hayNube } from '../perfiles';
 import { INVITADO } from '../progreso';
 import { infoUniforme, UniformeSvg } from '../UniformeSvg';
+import {
+  actualizarCacheMiDia,
+  estaSinInternet,
+  leerMiDiaEnCache,
+  miDia as cargarMiDia,
+  useEstadoConexion,
+} from './datosFamilia';
 import {
   ahoraColombia,
   DIAS_ESCOLARES,
@@ -90,6 +98,7 @@ export function VistaMiDiaBuzon({
   cartillaId,
   idiomaVoz,
   datosEjemplo,
+  ocultarAvisoOffline = false,
 }: {
   vista: 'mi-dia' | 'buzon';
   estudianteId: string;
@@ -98,19 +107,36 @@ export function VistaMiDiaBuzon({
   idiomaVoz: string;
   /** Datos locales de respaldo cuando todavía no hay conexión o migración aplicada. */
   datosEjemplo?: DatosMiDiaFamilia;
+  /** Si el contenedor padre ya muestra el aviso "Sin internet: viendo lo último guardado". */
+  ocultarAvisoOffline?: boolean;
 }) {
   const sinTarjeta = estudianteId === INVITADO;
-  const modoEjemploInicial = Boolean(datosEjemplo && (sinTarjeta || !hayNube));
+  const conexion = useEstadoConexion(estudianteId);
   const [estado, setEstado] = useState<{
     cargando: boolean;
     datos: DatosMiDiaFamilia | null | undefined;
     error: string;
     esEjemplo: boolean;
-  }>({
-    cargando: !sinTarjeta && hayNube,
-    datos: modoEjemploInicial ? datosEjemplo : undefined,
-    error: '',
-    esEjemplo: modoEjemploInicial,
+    desdeCache: boolean;
+  }>(() => {
+    const cache = leerMiDiaEnCache(estudianteId);
+    if (cache) {
+      return {
+        cargando: false,
+        datos: cache.datos,
+        error: '',
+        esEjemplo: cache.esEjemplo,
+        desdeCache: estaSinInternet(),
+      };
+    }
+    const modoEjemploInicial = Boolean(datosEjemplo && (sinTarjeta || !hayNube));
+    return {
+      cargando: !sinTarjeta && hayNube && !estaSinInternet(),
+      datos: modoEjemploInicial ? datosEjemplo : undefined,
+      error: '',
+      esEjemplo: modoEjemploInicial,
+      desdeCache: false,
+    };
   });
   const [titulos, setTitulos] = useState<Record<string, string>>({});
   const [version, setVersion] = useState(0);
@@ -118,40 +144,71 @@ export function VistaMiDiaBuzon({
   useEffect(() => callar, []);
 
   useEffect(() => {
-    if (sinTarjeta || !hayNube) {
-      setEstado({
-        cargando: false,
-        datos: datosEjemplo ?? undefined,
-        error: '',
-        esEjemplo: Boolean(datosEjemplo),
-      });
-      return;
-    }
     let vivo = true;
-    setEstado((e) => ({ ...e, cargando: true, error: '', esEjemplo: false }));
-    import('../nube')
-      .then((n) => n.miDiaFamilia(estudianteId))
-      .then((datos) => {
+    const cache = leerMiDiaEnCache(estudianteId);
+    if (cache) {
+      setEstado((e) => ({
+        ...e,
+        cargando: false,
+        datos: cache.datos,
+        error: '',
+        esEjemplo: cache.esEjemplo,
+        desdeCache: estaSinInternet(),
+      }));
+    } else if (!sinTarjeta && hayNube && !estaSinInternet()) {
+      setEstado((e) => ({ ...e, cargando: true, error: '', esEjemplo: false, desdeCache: false }));
+    }
+
+    void cargarMiDia(estudianteId, cartillaId)
+      .then((res) => {
         if (!vivo) return;
-        if (datos === null && datosEjemplo) {
-          setEstado({ cargando: false, datos: datosEjemplo, error: '', esEjemplo: true });
-          return;
+        const datosFinales = res.esEjemplo && datosEjemplo ? datosEjemplo : res.datos;
+        if (res.esEjemplo && datosEjemplo) {
+          actualizarCacheMiDia(estudianteId, datosEjemplo, true);
         }
-        setEstado({ cargando: false, datos, error: '', esEjemplo: false });
+        setEstado({
+          cargando: false,
+          datos: datosFinales,
+          error: '',
+          esEjemplo: res.esEjemplo,
+          desdeCache: Boolean(res.desdeCache),
+        });
       })
       .catch(() => {
         if (!vivo) return;
+        const respaldo = leerMiDiaEnCache(estudianteId);
+        if (respaldo) {
+          setEstado({
+            cargando: false,
+            datos: respaldo.datos,
+            error: '',
+            esEjemplo: respaldo.esEjemplo,
+            desdeCache: true,
+          });
+          return;
+        }
+        if (datosEjemplo) {
+          setEstado({
+            cargando: false,
+            datos: datosEjemplo,
+            error: '',
+            esEjemplo: true,
+            desdeCache: true,
+          });
+          return;
+        }
         setEstado({
           cargando: false,
           datos: undefined,
           error: 'No pudimos cargar los datos del colegio en este momento, así que revise su conexión e intente de nuevo.',
           esEjemplo: false,
+          desdeCache: false,
         });
       });
     return () => {
       vivo = false;
     };
-  }, [estudianteId, sinTarjeta, version, datosEjemplo]);
+  }, [estudianteId, cartillaId, sinTarjeta, version, datosEjemplo, conexion.sinInternet]);
 
   const cartillaParaTemas = estado.datos?.cartilla_id || cartillaId;
   useEffect(() => {
@@ -164,12 +221,29 @@ export function VistaMiDiaBuzon({
   }, [cartillaParaTemas, estado.datos?.temas?.length]);
 
   const alActualizarDatos = (cambio: (prev: DatosMiDiaFamilia) => DatosMiDiaFamilia) => {
-    setEstado((prev) => (prev.datos ? { ...prev, datos: cambio(prev.datos) } : prev));
+    setEstado((prev) => {
+      if (!prev.datos) return prev;
+      const nuevos = cambio(prev.datos);
+      actualizarCacheMiDia(estudianteId, nuevos, prev.esEjemplo);
+      return { ...prev, datos: nuevos };
+    });
   };
+
+  const mostrarBannerOffline = !ocultarAvisoOffline && (conexion.sinInternet || estado.desdeCache);
 
   if (vista === 'mi-dia') {
     return (
-      <MiDiaFamilia
+      <>
+        {mostrarBannerOffline && (
+          <div className="aviso-sin-internet" role="status" aria-live="polite" style={{ marginBottom: 14 }}>
+            <WifiSlash size={22} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
+            <div className="aviso-sin-internet__txt">
+              <strong>Sin internet: viendo lo último guardado</strong>
+              <span>Apenas vuelva la señal se actualizarán los avisos y el horario del grupo.</span>
+            </div>
+          </div>
+        )}
+        <MiDiaFamilia
         estudianteId={estudianteId}
         apodo={apodo}
         idiomaVoz={idiomaVoz}
@@ -189,25 +263,37 @@ export function VistaMiDiaBuzon({
           }))
         }
       />
+      </>
     );
   }
 
   return (
-    <BuzonFamilia
-      estudianteId={estudianteId}
-      idiomaVoz={idiomaVoz}
-      sinTarjeta={sinTarjeta}
-      esEjemplo={estado.esEjemplo}
-      cargando={estado.cargando}
-      datos={estado.datos}
-      error={estado.error}
-      alNuevoMensaje={(msg) =>
-        alActualizarDatos((d) => ({
-          ...d,
-          mensajes: [msg, ...d.mensajes],
-        }))
-      }
-    />
+    <>
+      {mostrarBannerOffline && (
+        <div className="aviso-sin-internet" role="status" aria-live="polite" style={{ marginBottom: 14 }}>
+          <WifiSlash size={22} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
+          <div className="aviso-sin-internet__txt">
+            <strong>Sin internet: viendo lo último guardado</strong>
+            <span>Cuando vuelva la señal podrá enviar nuevos mensajes al docente.</span>
+          </div>
+        </div>
+      )}
+      <BuzonFamilia
+        estudianteId={estudianteId}
+        idiomaVoz={idiomaVoz}
+        sinTarjeta={sinTarjeta}
+        esEjemplo={estado.esEjemplo}
+        cargando={estado.cargando}
+        datos={estado.datos}
+        error={estado.error}
+        alNuevoMensaje={(msg) =>
+          alActualizarDatos((d) => ({
+            ...d,
+            mensajes: [msg, ...d.mensajes],
+          }))
+        }
+      />
+    </>
   );
 }
 

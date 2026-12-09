@@ -2725,6 +2725,50 @@
   gap: 4px;
 }
 
+/* Aviso suave de modo sin internet y sincronización de cola */
+.aviso-sin-internet {
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: #fff9e8;
+  border: 1.5px solid #e0be6b;
+  color: #5c4200;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--f-nino);
+}
+
+.aviso-sin-internet--familia {
+  border-radius: var(--r-control);
+  font-family: var(--f-ui);
+}
+
+.aviso-sin-internet--ok {
+  background: var(--z-colegio-suave);
+  border-color: var(--z-colegio-borde);
+  color: var(--z-colegio);
+}
+
+.aviso-sin-internet__txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.aviso-sin-internet__txt strong {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.aviso-sin-internet__txt span {
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.38;
+}
+
 @media print {
   .zfamilia {
     height: auto;
@@ -2736,7 +2780,8 @@
   .buzon__subtabs,
   .zfamilia__aviso-demo,
   .zfamilia button,
-  .hoja-tarea__barra-pantalla {
+  .hoja-tarea__barra-pantalla,
+  .aviso-sin-internet {
     display: none !important;
   }
   .zfamilia--imprimiendo-tarea .zfamilia__cuerpo {

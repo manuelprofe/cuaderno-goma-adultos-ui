@@ -185,13 +185,17 @@ export function App() {
 
   // Lo jugado por los niños con tarjeta sube cuando hay red, fuera de las misiones.
   useEffect(() => {
-    if (pantalla.tipo === 'mapa' || pantalla.tipo === 'inicio') {
+    if (pantalla.tipo === 'mapa' || pantalla.tipo === 'inicio' || pantalla.tipo === 'familia') {
       void sincronizar();
       void traerTareas();
+      void import('./familia/datosFamilia').then((m) => m.sincronizarPendientesFamilia()).catch(() => undefined);
     }
   }, [pantalla.tipo]);
   useEffect(() => {
-    const alVolverLaRed = () => void sincronizar();
+    const alVolverLaRed = () => {
+      void sincronizar();
+      void import('./familia/datosFamilia').then((m) => m.sincronizarPendientesFamilia()).catch(() => undefined);
+    };
     window.addEventListener('online', alVolverLaRed);
     return () => window.removeEventListener('online', alVolverLaRed);
   }, []);
@@ -233,19 +237,37 @@ export function App() {
   useEffect(() => {
     let vigente = true;
     setFallo(false);
+    const claveCacheCartilla = `cuaderno.familia.cache.cartilla.${cartillaId}`;
+    const aplicarCartilla = (c: Cartilla) => {
+      // Progreso de antes de la opción B: las misiones de voz ya hechas reciben "pronunciar".
+      fijarCartilla(c.id);
+      reconocerVoz(c.territorios.flatMap((t) => t.misiones.filter((m) => m.plantilla === 'di-brilla').map((m) => m.id)));
+      configurarVoz(BASE, c.voz);
+      setCargada({ id: cartillaId, datos: c });
+      traerAvanceDe(activo, c.id);
+    };
     fetch(`${BASE}cartilla.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((c: Cartilla) => {
         if (!vigente) return;
-        // Progreso de antes de la opción B: las misiones de voz ya hechas reciben "pronunciar".
-        fijarCartilla(c.id);
-        reconocerVoz(c.territorios.flatMap((t) => t.misiones.filter((m) => m.plantilla === 'di-brilla').map((m) => m.id)));
-        configurarVoz(BASE, c.voz);
-        setCargada({ id: cartillaId, datos: c });
-        traerAvanceDe(activo, c.id);
+        try {
+          localStorage.setItem(claveCacheCartilla, JSON.stringify(c));
+        } catch {
+          /* sin espacio en almacenamiento local */
+        }
+        aplicarCartilla(c);
       })
       .catch(() => {
         if (!vigente) return;
+        try {
+          const guardada = localStorage.getItem(claveCacheCartilla);
+          if (guardada) {
+            aplicarCartilla(JSON.parse(guardada) as Cartilla);
+            return;
+          }
+        } catch {
+          /* sin caché local válida */
+        }
         // Eligió en la puerta una materia que este aparato no guardó y no hay red: vuelve a la de su grupo.
         if (activo !== INVITADO && volverAMateriaDelGrupo(activo)) {
           setAMateria(true);

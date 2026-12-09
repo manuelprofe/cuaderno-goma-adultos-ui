@@ -11,6 +11,7 @@ import {
   ChatsCircle,
   CheckCircle,
   ClipboardText,
+  CloudCheck,
   EnvelopeSimple,
   GraduationCap,
   HandTap,
@@ -21,6 +22,7 @@ import {
   ShieldCheck,
   SpeakerHigh,
   Users,
+  WifiSlash,
 } from '@phosphor-icons/react';
 import { activarAudio, callar, decir, sonar } from '../audio';
 import { ahoraColombia, fechaHoraCo, fechaLargaCo } from '../horarioEscolar';
@@ -43,6 +45,7 @@ import {
   MOTIVOS_INASISTENCIA,
   notas as cargarNotas,
   tareasJuego as cargarTareasJuego,
+  useEstadoConexion,
   type EstadoChatGrupo,
   type NotaPublicada,
   type ResumenAsistencia,
@@ -84,6 +87,7 @@ export function ZonaFamilia({
   const [pestana, setPestana] = useState<PestanaAdulto>('progreso');
   const [dobleToque, setDobleToque] = useState(() => leerDobleToque());
   const [tareaAImprimir, setTareaAImprimir] = useState<TareaJuego | null>(null);
+  const conexion = useEstadoConexion(estudianteId);
   const idioma = idiomaVoz || 'es-CO';
 
   useEffect(() => callar, [pestana]);
@@ -136,6 +140,36 @@ export function ZonaFamilia({
       </header>
 
       <main className="zfamilia__cuerpo">
+        {conexion.sinInternet && (
+          <div className="aviso-sin-internet aviso-sin-internet--familia" role="status" aria-live="polite">
+            <WifiSlash size={22} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
+            <div className="aviso-sin-internet__txt">
+              <strong>Sin internet: viendo lo último guardado</strong>
+              <span>
+                {conexion.pendientes > 0
+                  ? `Hay ${conexion.pendientes === 1 ? '1 actividad jugada' : `${conexion.pendientes} actividades jugadas`} en cola que se enviarán automáticamente al volver la conexión.`
+                  : 'Lo que el niño juegue sin señal quedará en cola y se enviará solo cuando vuelva la conexión.'}
+              </span>
+            </div>
+          </div>
+        )}
+
+        {!conexion.sinInternet && conexion.recienEnviados > 0 && (
+          <div
+            className="aviso-sin-internet aviso-sin-internet--familia aviso-sin-internet--ok"
+            role="status"
+            aria-live="polite"
+          >
+            <CloudCheck size={22} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
+            <div className="aviso-sin-internet__txt">
+              <strong>Conexión restablecida</strong>
+              <span>
+                Ya se enviaron {conexion.recienEnviados === 1 ? 'los resultados de 1 actividad' : `los resultados de ${conexion.recienEnviados} actividades`} que estaban en cola.
+              </span>
+            </div>
+          </div>
+        )}
+
         {ninos.length > 1 && (
           <div className="casa__perfiles" role="group" aria-label="Elegir estudiante">
             {ninos.map((n) => (
@@ -1182,6 +1216,7 @@ function VistaBuzonYChat({
             cartillaId={cartillaId}
             idiomaVoz={idioma}
             datosEjemplo={datosEjemplo}
+            ocultarAvisoOffline
           />
         </Suspense>
       ) : (

@@ -9,6 +9,7 @@ import {
   CalendarBlank,
   CalendarDots,
   ClipboardText,
+  CloudCheck,
   FilmStrip,
   GameController,
   LockSimple,
@@ -17,6 +18,7 @@ import {
   SealCheck,
   SpeakerHigh,
   SpeakerSlash,
+  WifiSlash,
   X,
 } from '@phosphor-icons/react';
 import { activarAudio, callar, decir, fijarSilencio, sonar, sonarBum, useSilencio } from '../audio';
@@ -39,7 +41,9 @@ import {
   guardarResultadoTarea,
   leerCalcomaniasVistas,
   leerDobleToque,
+  leerTareasEnCache,
   tareasJuego,
+  useEstadoConexion,
   type ConductaCalcomania,
   type ConteoCalcomanias,
   type TareaJuego,
@@ -139,9 +143,11 @@ export function CasaEstudiante({
   const [avisoJuegosCerrados, setAvisoJuegosCerrados] = useState(false);
   const [tareaCelebrada, setTareaCelebrada] = useState<{ id: string; titulo: string } | null>(null);
   const [tareaMuyProntoInicial, setTareaMuyProntoInicial] = useState<TareaJuego | null>(null);
-  const [tareasAdaptador, setTareasAdaptador] = useState<TareaJuego[]>([]);
+  const [tareasAdaptador, setTareasAdaptador] = useState<TareaJuego[]>(() => leerTareasEnCache(activo) ?? []);
+  const [tareasDesdeCache, setTareasDesdeCache] = useState(false);
   const [tareasCargadas, setTareasCargadas] = useState(false);
   const [versionTareas, setVersionTareas] = useState(0);
+  const conexion = useEstadoConexion(activo);
   const saludoReproducidoRef = useRef<string | null>(null);
   const celebracionAlEntrarRef = useRef(false);
 
@@ -160,14 +166,17 @@ export function CasaEstudiante({
   const colorPelota = colorPelotaDe(progreso.colorPelota);
   const infoColor = infoColorPelota(colorPelota);
 
-  // Carga tareas desde el adaptador (024 o respaldo de ejemplo).
+  // Carga tareas desde el adaptador (024, caché local sin internet o respaldo de ejemplo).
   useEffect(() => {
     let vivo = true;
+    const previas = leerTareasEnCache(activo);
+    if (previas) setTareasAdaptador(previas);
     setTareasCargadas(false);
     void tareasJuego(activo)
       .then((res) => {
         if (!vivo) return;
         setTareasAdaptador(res.tareas);
+        setTareasDesdeCache(Boolean(res.desdeCache));
         setTareasCargadas(true);
       })
       .catch(() => {
@@ -176,7 +185,7 @@ export function CasaEstudiante({
     return () => {
       vivo = false;
     };
-  }, [activo, versionTareas]);
+  }, [activo, versionTareas, conexion.sinInternet]);
 
   // Regreso del juego con ?tarea-hecha=<id>: suena fiesta, Goma celebra, muestra sello y limpia la URL.
   useEffect(() => {
@@ -450,6 +459,32 @@ export function CasaEstudiante({
       </header>
 
       <main className="casa__cuerpo">
+        {(conexion.sinInternet || tareasDesdeCache) && (
+          <div className="aviso-sin-internet" role="status" aria-live="polite">
+            <WifiSlash size={22} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
+            <div className="aviso-sin-internet__txt">
+              <strong>Sin internet: viendo lo último guardado</strong>
+              <span>
+                {conexion.pendientes > 0
+                  ? `Tienes ${conexion.pendientes === 1 ? '1 actividad jugada' : `${conexion.pendientes} actividades jugadas`} en cola para enviar apenas vuelva la señal.`
+                  : 'Puedes abrir tu casa, Mi día y las tareas cargadas; lo que juegues quedará guardado y se enviará solo al volver la conexión.'}
+              </span>
+            </div>
+          </div>
+        )}
+
+        {!conexion.sinInternet && conexion.recienEnviados > 0 && (
+          <div className="aviso-sin-internet aviso-sin-internet--ok" role="status" aria-live="polite">
+            <CloudCheck size={22} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
+            <div className="aviso-sin-internet__txt">
+              <strong>Volvió la conexión</strong>
+              <span>
+                Ya enviamos {conexion.recienEnviados === 1 ? 'lo último que jugaste' : `las ${conexion.recienEnviados} actividades que jugaste`} sin internet.
+              </span>
+            </div>
+          </div>
+        )}
+
         {seccion === 'inicio' && (
           <>
             {/* Aviso de celebración cuando el niño regresa de una tarea hecha (?tarea-hecha=<id>) */}
@@ -890,6 +925,7 @@ export function CasaEstudiante({
               cartillaId={cartilla.id}
               idiomaVoz={idioma}
               datosEjemplo={datosMiDiaEjemplo}
+              ocultarAvisoOffline
             />
           </Suspense>
         )}

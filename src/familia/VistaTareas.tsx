@@ -17,7 +17,14 @@ import { activarAudio, decir, sonar } from '../audio';
 import { fechaLargaCo } from '../horarioEscolar';
 import { dibujo } from '../marca';
 import type { TareaNino } from '../perfiles';
-import { combinarTareasEstudiante, etiquetaMotor, tareasJuego, type TareaJuego } from './datosFamilia';
+import {
+  combinarTareasEstudiante,
+  etiquetaMotor,
+  leerTareasEnCache,
+  tareasJuego,
+  useEstadoConexion,
+  type TareaJuego,
+} from './datosFamilia';
 import { abrirTareaJuego, TEXTO_JUEGOS_CERRADOS, TITULO_JUEGOS_CERRADOS } from './puenteJuegos';
 
 interface Props {
@@ -49,9 +56,12 @@ export function VistaTareas({
   tareaInicialMuyPronto = null,
   onLimpiarMuyPronto,
 }: Props) {
-  const [tareasAdaptador, setTareasAdaptador] = useState<TareaJuego[]>([]);
+  const [tareasAdaptador, setTareasAdaptador] = useState<TareaJuego[]>(
+    () => leerTareasEnCache(estudianteId) ?? [],
+  );
   const [tareaMuyPronto, setTareaMuyPronto] = useState<TareaJuego | null>(tareaInicialMuyPronto);
   const [avisoCerrado, setAvisoCerrado] = useState(false);
+  const conexion = useEstadoConexion(estudianteId);
 
   const idioma = idiomaVoz || 'es-CO';
 
@@ -61,13 +71,15 @@ export function VistaTareas({
 
   useEffect(() => {
     let vivo = true;
+    const previas = leerTareasEnCache(estudianteId);
+    if (previas) setTareasAdaptador(previas);
     void tareasJuego(estudianteId).then((res) => {
       if (vivo) setTareasAdaptador(res.tareas);
     });
     return () => {
       vivo = false;
     };
-  }, [estudianteId]);
+  }, [estudianteId, conexion.sinInternet]);
 
   const tareas = useMemo<TareaJuego[]>(
     () => combinarTareasEstudiante(tareasReales, tareasAdaptador),

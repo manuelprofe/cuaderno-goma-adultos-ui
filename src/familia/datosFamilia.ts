@@ -2,9 +2,10 @@
 // Llama por RPC a las funciones de la migración 024 con la misma sesión anónima del aparato
 // que usa src/nube.ts. Si no hay nube, si el niño es invitado o si la función aún no existe
 // en Supabase, devuelve los datos de respaldo de datosEjemplo.ts sin romper ninguna vista.
+import { useEffect, useState } from 'react';
 import { ahoraColombia, DIAS_ESCOLARES, esFaltaMigracion, type DatosMiDiaFamilia, type NovedadFamilia } from '../horarioEscolar';
-import { hayNube, type TareaNino } from '../perfiles';
-import { INVITADO, type Conducta } from '../progreso';
+import { hayNube, sincronizar, type TareaNino } from '../perfiles';
+import { INVITADO, leerCola, type Conducta } from '../progreso';
 import { campo, ErrorCuenta, errorDe, pedir, renovarTokens, tokensDe, type Tokens } from '../supabase';
 import {
   aceptarNormasChatEjemplo,
@@ -400,6 +401,303 @@ function normalizarChat(crudo: unknown): EstadoChatGrupo {
   };
 }
 
+// ---------------------------------------------------------------- Caché local y cola sin internet (cuaderno.familia.cache.*)
+
+export const PREFIJO_CACHE_FAMILIA = 'cuaderno.familia.cache.';
+export const CLAVE_COLA_RESULTADOS = `${PREFIJO_CACHE_FAMILIA}colaResultados`;
+
+export interface EntradaCacheFamilia<T> {
+  datos: T;
+  esEjemplo: boolean;
+  guardadoEn: string;
+}
+
+export interface EnvioResultadoTarea {
+  id: string;
+  estudianteId: string;
+  tareaId: string;
+  aciertos: number;
+  total: number;
+  creadoEn: string;
+}
+
+export const estaSinInternet = (): boolean =>
+  typeof navigator !== 'undefined' && navigator.onLine === false;
+
+function esErrorRed(e: unknown): boolean {
+  if (estaSinInternet()) return true;
+  if (e instanceof ErrorCuenta && e.falla === 'red') return true;
+  if (e instanceof TypeError) return true;
+  return false;
+}
+
+const claveCache = (tipo: string, estudianteId: string, extra = '') =>
+  `${PREFIJO_CACHE_FAMILIA}${tipo}.${estudianteId || INVITADO}${extra ? `.${extra}` : ''}`;
+
+export function leerCacheFamilia<T>(clave: string): EntradaCacheFamilia<T> | null {
+  try {
+    const crudo = localStorage.getItem(clave);
+    if (!crudo) return null;
+    const dato = JSON.parse(crudo) as Partial<EntradaCacheFamilia<T>> | null;
+    if (!dato || !('datos' in dato)) return null;
+    return {
+      datos: dato.datos as T,
+      esEjemplo: Boolean(dato.esEjemplo),
+      guardadoEn: typeof dato.guardadoEn === 'string' ? dato.guardadoEn : '',
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function guardarCacheFamilia<T>(clave: string, datos: T, esEjemplo: boolean): void {
+  try {
+    const entrada: EntradaCacheFamilia<T> = {
+      datos,
+      esEjemplo,
+      guardadoEn: new Date().toISOString(),
+    };
+    localStorage.setItem(clave, JSON.stringify(entrada));
+  } catch {
+    /* sin almacenamiento local */
+  }
+}
+
+export function leerTareasEnCache(estudianteId: string): TareaJuego[] | null {
+  const entrada = leerCacheFamilia<TareaJuego[]>(claveCache('tareas', estudianteId));
+  return entrada ? aplicarColaATareas(estudianteId, entrada.datos) : null;
+}
+
+export function leerMiDiaEnCache(estudianteId: string): EntradaCacheFamilia<DatosMiDiaFamilia> | null {
+  return leerCacheFamilia<DatosMiDiaFamilia>(claveCache('miDia', estudianteId));
+}
+
+export function actualizarCacheMiDia(
+  estudianteId: string,
+  datos: DatosMiDiaFamilia,
+  esEjemplo: boolean,
+): void {
+  guardarCacheFamilia(claveCache('miDia', estudianteId), datos, esEjemplo);
+}
+
+const oyentesCola = new Set<() => void>();
+function avisarCambioCola() {
+  oyentesCola.forEach((fn) => fn());
+}
+
+export function leerColaResultados(): EnvioResultadoTarea[] {
+  try {
+    const crudo = localStorage.getItem(CLAVE_COLA_RESULTADOS);
+    if (!crudo) return [];
+    const dato = JSON.parse(crudo) as unknown;
+    return Array.isArray(dato) ? (dato as EnvioResultadoTarea[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function guardarColaResultados(cola: EnvioResultadoTarea[]): void {
+  try {
+    localStorage.setItem(CLAVE_COLA_RESULTADOS, JSON.stringify(cola));
+  } catch {
+    /* sin almacenamiento local */
+  }
+  avisarCambioCola();
+}
+
+function encolarResultadoTarea(
+  item: Omit<EnvioResultadoTarea, 'id' | 'creadoEn'>,
+): EnvioResultadoTarea {
+  const actual = leerColaResultados().filter(
+    (e) => !(e.estudianteId === item.estudianteId && e.tareaId === item.tareaId),
+  );
+  const nuevo: EnvioResultadoTarea = {
+    ...item,
+    id: `${item.estudianteId}:${item.tareaId}:${Date.now()}`,
+    creadoEn: new Date().toISOString(),
+  };
+  guardarColaResultados([...actual, nuevo]);
+  return nuevo;
+}
+
+function aplicarColaATareas(estudianteId: string, lista: readonly TareaJuego[]): TareaJuego[] {
+  const enCola = leerColaResultados().filter((e) => e.estudianteId === estudianteId);
+  if (!enCola.length) return [...lista];
+  const mapa = new Map(enCola.map((e) => [e.tareaId, e.creadoEn]));
+  return lista.map((t) =>
+    mapa.has(t.id) ? { ...t, hecha: true, hecha_en: t.hecha_en ?? mapa.get(t.id) ?? null } : t,
+  );
+}
+
+function marcarTareaHechaEnCache(estudianteId: string, tareaId: string): void {
+  const k = claveCache('tareas', estudianteId);
+  const previa = leerCacheFamilia<TareaJuego[]>(k);
+  if (!previa) return;
+  const ahora = new Date().toISOString();
+  const actualizadas = previa.datos.map((t) =>
+    t.id === tareaId ? { ...t, hecha: true, hecha_en: t.hecha_en ?? ahora } : t,
+  );
+  guardarCacheFamilia(k, actualizadas, previa.esEjemplo);
+}
+
+export function pendientesPorSubir(estudianteId?: string): number {
+  const colaMisiones = leerCola();
+  const misiones = estudianteId
+    ? colaMisiones.filter((m) => m.estudiante === estudianteId).length
+    : colaMisiones.length;
+  const colaTareas = leerColaResultados();
+  const tareas = estudianteId
+    ? colaTareas.filter((t) => t.estudianteId === estudianteId).length
+    : colaTareas.length;
+  return misiones + tareas;
+}
+
+let sincronizandoFamilia: Promise<{ enviados: number; restantes: number }> | null = null;
+
+/**
+ * Envía al colegio lo que el niño jugó sin internet:
+ * - la cola local de misiones (src/perfiles.ts -> sincronizar)
+ * - la cola local de resultados de tareas juego (cuaderno.familia.cache.colaResultados)
+ */
+export function sincronizarPendientesFamilia(): Promise<{ enviados: number; restantes: number }> {
+  if (estaSinInternet()) {
+    return Promise.resolve({ enviados: 0, restantes: pendientesPorSubir() });
+  }
+  if (sincronizandoFamilia) return sincronizandoFamilia;
+  sincronizandoFamilia = (async () => {
+    let enviados = 0;
+    const misionesAntes = leerCola().length;
+    try {
+      await sincronizar();
+    } catch {
+      /* se reintenta al volver la red */
+    }
+    const misionesDespues = leerCola().length;
+    if (misionesAntes > misionesDespues) {
+      enviados += misionesAntes - misionesDespues;
+    }
+
+    const cola = leerColaResultados();
+    if (cola.length) {
+      const restantes: EnvioResultadoTarea[] = [];
+      for (let i = 0; i < cola.length; i++) {
+        const item = cola[i];
+        if (esInvitadoOSinNube(item.estudianteId)) {
+          marcarTareaHechaEjemplo(item.tareaId);
+          enviados += 1;
+          continue;
+        }
+        try {
+          await rpc<unknown>('guardar_resultado_tarea', {
+            p_estudiante: item.estudianteId,
+            p_tarea: item.tareaId,
+            p_aciertos: item.aciertos,
+            p_total: item.total,
+          });
+          enviados += 1;
+        } catch (e) {
+          if (usarRespaldoPorError(e)) {
+            marcarTareaHechaEjemplo(item.tareaId);
+            enviados += 1;
+          } else if (esErrorRed(e)) {
+            restantes.push(...cola.slice(i));
+            break;
+          } else {
+            restantes.push(item);
+          }
+        }
+      }
+      guardarColaResultados(restantes);
+    }
+    avisarCambioCola();
+    return { enviados, restantes: pendientesPorSubir() };
+  })().finally(() => {
+    sincronizandoFamilia = null;
+  });
+  return sincronizandoFamilia;
+}
+
+export interface EstadoConexionFamilia {
+  sinInternet: boolean;
+  pendientes: number;
+  sincronizando: boolean;
+  recienEnviados: number;
+}
+
+/**
+ * Escucha cambios de red (`online` / `offline`) y, apenas vuelve la conexión,
+ * vacía automáticamente la cola de lo que el niño jugó sin señal.
+ */
+export function useEstadoConexion(estudianteId?: string): EstadoConexionFamilia {
+  const [sinInternet, setSinInternet] = useState(() => estaSinInternet());
+  const [pendientes, setPendientes] = useState(() => pendientesPorSubir(estudianteId));
+  const [sincronizando, setSincronizando] = useState(false);
+  const [recienEnviados, setRecienEnviados] = useState(0);
+
+  useEffect(() => {
+    let vivo = true;
+    let timerAviso = 0;
+
+    const refrescarCola = () => {
+      if (vivo) setPendientes(pendientesPorSubir(estudianteId));
+    };
+
+    const intentarSubir = () => {
+      if (estaSinInternet() || pendientesPorSubir() === 0) {
+        refrescarCola();
+        return;
+      }
+      setSincronizando(true);
+      void sincronizarPendientesFamilia().then((res) => {
+        if (!vivo) return;
+        setSincronizando(false);
+        setPendientes(pendientesPorSubir(estudianteId));
+        if (res.enviados > 0) {
+          setRecienEnviados(res.enviados);
+          window.clearTimeout(timerAviso);
+          timerAviso = window.setTimeout(() => {
+            if (vivo) setRecienEnviados(0);
+          }, 6000);
+        }
+      });
+    };
+
+    const alVolverRed = () => {
+      if (!vivo) return;
+      setSinInternet(false);
+      intentarSubir();
+    };
+
+    const alPerderRed = () => {
+      if (!vivo) return;
+      setSinInternet(true);
+      refrescarCola();
+    };
+
+    oyentesCola.add(refrescarCola);
+    window.addEventListener('online', alVolverRed);
+    window.addEventListener('offline', alPerderRed);
+    window.addEventListener('focus', refrescarCola);
+
+    if (!estaSinInternet() && pendientesPorSubir() > 0) {
+      intentarSubir();
+    } else {
+      refrescarCola();
+    }
+
+    return () => {
+      vivo = false;
+      window.clearTimeout(timerAviso);
+      oyentesCola.delete(refrescarCola);
+      window.removeEventListener('online', alVolverRed);
+      window.removeEventListener('offline', alPerderRed);
+      window.removeEventListener('focus', refrescarCola);
+    };
+  }, [estudianteId]);
+
+  return { sinInternet, pendientes, sincronizando, recienEnviados };
+}
+
 // ---------------------------------------------------------------- API pública del adaptador (migración 024)
 
 export async function asistencia(
@@ -407,10 +705,22 @@ export async function asistencia(
   desde?: string,
   hasta?: string,
   periodo = 1,
-): Promise<ResumenAsistencia & { esEjemplo: boolean }> {
+): Promise<ResumenAsistencia & { esEjemplo: boolean; desdeCache?: boolean }> {
   const hoyIso = ahoraColombia().fechaIso;
+  const k = claveCache('asistencia', estudianteId, `p${periodo}`);
+
+  if (estaSinInternet()) {
+    const enCache = leerCacheFamilia<ResumenAsistencia>(k);
+    if (enCache) return { ...enCache.datos, esEjemplo: enCache.esEjemplo, desdeCache: true };
+    const respaldo = obtenerAsistenciaEjemplo(hoyIso, periodo);
+    guardarCacheFamilia(k, respaldo, true);
+    return { ...respaldo, esEjemplo: true, desdeCache: true };
+  }
+
   if (esInvitadoOSinNube(estudianteId)) {
-    return { ...obtenerAsistenciaEjemplo(hoyIso, periodo), esEjemplo: true };
+    const ejemplo = obtenerAsistenciaEjemplo(hoyIso, periodo);
+    guardarCacheFamilia(k, ejemplo, true);
+    return { ...ejemplo, esEjemplo: true, desdeCache: false };
   }
   const rango = rangoFechasPeriodo(periodo);
   try {
@@ -419,10 +729,19 @@ export async function asistencia(
       p_desde: desde ?? rango.desde,
       p_hasta: hasta ?? rango.hasta,
     });
-    return { ...normalizarAsistencia(datos, periodo, hoyIso), esEjemplo: false };
+    const normalizado = normalizarAsistencia(datos, periodo, hoyIso);
+    guardarCacheFamilia(k, normalizado, false);
+    return { ...normalizado, esEjemplo: false, desdeCache: false };
   } catch (e) {
+    if (esErrorRed(e)) {
+      const enCache = leerCacheFamilia<ResumenAsistencia>(k);
+      if (enCache) return { ...enCache.datos, esEjemplo: enCache.esEjemplo, desdeCache: true };
+      return { ...obtenerAsistenciaEjemplo(hoyIso, periodo), esEjemplo: true, desdeCache: true };
+    }
     if (usarRespaldoPorError(e)) {
-      return { ...obtenerAsistenciaEjemplo(hoyIso, periodo), esEjemplo: true };
+      const ejemplo = obtenerAsistenciaEjemplo(hoyIso, periodo);
+      guardarCacheFamilia(k, ejemplo, true);
+      return { ...ejemplo, esEjemplo: true, desdeCache: false };
     }
     throw e;
   }
@@ -436,8 +755,11 @@ export async function avisarAusencia(
   periodo = 1,
 ): Promise<ResumenAsistencia & { esEjemplo: boolean }> {
   const motivoFinal = nota.trim() ? `${motivo}: ${nota.trim()}` : motivo;
+  const k = claveCache('asistencia', estudianteId, `p${periodo}`);
   if (esInvitadoOSinNube(estudianteId)) {
-    return { ...registrarAvisoInasistenciaEjemplo(fecha, motivo, nota, periodo), esEjemplo: true };
+    const res = registrarAvisoInasistenciaEjemplo(fecha, motivo, nota, periodo);
+    guardarCacheFamilia(k, res, true);
+    return { ...res, esEjemplo: true };
   }
   try {
     await rpc<unknown>('avisar_ausencia', {
@@ -448,7 +770,9 @@ export async function avisarAusencia(
     return await asistencia(estudianteId, undefined, undefined, periodo);
   } catch (e) {
     if (usarRespaldoPorError(e)) {
-      return { ...registrarAvisoInasistenciaEjemplo(fecha, motivo, nota, periodo), esEjemplo: true };
+      const res = registrarAvisoInasistenciaEjemplo(fecha, motivo, nota, periodo);
+      guardarCacheFamilia(k, res, true);
+      return { ...res, esEjemplo: true };
     }
     throw e;
   }
@@ -457,18 +781,39 @@ export async function avisarAusencia(
 export async function notas(
   estudianteId: string,
   periodo = 1,
-): Promise<{ notas: NotaPublicada[]; esEjemplo: boolean }> {
+): Promise<{ notas: NotaPublicada[]; esEjemplo: boolean; desdeCache?: boolean }> {
+  const k = claveCache('notas', estudianteId, `p${periodo}`);
+
+  if (estaSinInternet()) {
+    const enCache = leerCacheFamilia<NotaPublicada[]>(k);
+    if (enCache) return { notas: enCache.datos, esEjemplo: enCache.esEjemplo, desdeCache: true };
+    const respaldo = obtenerNotasEjemplo(periodo);
+    guardarCacheFamilia(k, respaldo, true);
+    return { notas: respaldo, esEjemplo: true, desdeCache: true };
+  }
+
   if (esInvitadoOSinNube(estudianteId)) {
-    return { notas: obtenerNotasEjemplo(periodo), esEjemplo: true };
+    const ejemplo = obtenerNotasEjemplo(periodo);
+    guardarCacheFamilia(k, ejemplo, true);
+    return { notas: ejemplo, esEjemplo: true, desdeCache: false };
   }
   try {
     const datos = await rpc<unknown>('notas_familia', {
       p_estudiante: estudianteId,
     });
-    return { notas: normalizarNotas(datos, periodo), esEjemplo: false };
+    const lista = normalizarNotas(datos, periodo);
+    guardarCacheFamilia(k, lista, false);
+    return { notas: lista, esEjemplo: false, desdeCache: false };
   } catch (e) {
+    if (esErrorRed(e)) {
+      const enCache = leerCacheFamilia<NotaPublicada[]>(k);
+      if (enCache) return { notas: enCache.datos, esEjemplo: enCache.esEjemplo, desdeCache: true };
+      return { notas: obtenerNotasEjemplo(periodo), esEjemplo: true, desdeCache: true };
+    }
     if (usarRespaldoPorError(e)) {
-      return { notas: obtenerNotasEjemplo(periodo), esEjemplo: true };
+      const ejemplo = obtenerNotasEjemplo(periodo);
+      guardarCacheFamilia(k, ejemplo, true);
+      return { notas: ejemplo, esEjemplo: true, desdeCache: false };
     }
     throw e;
   }
@@ -476,18 +821,52 @@ export async function notas(
 
 export async function tareasJuego(
   estudianteId: string,
-): Promise<{ tareas: TareaJuego[]; esEjemplo: boolean }> {
+): Promise<{ tareas: TareaJuego[]; esEjemplo: boolean; desdeCache?: boolean }> {
+  const k = claveCache('tareas', estudianteId);
+
+  if (estaSinInternet()) {
+    const enCache = leerCacheFamilia<TareaJuego[]>(k);
+    if (enCache) {
+      return {
+        tareas: aplicarColaATareas(estudianteId, enCache.datos),
+        esEjemplo: enCache.esEjemplo,
+        desdeCache: true,
+      };
+    }
+    const respaldo = obtenerTareasEjemplo();
+    guardarCacheFamilia(k, respaldo, true);
+    return { tareas: aplicarColaATareas(estudianteId, respaldo), esEjemplo: true, desdeCache: true };
+  }
+
   if (esInvitadoOSinNube(estudianteId)) {
-    return { tareas: obtenerTareasEjemplo(), esEjemplo: true };
+    const ejemplo = obtenerTareasEjemplo();
+    guardarCacheFamilia(k, ejemplo, true);
+    return { tareas: aplicarColaATareas(estudianteId, ejemplo), esEjemplo: true, desdeCache: false };
   }
   try {
     const datos = await rpc<unknown>('mis_tareas_juego', {
       p_estudiante: estudianteId,
     });
-    return { tareas: normalizarTareas(datos), esEjemplo: false };
+    const lista = aplicarColaATareas(estudianteId, normalizarTareas(datos));
+    guardarCacheFamilia(k, lista, false);
+    return { tareas: lista, esEjemplo: false, desdeCache: false };
   } catch (e) {
+    if (esErrorRed(e)) {
+      const enCache = leerCacheFamilia<TareaJuego[]>(k);
+      if (enCache) {
+        return {
+          tareas: aplicarColaATareas(estudianteId, enCache.datos),
+          esEjemplo: enCache.esEjemplo,
+          desdeCache: true,
+        };
+      }
+      const respaldo = obtenerTareasEjemplo();
+      return { tareas: aplicarColaATareas(estudianteId, respaldo), esEjemplo: true, desdeCache: true };
+    }
     if (usarRespaldoPorError(e)) {
-      return { tareas: obtenerTareasEjemplo(), esEjemplo: true };
+      const ejemplo = obtenerTareasEjemplo();
+      guardarCacheFamilia(k, ejemplo, true);
+      return { tareas: aplicarColaATareas(estudianteId, ejemplo), esEjemplo: true, desdeCache: false };
     }
     throw e;
   }
@@ -498,10 +877,15 @@ export async function guardarResultadoTarea(
   tareaId: string,
   aciertos: number,
   total: number,
-): Promise<{ ok: boolean; esEjemplo: boolean }> {
+): Promise<{ ok: boolean; esEjemplo: boolean; enCola?: boolean }> {
+  marcarTareaHechaEnCache(estudianteId, tareaId);
   if (esInvitadoOSinNube(estudianteId)) {
     marcarTareaHechaEjemplo(tareaId);
-    return { ok: true, esEjemplo: true };
+    return { ok: true, esEjemplo: true, enCola: false };
+  }
+  if (estaSinInternet()) {
+    encolarResultadoTarea({ estudianteId, tareaId, aciertos, total });
+    return { ok: true, esEjemplo: false, enCola: true };
   }
   try {
     await rpc<unknown>('guardar_resultado_tarea', {
@@ -510,11 +894,15 @@ export async function guardarResultadoTarea(
       p_aciertos: aciertos,
       p_total: total,
     });
-    return { ok: true, esEjemplo: false };
+    return { ok: true, esEjemplo: false, enCola: false };
   } catch (e) {
+    if (esErrorRed(e)) {
+      encolarResultadoTarea({ estudianteId, tareaId, aciertos, total });
+      return { ok: true, esEjemplo: false, enCola: true };
+    }
     if (usarRespaldoPorError(e)) {
       marcarTareaHechaEjemplo(tareaId);
-      return { ok: true, esEjemplo: true };
+      return { ok: true, esEjemplo: true, enCola: false };
     }
     throw e;
   }
@@ -523,19 +911,40 @@ export async function guardarResultadoTarea(
 export async function chat(
   estudianteId: string,
   antes: string | null = null,
-): Promise<EstadoChatGrupo & { esEjemplo: boolean }> {
+): Promise<EstadoChatGrupo & { esEjemplo: boolean; desdeCache?: boolean }> {
+  const k = claveCache('chat', estudianteId);
+
+  if (estaSinInternet()) {
+    const enCache = leerCacheFamilia<EstadoChatGrupo>(k);
+    if (enCache) return { ...enCache.datos, esEjemplo: enCache.esEjemplo, desdeCache: true };
+    const respaldo = obtenerChatGrupoEjemplo();
+    guardarCacheFamilia(k, respaldo, true);
+    return { ...respaldo, esEjemplo: true, desdeCache: true };
+  }
+
   if (esInvitadoOSinNube(estudianteId)) {
-    return { ...obtenerChatGrupoEjemplo(), esEjemplo: true };
+    const ejemplo = obtenerChatGrupoEjemplo();
+    guardarCacheFamilia(k, ejemplo, true);
+    return { ...ejemplo, esEjemplo: true, desdeCache: false };
   }
   try {
     const datos = await rpc<unknown>('chat_familia', {
       p_estudiante: estudianteId,
       p_antes: antes,
     });
-    return { ...normalizarChat(datos), esEjemplo: false };
+    const estado = normalizarChat(datos);
+    guardarCacheFamilia(k, estado, false);
+    return { ...estado, esEjemplo: false, desdeCache: false };
   } catch (e) {
+    if (esErrorRed(e)) {
+      const enCache = leerCacheFamilia<EstadoChatGrupo>(k);
+      if (enCache) return { ...enCache.datos, esEjemplo: enCache.esEjemplo, desdeCache: true };
+      return { ...obtenerChatGrupoEjemplo(), esEjemplo: true, desdeCache: true };
+    }
     if (usarRespaldoPorError(e)) {
-      return { ...obtenerChatGrupoEjemplo(), esEjemplo: true };
+      const ejemplo = obtenerChatGrupoEjemplo();
+      guardarCacheFamilia(k, ejemplo, true);
+      return { ...ejemplo, esEjemplo: true, desdeCache: false };
     }
     throw e;
   }
@@ -567,8 +976,11 @@ export async function enviarChat(
   estudianteId: string,
   mensaje: string,
 ): Promise<{ estado: EstadoChatGrupo; esEjemplo: boolean }> {
+  const k = claveCache('chat', estudianteId);
   if (esInvitadoOSinNube(estudianteId)) {
-    return { estado: agregarMensajeChatEjemplo('', mensaje), esEjemplo: true };
+    const estado = agregarMensajeChatEjemplo('', mensaje);
+    guardarCacheFamilia(k, estado, true);
+    return { estado, esEjemplo: true };
   }
   try {
     await rpc<unknown>('chat_enviar_familia', {
@@ -579,7 +991,9 @@ export async function enviarChat(
     return { estado: actualizado, esEjemplo: actualizado.esEjemplo };
   } catch (e) {
     if (usarRespaldoPorError(e)) {
-      return { estado: agregarMensajeChatEjemplo('', mensaje), esEjemplo: true };
+      const estado = agregarMensajeChatEjemplo('', mensaje);
+      guardarCacheFamilia(k, estado, true);
+      return { estado, esEjemplo: true };
     }
     throw e;
   }
@@ -590,20 +1004,42 @@ export async function enviarChat(
 export async function miDia(
   estudianteId: string,
   cartillaId: string,
-): Promise<{ datos: DatosMiDiaFamilia; esEjemplo: boolean }> {
+): Promise<{ datos: DatosMiDiaFamilia; esEjemplo: boolean; desdeCache?: boolean }> {
+  const k = claveCache('miDia', estudianteId);
+
+  if (estaSinInternet()) {
+    const enCache = leerCacheFamilia<DatosMiDiaFamilia>(k);
+    if (enCache) return { datos: enCache.datos, esEjemplo: enCache.esEjemplo, desdeCache: true };
+    const respaldo = crearMiDiaEjemplo(cartillaId);
+    guardarCacheFamilia(k, respaldo, true);
+    return { datos: respaldo, esEjemplo: true, desdeCache: true };
+  }
+
   if (esInvitadoOSinNube(estudianteId)) {
-    return { datos: crearMiDiaEjemplo(cartillaId), esEjemplo: true };
+    const ejemplo = crearMiDiaEjemplo(cartillaId);
+    guardarCacheFamilia(k, ejemplo, true);
+    return { datos: ejemplo, esEjemplo: true, desdeCache: false };
   }
   try {
     const nube = await import('../nube');
     const res = await nube.miDiaFamilia(estudianteId);
     if (res === null) {
-      return { datos: crearMiDiaEjemplo(cartillaId), esEjemplo: true };
+      const ejemplo = crearMiDiaEjemplo(cartillaId);
+      guardarCacheFamilia(k, ejemplo, true);
+      return { datos: ejemplo, esEjemplo: true, desdeCache: false };
     }
-    return { datos: res, esEjemplo: false };
+    guardarCacheFamilia(k, res, false);
+    return { datos: res, esEjemplo: false, desdeCache: false };
   } catch (e) {
+    if (esErrorRed(e)) {
+      const enCache = leerCacheFamilia<DatosMiDiaFamilia>(k);
+      if (enCache) return { datos: enCache.datos, esEjemplo: enCache.esEjemplo, desdeCache: true };
+      return { datos: crearMiDiaEjemplo(cartillaId), esEjemplo: true, desdeCache: true };
+    }
     if (usarRespaldoPorError(e)) {
-      return { datos: crearMiDiaEjemplo(cartillaId), esEjemplo: true };
+      const ejemplo = crearMiDiaEjemplo(cartillaId);
+      guardarCacheFamilia(k, ejemplo, true);
+      return { datos: ejemplo, esEjemplo: true, desdeCache: false };
     }
     throw e;
   }
@@ -635,6 +1071,7 @@ export interface ResumenSemanaFamilia {
   totalTareasHechas: number;
   totalNovedades: number;
   esEjemplo: boolean;
+  desdeCache?: boolean;
 }
 
 function sumarDiasIso(iso: string, delta: number): string {
@@ -780,5 +1217,6 @@ export async function miSemana(
     totalTareasHechas: dias.reduce((acc, d) => acc + d.tareasHechas.length, 0),
     totalNovedades: dias.reduce((acc, d) => acc + d.novedades.length, 0),
     esEjemplo,
+    desdeCache: Boolean(resAsist.desdeCache || resTareas.desdeCache || resMiDia.desdeCache),
   };
 }
