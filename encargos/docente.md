@@ -1,4 +1,4 @@
-# Encargo actual: tu plan para el panel docente
+# Encargo del panel docente: tu plan antes de programar
 
 Antes de este encargo lee `REGLAS.md` y `CONTEXTO.md` en la raíz del repositorio, porque mandan sobre todo lo que hagas aquí.
 

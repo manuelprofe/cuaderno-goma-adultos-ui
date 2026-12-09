@@ -4,7 +4,7 @@ Lee este archivo y `CONTEXTO.md` al empezar cada encargo y síguelos siempre, po
 
 ## 1. Primero el plan, después el código
 
-Los encargos llegan siempre como archivos en la carpeta `encargos/` (el vigente es `encargos/ENCARGO-ACTUAL.md`), de modo que cuando Manuel te diga "lee y hazlo" debes leer ese archivo junto con este y con `CONTEXTO.md`.
+Los encargos llegan siempre como archivos en la carpeta `encargos/`, uno por panel (`encargos/docente.md`, `encargos/coordinador.md` y así para los demás), de modo que cuando Manuel te diga, por ejemplo, "lee encargos/docente.md y hazlo", debes leer ese archivo junto con este y con `CONTEXTO.md`, y trabajar solo en ese panel sin tocar los archivos de los otros.
 
 1. Cuando recibas un encargo, no programes todavía: responde con un **plan en Markdown** que diga qué vas a cambiar, en qué archivos, cómo se verá a 390 px y qué riesgos ves.
 2. En ese mismo plan agrega tus **propias recomendaciones** de mejora, numeradas y cortas, para que podamos aprobarlas o descartarlas una por una.
