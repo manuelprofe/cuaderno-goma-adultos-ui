@@ -2243,6 +2243,488 @@
   display: none;
 }
 
+/* Tareas juego para imprimir (en Para la familia) */
+.tareas-imp__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.tareas-imp__fila {
+  padding: 14px;
+  border-radius: var(--r-control);
+  background: var(--papel);
+  border: 1.5px solid var(--linea-fuerte);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tareas-imp__fila--hecha {
+  background: var(--z-colegio-suave);
+  border-color: var(--z-colegio-borde);
+}
+
+.tareas-imp__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tareas-imp__metas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tareas-imp__chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--m-mate-suave);
+  color: var(--m-mate);
+  font: 700 12.5px / 1.2 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tareas-imp__chip--suave {
+  background: var(--hundido);
+  color: var(--texto-2);
+}
+
+.tareas-imp__chip--hecha {
+  background: var(--z-colegio);
+  color: #ffffff;
+}
+
+.tareas-imp__titulo {
+  font: 700 17px / 1.25 var(--f-ui);
+  color: var(--texto);
+}
+
+.tareas-imp__btn {
+  align-self: flex-start;
+  flex: none;
+  border-color: var(--z-colegio-borde);
+  color: var(--z-colegio);
+}
+
+.semana__imprimir-btn {
+  margin-top: 6px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--z-colegio-borde);
+  background: var(--superficie);
+  color: var(--z-colegio);
+  font: 700 13.5px / 1.15 var(--f-ui);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+@media screen and (min-width: 640px) {
+  .tareas-imp__fila {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tareas-imp__btn {
+    align-self: center;
+  }
+}
+
+@media screen and (min-width: 960px) {
+  .tareas-imp__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Vista previa e impresión de Hoja de cuaderno (HojaTareaImprimir) */
+.hoja-tarea-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow-y: auto;
+  background: rgb(25 32 48 / 0.56);
+  padding: 14px 14px max(32px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.hoja-tarea__barra-pantalla {
+  width: 100%;
+  max-width: 780px;
+  padding: 12px 14px;
+  border-radius: var(--r-panel);
+  background: var(--superficie);
+  border: 1.5px solid var(--z-familia-borde);
+  box-shadow: var(--capa-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hoja-tarea__barra-titulo {
+  font: 700 16px / 1.25 var(--f-ui);
+  color: var(--z-familia);
+}
+
+.hoja-tarea__barra-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hoja-tarea {
+  width: 100%;
+  max-width: 780px;
+  padding: 26px 24px 28px 44px;
+  border-radius: 12px;
+  background:
+    linear-gradient(90deg, transparent 28px, rgb(214 96 112 / 0.45) 28px, rgb(214 96 112 / 0.45) 30px, transparent 30px),
+    repeating-linear-gradient(
+      180deg,
+      #ffffff 0px,
+      #ffffff 31px,
+      rgb(160 194 232 / 0.34) 31px,
+      rgb(160 194 232 / 0.34) 32px
+    );
+  border: 1.5px solid #cbd5e1;
+  box-shadow: var(--capa-2);
+  color: #162235;
+  font-family: var(--f-nino);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hoja-tarea__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #1b5e50;
+}
+
+.hoja-tarea__sello-marca {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hoja-tarea__sello-marca strong {
+  font: 800 18px / 1.15 var(--f-ui);
+  color: #1b5e50;
+}
+
+.hoja-tarea__sello-marca span {
+  font: 600 13px / 1.2 var(--f-ui);
+  color: #475569;
+}
+
+.hoja-tarea__meta-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #1b5e50;
+  background: #f0faf6;
+  color: #1b5e50;
+  font: 700 13px / 1.2 var(--f-ui);
+}
+
+.hoja-tarea__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font: 400 15px / 1.4 var(--f-ui);
+}
+
+.hoja-tarea__datos p {
+  margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.hoja-tarea__linea-inline {
+  display: inline-block;
+  min-width: 130px;
+  border-bottom: 1.5px solid #334155;
+}
+
+.hoja-tarea__intro h1 {
+  margin: 0;
+  font: 700 22px / 1.2 var(--f-nino);
+  color: #162235;
+}
+
+.hoja-tarea__tema {
+  margin: 4px 0 0;
+  font: 700 14.5px / 1.3 var(--f-ui);
+  color: #1b5e50;
+}
+
+.hoja-tarea__instruccion {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.88);
+  border: 1.5px dashed #64748b;
+  font: 400 15px / 1.45 var(--f-nino);
+  color: #1e293b;
+}
+
+.hoja-tarea__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hoja-tarea__ejercicio {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.92);
+  border: 1.5px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  break-inside: avoid;
+}
+
+.hoja-tarea__ejercicio--fila {
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.hoja-tarea__enunciado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font: 700 18px / 1.25 var(--f-nino);
+}
+
+.hoja-tarea__num {
+  color: #1b5e50;
+  min-width: 24px;
+}
+
+.hoja-tarea__op,
+.hoja-tarea__palabra {
+  font: 700 20px / 1.2 var(--f-nino);
+  color: #0f172a;
+}
+
+.hoja-tarea__caja-resp {
+  display: inline-block;
+  width: 68px;
+  height: 36px;
+  border-radius: 8px;
+  border: 2px solid #334155;
+  background: #ffffff;
+}
+
+.hoja-tarea__recta {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  position: relative;
+  padding-top: 12px;
+}
+
+.hoja-tarea__recta::before {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 18px;
+  height: 2px;
+  background: #334155;
+}
+
+.hoja-tarea__recta-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font: 700 13px / 1 var(--f-ui);
+  color: #334155;
+}
+
+.hoja-tarea__recta-raya {
+  width: 2px;
+  height: 12px;
+  background: #334155;
+  position: relative;
+  z-index: 1;
+}
+
+.hoja-tarea__bloques {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hoja-tarea__decena {
+  display: grid;
+  grid-template-columns: repeat(5, 18px);
+  gap: 3px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1.5px solid #1b5e50;
+  background: #f0faf6;
+}
+
+.hoja-tarea__cuadro {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #1b5e50;
+  border-radius: 3px;
+  background: #ffffff;
+}
+
+.hoja-tarea__mas {
+  font: 800 20px / 1 var(--f-ui);
+  color: #334155;
+}
+
+.hoja-tarea__dibujo-mini {
+  flex: 1;
+  min-width: 160px;
+  min-height: 54px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1.5px dashed #64748b;
+  font: 500 13px / 1.3 var(--f-ui);
+  color: #64748b;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hoja-tarea__silabas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hoja-tarea__silaba-caja {
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 2px solid #1b5e50;
+  background: #f0faf6;
+  font: 700 18px / 1.2 var(--f-nino);
+}
+
+.hoja-tarea__flecha {
+  color: #475569;
+}
+
+.hoja-tarea__renglon-corto {
+  display: inline-block;
+  flex: 1;
+  min-width: 120px;
+  height: 28px;
+  border-bottom: 2px solid #334155;
+}
+
+.hoja-tarea__renglon-doble {
+  height: 26px;
+  border-bottom: 1.5px solid #334155;
+  position: relative;
+}
+
+.hoja-tarea__renglon-doble::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed #94a3b8;
+}
+
+.hoja-tarea__memoria-izq {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hoja-tarea__pista {
+  margin: 0;
+  font: 400 13.5px / 1.3 var(--f-ui);
+  color: #475569;
+}
+
+.hoja-tarea__caja-dibujo {
+  width: 96px;
+  min-height: 82px;
+  border-radius: 10px;
+  border: 1.5px dashed #64748b;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 6px;
+  font: 600 12px / 1 var(--f-ui);
+  color: #64748b;
+  flex: none;
+}
+
+.hoja-tarea__pie {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1.5px solid #94a3b8;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font: 600 14px / 1.35 var(--f-ui);
+  color: #1e293b;
+  break-inside: avoid;
+}
+
+.hoja-tarea__caritas {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hoja-tarea__caritas span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #94a3b8;
+  background: #ffffff;
+}
+
+.hoja-tarea__firma {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 @media print {
   .zfamilia {
     height: auto;
@@ -2253,7 +2735,28 @@
   .zfamilia__pestanas,
   .buzon__subtabs,
   .zfamilia__aviso-demo,
-  .zfamilia button {
+  .zfamilia button,
+  .hoja-tarea__barra-pantalla {
     display: none !important;
+  }
+  .zfamilia--imprimiendo-tarea .zfamilia__cuerpo {
+    display: none !important;
+  }
+  .hoja-tarea-overlay {
+    position: static;
+    inset: auto;
+    overflow: visible;
+    background: transparent;
+    padding: 0;
+    display: block;
+  }
+  .hoja-tarea {
+    max-width: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 12mm 12mm 12mm 18mm;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

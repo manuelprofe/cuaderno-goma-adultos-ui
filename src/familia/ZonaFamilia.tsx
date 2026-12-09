@@ -31,8 +31,10 @@ import {
   asistencia as cargarAsistencia,
   avisarAusencia,
   chat as cargarChat,
+  combinarTareasEstudiante,
   crearMiDiaEjemplo,
   enviarChat,
+  etiquetaMotor,
   guardarDobleToque,
   leerAnuncioEntendido,
   leerDobleToque,
@@ -40,11 +42,14 @@ import {
   miSemana as cargarMiSemana,
   MOTIVOS_INASISTENCIA,
   notas as cargarNotas,
+  tareasJuego as cargarTareasJuego,
   type EstadoChatGrupo,
   type NotaPublicada,
   type ResumenAsistencia,
   type ResumenSemanaFamilia,
+  type TareaJuego,
 } from './datosFamilia';
+import { HojaTareaImprimir } from './HojaTareaImprimir';
 
 const VistaMiDiaBuzon = lazy(() =>
   import('./VistaMiDiaBuzon').then((m) => ({ default: m.VistaMiDiaBuzon })),
@@ -78,9 +83,17 @@ export function ZonaFamilia({
 }: Props) {
   const [pestana, setPestana] = useState<PestanaAdulto>('progreso');
   const [dobleToque, setDobleToque] = useState(() => leerDobleToque());
+  const [tareaAImprimir, setTareaAImprimir] = useState<TareaJuego | null>(null);
   const idioma = idiomaVoz || 'es-CO';
 
   useEffect(() => callar, [pestana]);
+
+  const abrirImpresionTarea = (tarea: TareaJuego) => {
+    activarAudio();
+    callar();
+    sonar('toque');
+    setTareaAImprimir(tarea);
+  };
 
   const seleccionarPestana = (nueva: PestanaAdulto) => {
     activarAudio();
@@ -98,7 +111,7 @@ export function ZonaFamilia({
   };
 
   return (
-    <div className="zfamilia">
+    <div className={`zfamilia${tareaAImprimir ? ' zfamilia--imprimiendo-tarea' : ''}`}>
       <header className="zfamilia__barra">
         <div className="zfamilia__barra-int">
           <button
@@ -199,7 +212,13 @@ export function ZonaFamilia({
         </div>
 
         {pestana === 'semana' && (
-          <VistaMiSemana estudianteId={estudianteId} apodo={apodo} cartillaId={cartillaId} idioma={idioma} />
+          <VistaMiSemana
+            estudianteId={estudianteId}
+            apodo={apodo}
+            cartillaId={cartillaId}
+            idioma={idioma}
+            onImprimirTarea={abrirImpresionTarea}
+          />
         )}
         {pestana === 'progreso' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -226,6 +245,8 @@ export function ZonaFamilia({
               </button>
             </section>
 
+            <BloqueTareasImprimir estudianteId={estudianteId} onImprimirTarea={abrirImpresionTarea} />
+
             <div className="zfamilia__resumen-envoltura">{renderProgreso()}</div>
           </div>
         )}
@@ -242,7 +263,111 @@ export function ZonaFamilia({
           />
         )}
       </main>
+
+      {tareaAImprimir && (
+        <HojaTareaImprimir
+          tarea={tareaAImprimir}
+          apodo={apodo}
+          onCerrar={() => setTareaAImprimir(null)}
+        />
+      )}
     </div>
+  );
+}
+
+// ---------------------------------------------------------------- Tareas juego para imprimir en hoja de cuaderno
+
+function BloqueTareasImprimir({
+  estudianteId,
+  onImprimirTarea,
+}: {
+  estudianteId: string;
+  onImprimirTarea: (tarea: TareaJuego) => void;
+}) {
+  const [tareas, setTareas] = useState<TareaJuego[]>([]);
+  const [cargando, setCargando] = useState(true);
+  const [esEjemplo, setEsEjemplo] = useState(false);
+
+  useEffect(() => {
+    let vivo = true;
+    setCargando(true);
+    const reales = estudianteId === INVITADO ? [] : tareasDe(estudianteId);
+    void cargarTareasJuego(estudianteId)
+      .then((res) => {
+        if (!vivo) return;
+        setTareas(combinarTareasEstudiante(reales, res.tareas));
+        setEsEjemplo(res.esEjemplo);
+        setCargando(false);
+      })
+      .catch(() => {
+        if (!vivo) return;
+        setTareas(combinarTareasEstudiante(reales, []));
+        setCargando(false);
+      });
+    return () => {
+      vivo = false;
+    };
+  }, [estudianteId]);
+
+  return (
+    <section className="zfamilia__card zfamilia__card--colegio" aria-label="Tareas para imprimir en hoja de cuaderno">
+      <div className="nota__cabeza" style={{ flexWrap: 'wrap' }}>
+        <div>
+          <h2>Tareas para imprimir en cuaderno</h2>
+          <p>
+            Si en casa no hay celular disponible para jugar, puede imprimir cada tarea como una hoja de cuaderno para resolver con lápiz y llevar al colegio.
+          </p>
+        </div>
+      </div>
+
+      {cargando ? (
+        <p className="fmidia__sub">Cargando las tareas del grupo…</p>
+      ) : tareas.length === 0 ? (
+        <p className="nota__pendiente">
+          Por ahora no hay tareas juego asignadas, así que cuando el docente deje una podrá imprimirla aquí en formato de hoja de cuaderno.
+        </p>
+      ) : (
+        <ul className="tareas-imp__lista">
+          {tareas.map((t) => (
+            <li key={t.id} className={`tareas-imp__fila${t.hecha ? ' tareas-imp__fila--hecha' : ''}`}>
+              <div className="tareas-imp__info">
+                <div className="tareas-imp__metas">
+                  <span className="tareas-imp__chip">{t.materia}</span>
+                  <span className="tareas-imp__chip tareas-imp__chip--suave">
+                    {etiquetaMotor(t.contenido.motor)} · {t.contenido.items.length}{' '}
+                    {t.contenido.items.length === 1 ? 'punto' : 'puntos'}
+                  </span>
+                  {t.hecha && (
+                    <span className="tareas-imp__chip tareas-imp__chip--hecha">
+                      <SealCheck size={14} weight="duotone" aria-hidden="true" />
+                      <span>Hecha</span>
+                    </span>
+                  )}
+                </div>
+                <strong className="tareas-imp__titulo">{t.titulo}</strong>
+                {t.tema && <span className="fmidia__sub">{t.tema}</span>}
+                {t.hasta && <span className="fmidia__sub">Para el {fechaLargaCo(t.hasta)}</span>}
+              </div>
+              <button
+                type="button"
+                className="zfamilia__volver tareas-imp__btn"
+                aria-label={`Imprimir tarea ${t.titulo} como hoja de cuaderno`}
+                onClick={() => onImprimirTarea(t)}
+              >
+                <Printer size={20} weight="duotone" aria-hidden="true" />
+                <span>Imprimir</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {esEjemplo && (
+        <p className="zfamilia__aviso-demo">
+          Tareas de ejemplo disponibles para probar la impresión en hoja de cuaderno mientras se conecta la migración 024.
+        </p>
+      )}
+    </section>
   );
 }
 
@@ -253,11 +378,13 @@ function VistaMiSemana({
   apodo,
   cartillaId,
   idioma,
+  onImprimirTarea,
 }: {
   estudianteId: string;
   apodo: string;
   cartillaId: string;
   idioma: string;
+  onImprimirTarea: (tarea: TareaJuego) => void;
 }) {
   const [resumen, setResumen] = useState<ResumenSemanaFamilia | null>(null);
   const [cargando, setCargando] = useState(true);
@@ -434,6 +561,15 @@ function VistaMiSemana({
                             <li key={t.id} className="semana__item semana__item--hecha">
                               <strong>{t.titulo}</strong>
                               <span>{t.materia}</span>
+                              <button
+                                type="button"
+                                className="semana__imprimir-btn"
+                                aria-label={`Imprimir tarea ${t.titulo}`}
+                                onClick={() => onImprimirTarea(t)}
+                              >
+                                <Printer size={16} weight="duotone" aria-hidden="true" />
+                                <span>Imprimir</span>
+                              </button>
                             </li>
                           ))}
                         </ul>
@@ -451,6 +587,15 @@ function VistaMiSemana({
                             <li key={t.id} className="semana__item">
                               <strong>{t.titulo}</strong>
                               <span>{t.materia}</span>
+                              <button
+                                type="button"
+                                className="semana__imprimir-btn"
+                                aria-label={`Imprimir tarea ${t.titulo}`}
+                                onClick={() => onImprimirTarea(t)}
+                              >
+                                <Printer size={16} weight="duotone" aria-hidden="true" />
+                                <span>Imprimir</span>
+                              </button>
                             </li>
                           ))}
                         </ul>
