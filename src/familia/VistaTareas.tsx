@@ -28,6 +28,9 @@ interface Props {
   tareasReales: TareaNino[];
   idiomaVoz: string;
   onAbrirMision: (misionId: string, tareaId: string) => void;
+  /** Si viene desde "Tarea del día" y aún no hay juego 3D, abre directo el aviso amable de Goma. */
+  tareaInicialMuyPronto?: TareaJuego | null;
+  onLimpiarMuyPronto?: () => void;
 }
 
 function IconoMateria({ materia }: { materia: TareaJuego['materia'] }) {
@@ -36,12 +39,25 @@ function IconoMateria({ materia }: { materia: TareaJuego['materia'] }) {
   return <BookOpen size={26} weight="duotone" aria-hidden="true" />;
 }
 
-export function VistaTareas({ estudianteId, cartillaId, grado, tareasReales, idiomaVoz, onAbrirMision }: Props) {
+export function VistaTareas({
+  estudianteId,
+  cartillaId,
+  grado,
+  tareasReales,
+  idiomaVoz,
+  onAbrirMision,
+  tareaInicialMuyPronto = null,
+  onLimpiarMuyPronto,
+}: Props) {
   const [tareasAdaptador, setTareasAdaptador] = useState<TareaJuego[]>([]);
-  const [tareaMuyPronto, setTareaMuyPronto] = useState<TareaJuego | null>(null);
+  const [tareaMuyPronto, setTareaMuyPronto] = useState<TareaJuego | null>(tareaInicialMuyPronto);
   const [avisoCerrado, setAvisoCerrado] = useState(false);
 
   const idioma = idiomaVoz || 'es-CO';
+
+  useEffect(() => {
+    if (tareaInicialMuyPronto) setTareaMuyPronto(tareaInicialMuyPronto);
+  }, [tareaInicialMuyPronto]);
 
   useEffect(() => {
     let vivo = true;
@@ -158,6 +174,7 @@ export function VistaTareas({ estudianteId, cartillaId, grado, tareasReales, idi
                   activarAudio();
                   sonar('toque');
                   setTareaMuyPronto(null);
+                  onLimpiarMuyPronto?.();
                   decir('Volver a mis tareas', idioma);
                 }}
               >

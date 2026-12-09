@@ -7,12 +7,14 @@ import {
   ArrowLeft,
   Basketball,
   BookOpen,
+  CalendarBlank,
   CalendarDots,
   ClipboardText,
   FilmStrip,
   GameController,
   LockSimple,
   Medal,
+  Play,
   SealCheck,
   SpeakerHigh,
   SpeakerSlash,
@@ -21,6 +23,7 @@ import {
 import { activarAudio, callar, decir, fijarSilencio, sonar, sonarBum, useSilencio } from '../audio';
 import { BotonSostenido } from '../BotonSostenido';
 import { olvidarMundo } from '../estadoMundo';
+import { fechaLargaCo } from '../horarioEscolar';
 import { dibujo } from '../marca';
 import { Pelota } from '../Pelota';
 import { infoPelota, pelotaDe } from '../pelotas';
@@ -32,6 +35,7 @@ import {
   CAPITULOS_VIDEO_EJEMPLO,
   combinarTareasEstudiante,
   crearMiDiaEjemplo,
+  etiquetaMotor,
   guardarResultadoTarea,
   leerDobleToque,
   tareasJuego,
@@ -39,6 +43,7 @@ import {
 } from './datosFamilia';
 import {
   abrirJuegoPrincipal,
+  abrirTareaJuego,
   gradoDeCartilla,
   leerYLimpiarTareaHecha,
   TEXTO_JUEGOS_CERRADOS,
@@ -55,7 +60,7 @@ const VistaMiDiaBuzon = lazy(() =>
 );
 
 type SeccionNino = 'inicio' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'videos';
-type TarjetaClave = 'jugar' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'videos';
+type TarjetaClave = 'tarea-dia' | 'jugar' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'videos';
 
 const MS_PUERTA_FAMILIA = 2200;
 
@@ -113,6 +118,7 @@ export function CasaEstudiante({
   const [seleccionada, setSeleccionada] = useState<TarjetaClave | null>(null);
   const [avisoJuegosCerrados, setAvisoJuegosCerrados] = useState(false);
   const [tareaCelebrada, setTareaCelebrada] = useState<{ id: string; titulo: string } | null>(null);
+  const [tareaMuyProntoInicial, setTareaMuyProntoInicial] = useState<TareaJuego | null>(null);
   const [tareasAdaptador, setTareasAdaptador] = useState<TareaJuego[]>([]);
   const [tareasCargadas, setTareasCargadas] = useState(false);
   const [versionTareas, setVersionTareas] = useState(0);
@@ -280,11 +286,49 @@ export function CasaEstudiante({
     );
   };
 
+  const abrirTareaDelDia = (tarea: TareaJuego) => {
+    abrirTareaJuego(
+      {
+        id: tarea.id,
+        titulo: tarea.titulo,
+        materia: tarea.materia,
+        cartillaId: tarea.cartilla_id || cartilla.id,
+        misionId: tarea.mision_id,
+        motor: tarea.contenido.motor,
+        items: tarea.contenido.items,
+      },
+      {
+        id: activo,
+        cartillaId: cartilla.id,
+        grado: gradoDeCartilla(cartilla.id, cartilla.grado),
+      },
+      {
+        onMisionLocal: (misionId, tareaId) => {
+          onAbrirMision(misionId, tareaId);
+        },
+        onMuyPronto: () => {
+          setTareaMuyProntoInicial(tarea);
+          setSeccion('tareas');
+          decir(
+            `Muy pronto podrás jugar ${tarea.titulo}, de ${tarea.materia}. Goma y sus amigos están preparando este juego en 3D para que practiques con tu pelota.`,
+            idioma,
+          );
+        },
+        onCerrado: () => {
+          setAvisoJuegosCerrados(true);
+          sonar('toque');
+          decir(`${TITULO_JUEGOS_CERRADOS}. ${TEXTO_JUEGOS_CERRADOS}`, idioma);
+        },
+      },
+    );
+  };
+
   const volverInicio = () => {
     activarAudio();
     callar();
     sonar('toque');
     setSeleccionada(null);
+    setTareaMuyProntoInicial(null);
     if (seccion !== 'inicio') {
       setSeccion('inicio');
       setVersionTareas((v) => v + 1);
@@ -555,6 +599,71 @@ export function CasaEstudiante({
               </div>
             </section>
 
+            {/* Tarea del día arriba de la cuadrícula cuando hay al menos una pendiente */}
+            {primeraPendiente && (
+              <section
+                className={`casa__tarea-dia${seleccionada === 'tarea-dia' ? ' casa__tarea-dia--seleccionada' : ''}`}
+                aria-label={`Tarea del día: ${primeraPendiente.titulo}`}
+              >
+                <button
+                  type="button"
+                  className="casa__tarea-dia-cuerpo"
+                  onClick={() =>
+                    manejarTarjeta(
+                      'tarea-dia',
+                      `Tarea del día: ${primeraPendiente.titulo}, de ${primeraPendiente.materia}`,
+                      () => abrirTareaDelDia(primeraPendiente),
+                      'fiesta',
+                    )
+                  }
+                >
+                  <div className="casa__tarea-dia-info">
+                    <div className="casa__tarea-dia-metas">
+                      <span className="casa__tarea-dia-insignia">
+                        <ClipboardText size={16} weight="duotone" aria-hidden="true" />
+                        <span>Tarea del día</span>
+                      </span>
+                      <span className="tarea-card__materia">{primeraPendiente.materia}</span>
+                      <span className="tarea-card__motor">
+                        {etiquetaMotor(primeraPendiente.contenido.motor)} · {primeraPendiente.contenido.items.length}{' '}
+                        {primeraPendiente.contenido.items.length === 1 ? 'reto' : 'retos'}
+                      </span>
+                    </div>
+                    <h3 className="casa__tarea-dia-titulo">{primeraPendiente.titulo}</h3>
+                    <p className="casa__tarea-dia-desc">{primeraPendiente.descripcionNino}</p>
+                    {primeraPendiente.hasta && (
+                      <span className="tarea-card__fecha">
+                        <CalendarBlank size={18} weight="duotone" aria-hidden="true" />
+                        <span>Para el {fechaLargaCo(primeraPendiente.hasta)}</span>
+                      </span>
+                    )}
+                  </div>
+                  <span className="casa__tarea-dia-cta" aria-hidden="true">
+                    <Play size={22} weight="duotone" />
+                    <span>{seleccionada === 'tarea-dia' ? 'Toca otra vez' : 'Jugar tarea'}</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className="casa__btn-icono casa__btn-icono--voz casa__tarea-dia-voz"
+                  aria-label={`Escuchar la tarea del día: ${primeraPendiente.titulo}`}
+                  onClick={() => {
+                    activarAudio();
+                    sonar('toque');
+                    const fecha = primeraPendiente.hasta
+                      ? ` Es para el ${fechaLargaCo(primeraPendiente.hasta)}.`
+                      : '';
+                    decir(
+                      `Tarea del día: ${primeraPendiente.titulo}, de ${primeraPendiente.materia}. ${primeraPendiente.descripcionNino}${fecha}`,
+                      idioma,
+                    );
+                  }}
+                >
+                  <SpeakerHigh size={24} weight="duotone" aria-hidden="true" />
+                </button>
+              </section>
+            )}
+
             {/* Cuadrícula de 6 tarjetas del niño */}
             <section className="casa__rejilla" aria-label="Tarjetas del estudiante">
               <button
@@ -704,6 +813,8 @@ export function CasaEstudiante({
               tareasReales={tareasReales}
               idiomaVoz={idioma}
               onAbrirMision={onAbrirMision}
+              tareaInicialMuyPronto={tareaMuyProntoInicial}
+              onLimpiarMuyPronto={() => setTareaMuyProntoInicial(null)}
             />
           </Suspense>
         )}
