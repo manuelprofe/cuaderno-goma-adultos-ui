@@ -1,33 +1,42 @@
-# Encargo del panel docente, ronda 2: respuesta a tu plan y una pregunta de Manuel
+# Encargo del panel docente, ronda 3: plan aprobado, tanda 1
 
-Antes de seguir lee `REGLAS.md` y `CONTEXTO.md` en la raíz, y ten en cuenta que el `REGLAS.md` que viste con referencias a `src/data/` y al juego 3D se subió aquí por error (era el del repositorio de juegos), así que ya quedó restaurado el de los paneles de adultos, que es el que manda en este repositorio.
+Lee primero `REGLAS.md` y `CONTEXTO.md` de la raíz (sincroniza antes con GitHub, porque el `REGLAS.md` de adultos ya está restaurado y es el que manda aquí).
 
-Tu plan quedó muy bien pensado, pero **todavía no programes**: en esta ronda respondes con el plan actualizado, porque Manuel quiere sumar una pregunta de fondo antes de aprobarlo.
+Manuel revisó tus 31 propuestas y le gustan todas, y Claude está de acuerdo, así que **tu plan de la ronda 2 queda aprobado** con los ajustes de abajo. Para que cada entrega se pueda revisar y probar bien, se programa en dos tandas: **ahora haces solo la tanda 1**, y la tanda 2 llegará en la siguiente ronda de este mismo archivo.
 
-## 1. La pregunta de Manuel (la más importante de esta ronda)
+## Tanda 1 (programa esto ahora)
 
-La idea es que el celular sea la herramienta con la que el docente dirige sus clases, así que, pensando en el **valor agregado para el docente**, la **reducción de tiempo**, la **productividad**, la **eficiencia** y las **funciones** que le faltan, ¿qué recomiendas integrar en **cada una** de las pantallas del panel (Hoy, Grupos, Planear, Biblioteca, Juegos, Ayuda e Informe)?
+- **Bloque A completo, del 1 al 12**, con las condiciones transversales que ya confirmaste.
+- **13.** Calcomanía a varios niños, a un equipo o a todo el salón en tres toques, con el mismo deshacer de 5 segundos.
+- **14.** El sorteo, pero con el enfoque que pidió Manuel (ver abajo).
+- **15.** "¿Quién faltó hoy?" **solo en modo jornada** (guardado en el aparato por el día en curso), sin tabla nueva.
+- **16.** "Marcar clase dada" desde Clase de hoy, con aviso claro si no hay señal.
+- **18.** "Copiar invitación para familias".
+- **20.** Guion de bolsillo en Planear, con el temporizador de cada bloque.
+- **29.** Frases sugeridas para las observaciones del informe.
+- **30.** Contador de observaciones listas y filtro "Solo pendientes".
 
-Para cada recomendación indica, en pocas líneas, qué problema real del docente resuelve, cuántos toques o minutos le ahorra, cómo se usaría en plena clase con el celular en una mano, si funciona sin internet y si necesitaría una tabla o columna nueva en Supabase (en ese caso solo lo anotas, porque Claude prepara la migración). Ordénalas de mayor a menor impacto y marca con **(rápida)** las que se pueden hacer solo en interfaz.
+### El enfoque del sorteo (propuesta 14)
 
-Ten en cuenta lo que ya existe para no repetirlo: panel Hoy con la Brújula del profe, temporizador, equipos y ruido, proyectar con cortina, Planear por tema, Biblioteca, Sala de juegos y armador, calcomanías, estelas de la pelota, tareas para casa, Mi día y buzón de familias, avance del grupo, informe de periodo y entrega de planeaciones al coordinador. La referencia de diseño de Manuel es ClassDojo, pero mejorado.
+Manuel lo aprueba solo si sirve para **motivar a los niños y darles confianza**, nunca para ponerlos en aprietos, así que debe funcionar así:
 
-## 2. Respuestas de Claude a tus preguntas (Manuel las confirma al aprobar)
+- Se llama **"Tu turno"** (no "¿Quién pasa?" ni "ruleta") y elige solo entre los niños presentes que aún no han pasado hoy, de modo que todos participan y ninguno sale dos veces antes de que pasen los demás.
+- Al salir, la pelota del niño aparece grande con un mensaje de ánimo (por ejemplo "¡Tú puedes!" o "Te escuchamos"), y el docente tiene tres opciones grandes: **"Lo intentó"** (da la calcomanía de participar), **"Con ayuda de un amigo"** (elige a un compañero que lo acompañe y ambos reciben la calcomanía de colaborar) y **"Paso por ahora"** (el niño vuelve a la lista sin ninguna marca negativa ni registro).
+- Nunca muestra quién falló, no guarda historial de respuestas incorrectas y, al proyectarse, solo muestra apodo y pelota.
 
-1. **Términos.** En los textos visibles e impresos, "estrellas" pasa a "calcomanías" y "farol" o "faroles" a "estado de clase", pero **"estelas" se conserva**, porque las estelas son el premio de la pelota del niño (se desbloquean y el docente las entrega desde Hoy) y no son lo mismo que las calcomanías. Los nombres internos (funciones, rutas como `/estrellas`, columnas, tablas, clases CSS y archivos) no se tocan.
-2. **Densidad de Hoy.** Los 4 indicadores se quedan arriba en una rejilla 2×2 compacta, con el buscador compacto y el atajo "Ir a mis estudiantes".
-3. **Atajos del grupo.** Se suma una sexta tarjeta, "Mi día", que abre `rutaGrupo(grupo.id, '/mi-dia')`, para que la rejilla quede pareja y el buzón de familias quede a un toque.
-4. **Criterio.** Sí: reglas de `REGLAS.md` de adultos, `CONTEXTO.md` y `README.md`, trabajando solo en el panel docente.
+## Tanda 2 (no la programes todavía)
 
-Claude está de acuerdo con tus 12 propuestas (la 1 con el ajuste de las estelas), y además pide estas condiciones para cuando se apruebe:
+17 (pegar lista: revisa primero, porque esa función ya existe en Grupos y quizá solo necesite pulirse), 19 (bitácora privada por niño, que necesita migración de Claude), 21, 22, 23, 24, 25, 26, 27, 28 y 31, más el guardado del historial de asistencia (también con migración). Manuel además propuso una función grande para después: **preparar las notas en la plataforma** para pasarlas luego a Web Colegios, que es donde los colegios registran las notas oficiales, y esa irá en su propio encargo con ficha y migración.
 
-- En la propuesta 4, copiar con `navigator.clipboard.writeText` y, si falla, seleccionar el código en pantalla con el aviso "Mantenga presionado para copiar", sin `alert`.
-- En la propuesta 9, ocultar el botón flotante de Goma solo en `/docente/ayuda`.
-- En la propuesta 10, la impresión del informe debe salir idéntica a como sale hoy, así que las pestañas solo existen en pantalla.
-- Los esqueletos de carga van sin `backdrop-filter`, con fondo estático o un brillo suave que se apaga con `prefers-reduced-motion: reduce`.
-- No guardar archivos tuyos en `public/assets/aistudio/` ni en ningún otro lugar del repositorio.
-- No cambiar el nombre de botones y enlaces que no estén en el plan, porque las pruebas automáticas de la plataforma los buscan por su texto, y al terminar entregar la lista de cada texto visible cambiado, en la forma `antes → después`.
+## Condiciones que se mantienen
 
-## 3. Qué respondes ahora
+- "Estrellas" pasa a "calcomanías" y "farol" o "faroles" a "estado de clase" en lo visible e impreso, "estelas" se conserva, y los nombres internos (funciones, rutas, columnas, tablas, clases CSS y archivos) no se tocan.
+- Esqueletos sin `backdrop-filter` y con `prefers-reduced-motion: reduce` respetado.
+- Portapapeles con `navigator.clipboard.writeText` y, si falla, el texto seleccionado en pantalla con "Mantenga presionado para copiar", sin `alert`.
+- La impresión del informe sale idéntica a la de hoy.
+- Nada de Supabase nuevo en esta tanda, y nada guardado en `public/assets/aistudio/` ni en otro lugar del repositorio que no sea código del panel docente.
+- No cambies textos de botones o enlaces que no estén en el plan, porque las pruebas de la plataforma los buscan por su texto.
 
-Responde en Markdown, sin programar, con tus recomendaciones de la sección 1 por pantalla y con el plan completo actualizado (tus 12 propuestas más las nuevas que sugieras), para que Manuel y Claude elijan qué entra en esta tanda y qué queda para después.
+## Al terminar
+
+Confirma que `npm run build` pasa y entrega dos listas: los archivos modificados (una línea por archivo) y **cada texto visible que cambiaste**, en la forma `antes → después`. Si algo de la tanda no cabe o te genera dudas, dilo en tu respuesta en vez de improvisar.
