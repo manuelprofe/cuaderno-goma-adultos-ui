@@ -4,7 +4,7 @@
 // en Supabase, devuelve los datos de respaldo de datosEjemplo.ts sin romper ninguna vista.
 import { ahoraColombia, esFaltaMigracion } from '../horarioEscolar';
 import { hayNube, type TareaNino } from '../perfiles';
-import { INVITADO } from '../progreso';
+import { INVITADO, type Conducta } from '../progreso';
 import { campo, ErrorCuenta, errorDe, pedir, renovarTokens, tokensDe, type Tokens } from '../supabase';
 import {
   aceptarNormasChatEjemplo,
@@ -83,6 +83,70 @@ export function combinarTareasEstudiante(
 
 export const CLAVE_DOBLE_TOQUE = 'cuaderno.familia.dobleToque';
 const PREFIJO_ENTENDIDO = 'cuaderno.familia.entendido.';
+
+export type ConductaCalcomania = Exclude<Conducta, 'anterior'>;
+export type ConteoCalcomanias = Partial<Record<ConductaCalcomania, number>>;
+
+export interface CalcomaniaNueva {
+  conducta: ConductaCalcomania;
+  cantidadNueva: number;
+  total: number;
+}
+
+export const claveCalcomaniasVistas = (estudianteId: string) =>
+  `cuaderno.nino.${estudianteId || INVITADO}.calcomaniasVistas`;
+
+export function leerCalcomaniasVistas(estudianteId: string): ConteoCalcomanias | null {
+  try {
+    const crudo = localStorage.getItem(claveCalcomaniasVistas(estudianteId));
+    if (!crudo) return null;
+    const dato = JSON.parse(crudo) as unknown;
+    return dato && typeof dato === 'object' && !Array.isArray(dato) ? (dato as ConteoCalcomanias) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function guardarCalcomaniasVistas(estudianteId: string, conteos: ConteoCalcomanias): void {
+  try {
+    localStorage.setItem(claveCalcomaniasVistas(estudianteId), JSON.stringify(conteos));
+  } catch {
+    /* sin almacenamiento local */
+  }
+}
+
+export function detectarCalcomaniasNuevas(
+  actuales: ConteoCalcomanias,
+  vistas: ConteoCalcomanias | null,
+  esEjemplo = false,
+): CalcomaniaNueva[] {
+  const entradas = Object.entries(actuales) as [ConductaCalcomania, number | undefined][];
+  if (vistas === null) {
+    const ganadas = entradas
+      .filter(([, total]) => (total ?? 0) > 0)
+      .map(([conducta, total]) => ({
+        conducta,
+        cantidadNueva: esEjemplo ? 1 : (total ?? 0),
+        total: total ?? 0,
+      }));
+    if (!ganadas.length) return [];
+    // En la vista de ejemplo destacamos una calcomanía en la primera visita; con avance real, todas las ganadas.
+    if (esEjemplo) {
+      const destacada = ganadas.find((g) => g.conducta === 'completar') ?? ganadas[0];
+      return [destacada];
+    }
+    return ganadas;
+  }
+  const nuevas: CalcomaniaNueva[] = [];
+  for (const [conducta, totalRaw] of entradas) {
+    const total = totalRaw ?? 0;
+    const vista = vistas[conducta] ?? 0;
+    if (total > vista) {
+      nuevas.push({ conducta, cantidadNueva: total - vista, total });
+    }
+  }
+  return nuevas;
+}
 
 export function leerDobleToque(): boolean {
   try {

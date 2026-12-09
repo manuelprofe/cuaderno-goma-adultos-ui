@@ -1,8 +1,9 @@
 // Subvista infantil "Mis logros": pelota sin accesorios, estelas y calcomanías por conductas.
 // Sin puntajes, sin rankings y sin emojis; todo suena y se dice en voz alta al tocarlo.
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Basketball,
+  Confetti,
   Hash,
   LockSimple,
   Medal,
@@ -11,9 +12,11 @@ import {
   PlusMinus,
   Sparkle,
   SpeakerHigh,
+  X,
 } from '@phosphor-icons/react';
 import { activarAudio, decir, sonar, sonarBum } from '../audio';
 import { CALCOMANIAS, Calcomania } from '../Calcomania';
+import { dibujo } from '../marca';
 import { Pelota } from '../Pelota';
 import {
   COLORES_PELOTA,
@@ -28,10 +31,18 @@ import {
   type DisenoPelota,
   type IdEstelaPelota,
 } from '../pelotas';
-import { elegirColorPelota, elegirEstela, elegirPelota, useProgreso, type Conducta } from '../progreso';
-import { CALCOMANIAS_EJEMPLO } from './datosFamilia';
+import { elegirColorPelota, elegirEstela, elegirPelota, INVITADO, useProgreso, type Conducta } from '../progreso';
+import {
+  CALCOMANIAS_EJEMPLO,
+  detectarCalcomaniasNuevas,
+  guardarCalcomaniasVistas,
+  leerCalcomaniasVistas,
+  type CalcomaniaNueva,
+  type ConteoCalcomanias,
+} from './datosFamilia';
 
 interface Props {
+  estudianteId?: string;
   idiomaVoz: string;
 }
 
@@ -57,9 +68,11 @@ function IconoEstela({ id, colores }: { id: IdEstelaPelota; colores: readonly st
   );
 }
 
-export function VistaLogros({ idiomaVoz }: Props) {
+export function VistaLogros({ estudianteId = INVITADO, idiomaVoz }: Props) {
   const progreso = useProgreso();
   const [rebote, setRebote] = useState(0);
+  const [fiestaNuevas, setFiestaNuevas] = useState<CalcomaniaNueva[]>([]);
+  const [mostrarFiesta, setMostrarFiesta] = useState(false);
   const diseno: DisenoPelota = pelotaDe(progreso.pelota);
   const color: ColorPelota = colorPelotaDe(progreso.colorPelota);
   const infoColor = infoColorPelota(color);
@@ -67,11 +80,48 @@ export function VistaLogros({ idiomaVoz }: Props) {
   const estelaActiva = resolverEstelaPelota(progreso.estela, misionesHechas);
 
   const usarEjemplo = progreso.registro.length === 0;
-  const conteoPorConducta = (conducta: Exclude<Conducta, 'anterior'>): number => {
-    if (usarEjemplo) return CALCOMANIAS_EJEMPLO[conducta] ?? 0;
-    return progreso.registro.filter((e) => e.conducta === conducta).length;
-  };
+  const conteosActuales = useMemo<ConteoCalcomanias>(() => {
+    const mapa: ConteoCalcomanias = {};
+    for (const conducta of CONDUCTAS_VISIBLES) {
+      mapa[conducta] = usarEjemplo
+        ? (CALCOMANIAS_EJEMPLO[conducta] ?? 0)
+        : progreso.registro.filter((e) => e.conducta === conducta).length;
+    }
+    return mapa;
+  }, [usarEjemplo, progreso.registro]);
+
+  const conteoPorConducta = (conducta: Exclude<Conducta, 'anterior'>): number =>
+    conteosActuales[conducta] ?? 0;
   const totalCalcomanias = CONDUCTAS_VISIBLES.reduce((acc, c) => acc + conteoPorConducta(c), 0);
+
+  const firmaConteos = CONDUCTAS_VISIBLES.map((c) => `${c}:${conteosActuales[c] ?? 0}`).join('|');
+
+  // Fiesta la primera vez que entra después de ganar una calcomanía; se recuerda en cuaderno.nino.<id>.calcomaniasVistas.
+  useEffect(() => {
+    const vistas = leerCalcomaniasVistas(estudianteId);
+    const nuevas = detectarCalcomaniasNuevas(conteosActuales, vistas, usarEjemplo);
+    if (nuevas.length > 0) {
+      setFiestaNuevas(nuevas);
+      setMostrarFiesta(true);
+      guardarCalcomaniasVistas(estudianteId, conteosActuales);
+      activarAudio();
+      sonar('fiesta');
+      const nombres = nuevas.map((n) => CALCOMANIAS[n.conducta]?.nombre ?? n.conducta);
+      const frase =
+        nombres.length === 1
+          ? `¡Fiesta en tus logros! Ganaste una calcomanía nueva de ${nombres[0]}.`
+          : `¡Fiesta en tus logros! Ganaste calcomanías nuevas de ${nombres.join(' y ')}.`;
+      decir(frase, idiomaVoz || 'es-CO');
+    } else if (vistas === null) {
+      guardarCalcomaniasVistas(estudianteId, conteosActuales);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [estudianteId, firmaConteos]);
+
+  const conductasNuevasSet = useMemo(
+    () => new Set(fiestaNuevas.map((n) => n.conducta)),
+    [fiestaNuevas],
+  );
 
   const leerResumen = () => {
     activarAudio();
@@ -122,6 +172,89 @@ export function VistaLogros({ idiomaVoz }: Props) {
           <SpeakerHigh size={26} weight="duotone" aria-hidden="true" />
         </button>
       </div>
+
+      {/* Pequeña fiesta cuando hay calcomanía nueva aún no vista */}
+      {mostrarFiesta && fiestaNuevas.length > 0 && (
+        <section className="logros__fiesta" role="status" aria-live="polite" aria-label="Celebración de calcomanía nueva">
+          <div className="logros__fiesta-confeti" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="logros__fiesta-cuerpo">
+            <img
+              className="casa__aviso-goma-img"
+              src={dibujo('goma-celebrar')}
+              alt=""
+              width="68"
+              height="78"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
+            <div className="logros__fiesta-txt">
+              <span className="logros__fiesta-insignia">
+                <Confetti size={18} weight="duotone" aria-hidden="true" />
+                <span>{fiestaNuevas.length === 1 ? '¡Calcomanía nueva!' : '¡Calcomanías nuevas!'}</span>
+              </span>
+              <strong>
+                {fiestaNuevas.length === 1
+                  ? '¡Qué alegría! Ganaste una calcomanía nueva.'
+                  : `¡Qué alegría! Ganaste ${fiestaNuevas.length} calcomanías nuevas.`}
+              </strong>
+              <div className="logros__fiesta-items">
+                {fiestaNuevas.map((item) => {
+                  const info = CALCOMANIAS[item.conducta];
+                  return (
+                    <span key={item.conducta} className="logros__fiesta-item">
+                      <Calcomania tipo={item.conducta} alto={36} />
+                      <span>
+                        {info?.nombre ?? item.conducta}
+                        {item.cantidadNueva > 1 ? ` (+${item.cantidadNueva})` : ''}
+                      </span>
+                    </span>
+                  );
+                })}
+              </div>
+              <div className="casa__aviso-acciones">
+                <button
+                  type="button"
+                  className="btn-nino-principal"
+                  onClick={() => {
+                    activarAudio();
+                    sonar('fiesta');
+                    const nombres = fiestaNuevas.map((n) => CALCOMANIAS[n.conducta]?.nombre ?? n.conducta);
+                    decir(
+                      nombres.length === 1
+                        ? `¡Felicitaciones! Ganaste tu calcomanía nueva de ${nombres[0]}.`
+                        : `¡Felicitaciones! Ganaste calcomanías nuevas de ${nombres.join(' y ')}.`,
+                      idiomaVoz || 'es-CO',
+                    );
+                  }}
+                >
+                  <SpeakerHigh size={20} weight="duotone" aria-hidden="true" />
+                  <span>Escuchar fiesta</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn-nino-suave"
+                  onClick={() => {
+                    activarAudio();
+                    sonar('toque');
+                    setMostrarFiesta(false);
+                  }}
+                >
+                  <X size={20} weight="bold" aria-hidden="true" />
+                  <span>¡Qué alegría!</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Bloque 1: Tu pelota sin accesorios */}
       <div className="logros__bloque">
@@ -256,21 +389,23 @@ export function VistaLogros({ idiomaVoz }: Props) {
           {CONDUCTAS_VISIBLES.map((clave) => {
             const info = CALCOMANIAS[clave];
             const cuenta = conteoPorConducta(clave);
+            const esNueva = conductasNuevasSet.has(clave);
             return (
               <button
                 key={clave}
                 type="button"
-                className={`logros__calco-btn${cuenta === 0 ? ' logros__calco-btn--pendiente' : ''}`}
+                className={`logros__calco-btn${cuenta === 0 ? ' logros__calco-btn--pendiente' : ''}${esNueva ? ' logros__calco-btn--nueva' : ''}`}
                 onClick={() => {
                   activarAudio();
-                  sonar(cuenta > 0 ? 'estrella' : 'toque');
+                  sonar(esNueva ? 'fiesta' : cuenta > 0 ? 'estrella' : 'toque');
                   const frase =
                     cuenta > 0
-                      ? `${info.nombre}. Tienes ${cuenta === 1 ? 'una calcomanía' : `${cuenta} calcomanías`} de esta conducta.`
+                      ? `${info.nombre}. ${esNueva ? '¡Acabas de ganar una nueva! ' : ''}Tienes ${cuenta === 1 ? 'una calcomanía' : `${cuenta} calcomanías`} de esta conducta.`
                       : `${info.nombre}. Muy pronto podrás ganar tu primera calcomanía aquí.`;
                   decir(frase, idiomaVoz || 'es-CO');
                 }}
               >
+                {esNueva && <span className="logros__calco-nueva-tag">¡Nueva!</span>}
                 <Calcomania tipo={clave} alto={40} />
                 <span>{info.nombre}</span>
                 <span className="logros__calco-cuenta">{cuenta}</span>

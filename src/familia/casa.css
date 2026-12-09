@@ -519,6 +519,12 @@
   white-space: nowrap;
 }
 
+.casa__tarjeta-hoy--nueva {
+  background: var(--goma);
+  border-color: var(--goma-tinta);
+  color: #ffffff;
+}
+
 .casa__tarjeta-sello--hecha {
   background: var(--z-colegio) !important;
   color: #ffffff !important;
@@ -1044,7 +1050,155 @@
   gap: 10px;
 }
 
+/* Pequeña fiesta en Mis logros al estrenar calcomanía nueva */
+.logros__fiesta {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+  border-radius: 26px;
+  background: linear-gradient(155deg, #fffdf2 0%, #fff2c6 55%, #e5fbf4 100%);
+  border: 2.5px solid var(--z-nino-oro-hondo);
+  box-shadow: 0 6px 0 rgb(229 156 0 / 0.3);
+  animation: logros-fiesta-entrada 0.45s var(--curva) both;
+}
+
+@keyframes logros-fiesta-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.logros__fiesta-confeti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.logros__fiesta-confeti span {
+  position: absolute;
+  top: -10px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  opacity: 0.82;
+  animation: logros-confeti-caer 2.8s ease-in-out infinite;
+}
+
+.logros__fiesta-confeti span:nth-child(1) {
+  left: 10%;
+  background: #e85d75;
+  animation-delay: 0s;
+}
+.logros__fiesta-confeti span:nth-child(2) {
+  left: 26%;
+  background: #19c6b1;
+  border-radius: 3px;
+  animation-delay: 0.4s;
+}
+.logros__fiesta-confeti span:nth-child(3) {
+  left: 44%;
+  background: #f5b800;
+  animation-delay: 0.8s;
+}
+.logros__fiesta-confeti span:nth-child(4) {
+  left: 62%;
+  background: #2b7de9;
+  border-radius: 3px;
+  animation-delay: 0.2s;
+}
+.logros__fiesta-confeti span:nth-child(5) {
+  left: 78%;
+  background: #7e57c2;
+  animation-delay: 0.6s;
+}
+.logros__fiesta-confeti span:nth-child(6) {
+  left: 91%;
+  background: #1b5e50;
+  border-radius: 3px;
+  animation-delay: 1s;
+}
+
+@keyframes logros-confeti-caer {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(180px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+.logros__fiesta-cuerpo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.logros__fiesta-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.logros__fiesta-txt strong {
+  font: 700 20px / 1.25 var(--f-nino);
+  color: var(--z-nino-tinta);
+}
+
+.logros__fiesta-insignia {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--goma);
+  color: #ffffff;
+  font: 700 14px / 1.2 var(--f-nino);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logros__fiesta-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.logros__fiesta-item {
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.92);
+  border: 2px solid var(--z-nino-oro-hondo);
+  font: 700 15px / 1.2 var(--f-nino);
+  color: var(--z-nino-tinta);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media screen and (min-width: 560px) {
+  .logros__fiesta-cuerpo {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
 .logros__calco-btn {
+  position: relative;
   min-height: 112px;
   padding: 12px 10px;
   border-radius: 20px;
@@ -1065,6 +1219,22 @@
   border-color: var(--linea-fuerte);
   background: var(--papel);
   opacity: 0.78;
+}
+
+.logros__calco-btn--nueva {
+  border-color: var(--goma);
+  box-shadow: 0 0 0 3px rgb(178 60 94 / 0.2), 0 4px 0 rgb(178 60 94 / 0.24);
+}
+
+.logros__calco-nueva-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--goma);
+  color: #ffffff;
+  font: 700 11.5px / 1.3 var(--f-nino);
 }
 
 .logros__calco-cuenta {
@@ -1823,8 +1993,13 @@
 @media (prefers-reduced-motion: reduce) {
   .casa::before,
   .casa__tarjeta--sugerida,
-  .casa__tarea-dia {
+  .casa__tarea-dia,
+  .logros__fiesta,
+  .logros__fiesta-confeti span {
     animation: none;
+  }
+  .logros__fiesta-confeti {
+    display: none;
   }
   .casa__tarjeta,
   .casa__btn-icono,
@@ -1835,8 +2010,14 @@
 
 .gama-baja .casa::before,
 .gama-baja .casa__tarjeta--sugerida,
-.gama-baja .casa__tarea-dia {
+.gama-baja .casa__tarea-dia,
+.gama-baja .logros__fiesta,
+.gama-baja .logros__fiesta-confeti span {
   animation: none;
+}
+
+.gama-baja .logros__fiesta-confeti {
+  display: none;
 }
 
 @media print {

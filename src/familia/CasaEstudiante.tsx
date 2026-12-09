@@ -34,10 +34,14 @@ import {
   CAPITULOS_VIDEO_EJEMPLO,
   combinarTareasEstudiante,
   crearMiDiaEjemplo,
+  detectarCalcomaniasNuevas,
   etiquetaMotor,
   guardarResultadoTarea,
+  leerCalcomaniasVistas,
   leerDobleToque,
   tareasJuego,
+  type ConductaCalcomania,
+  type ConteoCalcomanias,
   type TareaJuego,
 } from './datosFamilia';
 import {
@@ -63,6 +67,15 @@ type SeccionNino = 'inicio' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'vide
 type TarjetaClave = 'tarea-dia' | 'jugar' | 'tareas' | 'logros' | 'mi-dia' | 'aprendo' | 'videos';
 
 const MS_PUERTA_FAMILIA = 2200;
+
+const CONDUCTAS_CASA: readonly ConductaCalcomania[] = [
+  'participar',
+  'completar',
+  'pronunciar',
+  'colaborar',
+  'mejorar',
+  'autoevaluar',
+];
 
 function temaCortoParaSaludo(tarea: TareaJuego): string {
   const base = (tarea.tema || tarea.titulo || tarea.materia).trim();
@@ -244,6 +257,20 @@ export function CasaEstudiante({
     if (progreso.registro.length > 0) return progreso.estrellas;
     return Object.values(CALCOMANIAS_EJEMPLO).reduce((acc, n) => acc + (n ?? 0), 0);
   }, [progreso.estrellas, progreso.registro.length]);
+
+  const hayCalcomaniaNueva = useMemo(() => {
+    const usarEjemplo = progreso.registro.length === 0;
+    const actuales: ConteoCalcomanias = {};
+    for (const c of CONDUCTAS_CASA) {
+      actuales[c] = usarEjemplo
+        ? (CALCOMANIAS_EJEMPLO[c] ?? 0)
+        : progreso.registro.filter((e) => e.conducta === c).length;
+    }
+    const vistas = leerCalcomaniasVistas(activo);
+    return detectarCalcomaniasNuevas(actuales, vistas, usarEjemplo).length > 0;
+    // versionTareas también se incrementa al volver desde Mis logros para refrescar el estado visto.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activo, progreso.registro, versionTareas]);
 
   const datosMiDiaEjemplo = useMemo(() => crearMiDiaEjemplo(cartilla.id), [cartilla.id]);
 
@@ -739,6 +766,9 @@ export function CasaEstudiante({
                 className={`casa__tarjeta casa__tarjeta--logros${seleccionada === 'logros' ? ' casa__tarjeta--seleccionada' : ''}`}
                 onClick={() => manejarTarjeta('logros', 'Mis logros', () => setSeccion('logros'), 'estrella')}
               >
+                {hayCalcomaniaNueva && (
+                  <span className="casa__tarjeta-hoy casa__tarjeta-hoy--nueva">¡Nueva!</span>
+                )}
                 <span className="casa__tarjeta-sello" aria-label={`${totalCalcomanias} calcomanías`}>
                   {totalCalcomanias}
                 </span>
@@ -847,7 +877,7 @@ export function CasaEstudiante({
 
         {seccion === 'logros' && (
           <Suspense fallback={<p>Cargando tus logros…</p>}>
-            <VistaLogros idiomaVoz={idioma} />
+            <VistaLogros estudianteId={activo} idiomaVoz={idioma} />
           </Suspense>
         )}
 
