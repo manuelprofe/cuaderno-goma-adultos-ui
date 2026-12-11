@@ -47,8 +47,9 @@
 }
 
 .reg-chip {
-  min-height: 48px;
+  min-height: var(--toque);
   padding: 0 var(--e-3);
+  min-width: var(--toque);
   border: 1.5px solid var(--a-linea-fuerte);
   border-radius: var(--r-control);
   background: var(--a-superficie);
@@ -193,7 +194,7 @@
 }
 
 .asist-btn {
-  min-height: 48px;
+  min-height: var(--toque);
   padding: 0 12px;
   border: 1.5px solid var(--a-linea-fuerte);
   border-radius: var(--r-control);
@@ -601,9 +602,8 @@
 }
 
 .notas-barra-acciones {
-  position: sticky;
-  bottom: calc(var(--alto-pestanas, 64px) + env(safe-area-inset-bottom) + 8px);
-  z-index: 10;
+  /* En celular va al final de la planilla, sin flotar, para no tapar las notas. */
+  position: static;
   display: flex;
   flex-wrap: wrap;
   gap: var(--e-2);
@@ -616,7 +616,9 @@
 
 @media (min-width: 1024px) {
   .notas-barra-acciones {
+    position: sticky;
     bottom: var(--e-3);
+    z-index: 10;
   }
 }
 
