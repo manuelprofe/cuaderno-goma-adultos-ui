@@ -15,6 +15,7 @@ import {
   LockSimple,
   Medal,
   Play,
+  PlayCircle,
   SealCheck,
   SpeakerHigh,
   SpeakerSlash,
@@ -37,7 +38,6 @@ import {
   combinarTareasEstudiante,
   crearMiDiaEjemplo,
   detectarCalcomaniasNuevas,
-  etiquetaMotor,
   guardarResultadoTarea,
   leerCalcomaniasVistas,
   leerDobleToque,
@@ -232,8 +232,8 @@ export function CasaEstudiante({
 
   const tareasReales = activo === INVITADO ? [] : tareasDe(activo);
   const tareasCombinadas = useMemo(
-    () => combinarTareasEstudiante(tareasReales, tareasAdaptador),
-    [tareasReales, tareasAdaptador],
+    () => combinarTareasEstudiante(tareasReales, tareasAdaptador, territorio.misiones),
+    [tareasReales, tareasAdaptador, territorio.misiones],
   );
   const primeraPendiente = useMemo(
     () => tareasCombinadas.find((t) => !t.hecha) ?? null,
@@ -674,7 +674,7 @@ export function CasaEstudiante({
               </div>
             </section>
 
-            {/* Tarea del día arriba de la cuadrícula cuando hay al menos una pendiente */}
+            {/* Tarea del día compacta arriba de la cuadrícula cuando hay al menos una pendiente */}
             {primeraPendiente && (
               <section
                 className={`casa__tarea-dia${seleccionada === 'tarea-dia' ? ' casa__tarea-dia--seleccionada' : ''}`}
@@ -699,23 +699,18 @@ export function CasaEstudiante({
                         <span>Tarea del día</span>
                       </span>
                       <span className="tarea-card__materia">{primeraPendiente.materia}</span>
-                      <span className="tarea-card__motor">
-                        {etiquetaMotor(primeraPendiente.contenido.motor)} · {primeraPendiente.contenido.items.length}{' '}
-                        {primeraPendiente.contenido.items.length === 1 ? 'reto' : 'retos'}
-                      </span>
                     </div>
                     <h3 className="casa__tarea-dia-titulo">{primeraPendiente.titulo}</h3>
-                    <p className="casa__tarea-dia-desc">{primeraPendiente.descripcionNino}</p>
                     {primeraPendiente.hasta && (
                       <span className="tarea-card__fecha">
-                        <CalendarBlank size={18} weight="duotone" aria-hidden="true" />
+                        <CalendarBlank size={16} weight="duotone" aria-hidden="true" />
                         <span>Para el {fechaLargaCo(primeraPendiente.hasta)}</span>
                       </span>
                     )}
                   </div>
                   <span className="casa__tarea-dia-cta" aria-hidden="true">
                     <Play size={22} weight="duotone" />
-                    <span>{seleccionada === 'tarea-dia' ? 'Toca otra vez' : 'Jugar tarea'}</span>
+                    <span>{seleccionada === 'tarea-dia' ? 'Toca otra vez' : 'Hacer tarea'}</span>
                   </span>
                 </button>
                 <button
@@ -729,7 +724,7 @@ export function CasaEstudiante({
                       ? ` Es para el ${fechaLargaCo(primeraPendiente.hasta)}.`
                       : '';
                     decir(
-                      `Tarea del día: ${primeraPendiente.titulo}, de ${primeraPendiente.materia}. ${primeraPendiente.descripcionNino}${fecha}`,
+                      `Tarea del día: ${primeraPendiente.titulo}, de ${primeraPendiente.materia}.${fecha}`,
                       idioma,
                     );
                   }}
@@ -743,7 +738,7 @@ export function CasaEstudiante({
             <section className="casa__rejilla" aria-label="Tarjetas del estudiante">
               <button
                 type="button"
-                className={`casa__tarjeta casa__tarjeta--jugar${seleccionada === 'jugar' ? ' casa__tarjeta--seleccionada' : ''}${saludoRegreso.tarjetaSugerida === 'jugar' ? ' casa__tarjeta--sugerida' : ''}`}
+                className={`casa__tarjeta casa__tarjeta--jugar${seleccionada === 'jugar' ? ' casa__tarjeta--seleccionada' : ''}${!primeraPendiente && saludoRegreso.tarjetaSugerida === 'jugar' ? ' casa__tarjeta--sugerida' : ''}`}
                 onClick={() =>
                   manejarTarjeta(
                     'jugar',
@@ -753,11 +748,13 @@ export function CasaEstudiante({
                   )
                 }
               >
-                {saludoRegreso.tarjetaSugerida === 'jugar' && (
-                  <span className="casa__tarjeta-hoy">{saludoRegreso.etiquetaSugerida}</span>
-                )}
-                {misionAContinuar && (
+                {misionAContinuar ? (
                   <span className="casa__tarjeta-sello casa__tarjeta-sello--seguir">Seguir</span>
+                ) : (
+                  !primeraPendiente &&
+                  saludoRegreso.tarjetaSugerida === 'jugar' && (
+                    <span className="casa__tarjeta-hoy">{saludoRegreso.etiquetaSugerida}</span>
+                  )
                 )}
                 {seleccionada === 'jugar' && <span className="casa__tarjeta-paso">Toca otra vez</span>}
                 <span className="casa__tarjeta-ico" aria-hidden="true">
@@ -771,12 +768,9 @@ export function CasaEstudiante({
 
               <button
                 type="button"
-                className={`casa__tarjeta casa__tarjeta--tareas${seleccionada === 'tareas' ? ' casa__tarjeta--seleccionada' : ''}${saludoRegreso.tarjetaSugerida === 'tareas' ? ' casa__tarjeta--sugerida' : ''}`}
+                className={`casa__tarjeta casa__tarjeta--tareas${seleccionada === 'tareas' ? ' casa__tarjeta--seleccionada' : ''}`}
                 onClick={() => manejarTarjeta('tareas', 'Tareas', () => setSeccion('tareas'))}
               >
-                {saludoRegreso.tarjetaSugerida === 'tareas' && !tareaCelebrada && (
-                  <span className="casa__tarjeta-hoy">{saludoRegreso.etiquetaSugerida}</span>
-                )}
                 {tareaCelebrada ? (
                   <span className="casa__tarjeta-sello casa__tarjeta-sello--hecha" aria-label="Tarea hecha">
                     <SealCheck size={16} weight="duotone" aria-hidden="true" />
@@ -883,14 +877,16 @@ export function CasaEstudiante({
                   <span className="casa__puerta-familia-textos">
                     <span className="casa__puerta-familia-titulo">Para la familia</span>
                     <span className="casa__puerta-familia-sub">
-                      Mi semana, progreso, asistencia, notas y buzón · Mantenga presionado
+                      Mi semana, progreso, asistencia, notas y buzón
                     </span>
                   </span>
                 </span>
               </BotonSostenido>
-              <p className="casa__pista-familia" role="status">
-                {pistaFamilia ? 'Mantenga presionado 2 segundos para abrir la zona de adultos.' : ''}
-              </p>
+              {pistaFamilia && (
+                <p className="casa__pista-familia" role="status">
+                  Mantenga presionado 2 segundos para abrir la zona de adultos.
+                </p>
+              )}
             </section>
           </>
         )}
@@ -902,6 +898,7 @@ export function CasaEstudiante({
               cartillaId={cartilla.id}
               grado={gradoDeCartilla(cartilla.id, cartilla.grado)}
               tareasReales={tareasReales}
+              misionesTerritorio={territorio.misiones}
               idiomaVoz={idioma}
               onAbrirMision={onAbrirMision}
               tareaInicialMuyPronto={tareaMuyProntoInicial}
@@ -926,6 +923,7 @@ export function CasaEstudiante({
               idiomaVoz={idioma}
               datosEjemplo={datosMiDiaEjemplo}
               ocultarAvisoOffline
+              modoNino
             />
           </Suspense>
         )}
@@ -942,7 +940,7 @@ export function CasaEstudiante({
               <div>
                 <h2 className="subvista__titulo">Videos · Muy pronto</h2>
                 <p className="subvista__intro">
-                  Goma, Cuadrito, Renglón y Postal están grabando sus capítulos cortos para cada tema, así que muy pronto podrás verlos aquí.
+                  Toca cualquier capítulo para escucharlo. Muy pronto podrás verlos aquí.
                 </p>
               </div>
               <button
@@ -975,14 +973,16 @@ export function CasaEstudiante({
                   }}
                 >
                   <span className="videos__num" aria-hidden="true">
-                    {v.numero}
+                    <PlayCircle size={28} weight="duotone" />
                   </span>
-                  <span style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0 }}>
+                  <span className="videos__cuerpo">
                     <span className="tarea-card__motor" style={{ alignSelf: 'flex-start' }}>
-                      {v.materia} · {v.duracion} · Muy pronto
+                      Cap. {v.numero} · {v.materia}
                     </span>
-                    <strong style={{ fontSize: 18 }}>{v.titulo}</strong>
-                    <span style={{ fontSize: 15, color: 'var(--texto-2)' }}>{v.tema}</span>
+                    <strong className="videos__titulo">{v.titulo}</strong>
+                  </span>
+                  <span className="videos__voz" aria-hidden="true">
+                    <SpeakerHigh size={22} weight="duotone" />
                   </span>
                 </button>
               ))}

@@ -8,6 +8,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { IdentificationCard, LockSimple, PlayCircle, SpeakerHigh, X } from '@phosphor-icons/react';
 import { activarAudio, decir, sonar } from '../audio';
+import { BotonSostenido } from '../BotonSostenido';
 import { dibujo } from '../marca';
 import type { PerfilNino } from '../perfiles';
 import { progresoDe } from '../progreso';
@@ -20,6 +21,7 @@ const Portada = lazy(() => import('./Portada').then((m) => ({ default: m.Portada
 
 const BIENVENIDA = '¡Hola! Bienvenido a El Cuaderno de Goma';
 const MS_ELEGIR = 320;
+const MS_ACUDIENTE = 2000;
 const LLAVE_SOY = 'pc_soy_v1';
 const LLAVE_PROGRESO = 'pc_progreso_v4';
 
@@ -91,6 +93,7 @@ export function Quien({
 }: Props) {
   const [elegido, setElegido] = useState<string | null>(null);
   const [modoAcudiente, setModoAcudiente] = useState(false);
+  const [pistaAcudiente, setPistaAcudiente] = useState(false);
   const [preguntar, setPreguntar] = useState(() => !perfiles.length && preguntarQuien());
   const [gomaSrc, setGomaSrc] = useState(paquete.base + paquete.lumi);
   const [gomaFiestaSrc, setGomaFiestaSrc] = useState(paquete.base + paquete.lumiFiesta);
@@ -113,10 +116,11 @@ export function Quien({
     decir(BIENVENIDA, 'es-CO');
   };
 
-  const elegir = (id: string, luego: () => void) => {
+  const elegir = (id: string, nombre: string | undefined, luego: () => void) => {
     if (elegido) return;
     activarAudio();
     sonar('toque');
+    if (nombre) decir(`¡Hola, ${nombre}!`, 'es-CO');
     setElegido(id);
     espera.current = window.setTimeout(luego, MS_ELEGIR);
   };
@@ -124,6 +128,7 @@ export function Quien({
   const abrirComoAcudiente = () => {
     if (elegido) return;
     activarAudio();
+    setPistaAcudiente(false);
     if (perfiles.length === 0) {
       sonar('acierto');
       onAcudiente(undefined);
@@ -258,7 +263,7 @@ export function Quien({
                           sonar('acierto');
                           onAcudiente(p);
                         } else {
-                          elegir(p.id, () => onPerfil(p));
+                          elegir(p.id, p.apodo, () => onPerfil(p));
                         }
                       }}
                     >
@@ -278,42 +283,88 @@ export function Quien({
 
           {!modoAcudiente && (
             <div className="bienvenida__acciones">
-              <button
-                type="button"
-                className="bienvenida__btn-tarjeta"
-                onClick={() => {
-                  activarAudio();
-                  sonar('acierto');
-                  onTarjeta();
-                }}
-              >
-                <span className="bienvenida__btn-ico" aria-hidden="true">
-                  <IdentificationCard size={30} weight="duotone" />
-                </span>
-                <span className="bienvenida__btn-txt">Entrar con mi tarjeta</span>
-              </button>
+              <div className="bienvenida__accion-fila">
+                <button
+                  type="button"
+                  className="bienvenida__btn-tarjeta"
+                  onClick={() => {
+                    activarAudio();
+                    sonar('acierto');
+                    onTarjeta();
+                  }}
+                >
+                  <span className="bienvenida__btn-ico" aria-hidden="true">
+                    <IdentificationCard size={30} weight="duotone" />
+                  </span>
+                  <span className="bienvenida__btn-txt">Entrar con mi tarjeta</span>
+                </button>
+                <button
+                  type="button"
+                  className="bienvenida__accion-voz"
+                  aria-label="Escuchar: Entrar con mi tarjeta"
+                  onClick={() => {
+                    activarAudio();
+                    sonar('toque');
+                    decir('Entrar con mi tarjeta del colegio.', 'es-CO');
+                  }}
+                >
+                  <SpeakerHigh size={24} weight="duotone" aria-hidden="true" />
+                </button>
+              </div>
 
-              <button
-                type="button"
-                className="bienvenida__btn-invitado jugar-invitado"
-                onClick={() => {
-                  activarAudio();
-                  sonar('toque');
-                  onInvitado();
-                }}
-              >
-                <PlayCircle size={24} weight="duotone" aria-hidden="true" />
-                <span>Probar sin tarjeta</span>
-              </button>
+              <div className="bienvenida__accion-fila">
+                <button
+                  type="button"
+                  className="bienvenida__btn-invitado jugar-invitado"
+                  onClick={() => {
+                    activarAudio();
+                    sonar('toque');
+                    onInvitado();
+                  }}
+                >
+                  <PlayCircle size={24} weight="duotone" aria-hidden="true" />
+                  <span>Probar sin tarjeta</span>
+                </button>
+                <button
+                  type="button"
+                  className="bienvenida__accion-voz bienvenida__accion-voz--suave"
+                  aria-label="Escuchar: Probar sin tarjeta"
+                  onClick={() => {
+                    activarAudio();
+                    sonar('toque');
+                    decir('Probar sin tarjeta.', 'es-CO');
+                  }}
+                >
+                  <SpeakerHigh size={22} weight="duotone" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           )}
 
           <footer className="quien__pie">
             {!modoAcudiente && (
-              <button type="button" className="pie-acudiente" onClick={abrirComoAcudiente}>
-                <LockSimple size={20} weight="duotone" aria-hidden="true" />
-                <span>Soy el acudiente</span>
-              </button>
+              <>
+                <BotonSostenido
+                  ms={MS_ACUDIENTE}
+                  className="pie-acudiente pie-acudiente--sostenido"
+                  onListo={abrirComoAcudiente}
+                  onCorto={() => {
+                    activarAudio();
+                    sonar('toque');
+                    setPistaAcudiente(true);
+                  }}
+                >
+                  <span className="pie-acudiente__contenido">
+                    <LockSimple size={20} weight="duotone" aria-hidden="true" />
+                    <span>Soy el acudiente</span>
+                  </span>
+                </BotonSostenido>
+                {pistaAcudiente && (
+                  <p className="quien__pista-acudiente" role="status">
+                    Mantenga presionado 2 segundos para abrir la zona Para la familia.
+                  </p>
+                )}
+              </>
             )}
             <div className="quien__pie-enlaces">
               {!hayPerfiles && (

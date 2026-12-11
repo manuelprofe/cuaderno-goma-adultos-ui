@@ -11,6 +11,7 @@ interface Props {
   tarea: TareaJuego;
   apodo: string;
   onCerrar: () => void;
+  onImprimir?: () => void;
 }
 
 const RECTA_NUMEROS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -136,26 +137,16 @@ function instruccionCuaderno(motor: string): string {
   }
 }
 
-export function HojaTareaImprimir({ tarea, apodo, onCerrar }: Props) {
+export function HojaTareaImprimir({ tarea, apodo, onCerrar, onImprimir }: Props) {
   useEffect(() => {
     const manejarTecla = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onCerrar();
     };
     window.addEventListener('keydown', manejarTecla);
-    let raf2 = 0;
-    const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => {
-        window.print();
-      });
-    });
     return () => {
       window.removeEventListener('keydown', manejarTecla);
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
     };
-    // Solo dispara la impresión automática cuando cambia la tarea seleccionada.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tarea.id]);
+  }, [onCerrar]);
 
   const items = tarea.contenido.items.length ? tarea.contenido.items : [tarea.tema || tarea.titulo];
   const nombreVisible = apodo && apodo !== 'Sin tarjeta' ? apodo : '';
@@ -176,7 +167,8 @@ export function HojaTareaImprimir({ tarea, apodo, onCerrar }: Props) {
             onClick={() => {
               activarAudio();
               sonar('toque');
-              window.print();
+              if (onImprimir) onImprimir();
+              else window.print();
             }}
           >
             <Printer size={20} weight="duotone" aria-hidden="true" />

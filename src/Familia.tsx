@@ -4,12 +4,9 @@
 // Asistencia, Notas publicadas y Buzón con canal privado + chat del grupo).
 import { lazy, Suspense, useEffect, useState } from 'react';
 import '@fontsource/outfit/latin-400.css';
-import '@fontsource/outfit/latin-500.css';
 import '@fontsource/outfit/latin-600.css';
 import '@fontsource/outfit/latin-700.css';
-import '@fontsource/outfit/latin-800.css';
 import { Printer, Smiley, SmileyBlank, SmileyMeh, SpeakerHigh, Stop } from '@phosphor-icons/react';
-import './familia/pestanas.css';
 import './familia/casa.css';
 import type { Cartilla, Palabra, Territorio } from './tipos';
 import { activarAudio, callar, decir, sonar } from './audio';

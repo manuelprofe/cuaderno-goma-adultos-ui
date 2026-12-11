@@ -16,6 +16,22 @@ interface Props {
 
 const PERIODOS = [1, 2, 3, 4] as const;
 
+function resumenParaNino(temas: readonly string[]): string {
+  const primero = temas[0]?.trim();
+  if (!primero) return 'Juegos y actividades para practicar en clase.';
+  if (primero.length <= 58) return primero;
+  return `${primero.slice(0, 55).replace(/\s+\S*$/, '')}…`;
+}
+
+function normalizarClave(texto: string): string {
+  return texto
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
 export function VistaLoQueAprendo({ cartilla, territorio, idiomaVoz }: Props) {
   const progreso = useProgreso();
   const [periodo, setPeriodo] = useState<number>(1);
@@ -42,16 +58,22 @@ export function VistaLoQueAprendo({ cartilla, territorio, idiomaVoz }: Props) {
       const grupo = porPeriodo(pensum).find((g) => g.numero === periodo);
       if (grupo && grupo.unidades.length > 0) {
         return grupo.unidades.map((u, idx) => {
-          const misionRelacionada = territorio.misiones[idx];
+          const claveUnidad = normalizarClave(u.titulo);
+          const misionPorIdOTitulo = territorio.misiones.find((m) => {
+            if (m.id === u.id || m.id.includes(u.id)) return true;
+            const claveMision = normalizarClave(m.titulo);
+            return claveMision.length > 4 && (claveMision.includes(claveUnidad) || claveUnidad.includes(claveMision));
+          });
+          const misionRelacionada = misionPorIdOTitulo ?? (periodo === 1 ? territorio.misiones[idx] : undefined);
           const practicado = misionRelacionada
             ? Boolean(progreso.misiones[misionRelacionada.id])
-            : periodo === 1 && idx < Math.max(1, misionesCompletas);
+            : periodo === 1 && misionesCompletas > 0 && idx < misionesCompletas;
           return {
             id: u.id,
             periodo,
             materia: pensum.materia,
             tituloNino: u.titulo,
-            resumenNino: u.temas.slice(0, 2).join(', ') || 'Actividades y juegos para practicar en clase.',
+            resumenNino: resumenParaNino(u.temas),
             practicado,
             misionId: misionRelacionada?.id,
           };

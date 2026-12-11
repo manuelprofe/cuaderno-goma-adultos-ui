@@ -663,7 +663,6 @@
   flex: none;
   pointer-events: auto;
   cursor: pointer;
-  filter: drop-shadow(0 8px 14px rgb(31 56 102 / 0.16));
   animation: flotar 3.4s ease-in-out infinite;
 }
 
@@ -809,6 +808,45 @@
   gap: 10px;
 }
 
+.bienvenida__accion-fila {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.bienvenida__accion-fila > .bienvenida__btn-tarjeta,
+.bienvenida__accion-fila > .bienvenida__btn-invitado {
+  flex: 1;
+  min-width: 0;
+}
+
+.bienvenida__accion-voz {
+  min-width: var(--toque);
+  min-height: var(--toque);
+  width: var(--toque);
+  flex: none;
+  border-radius: 18px;
+  border: 2px solid var(--z-nino-oro-hondo);
+  background: #fff4c8;
+  color: var(--z-nino-tinta);
+  box-shadow: 0 4px 0 rgb(217 148 16 / 0.35);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform var(--m-rapido) var(--curva), background var(--m-rapido) var(--curva);
+}
+
+.bienvenida__accion-voz:active {
+  transform: translateY(2px) scale(0.96);
+}
+
+.bienvenida__accion-voz--suave {
+  border-color: var(--linea-fuerte);
+  background: rgb(255 255 255 / 0.9);
+  color: var(--z-colegio);
+  box-shadow: none;
+}
+
 /* Botón principal amarillo y grande: "Entrar con mi tarjeta" */
 .bienvenida__btn-tarjeta {
   min-height: 76px;
@@ -909,9 +947,9 @@
   align-self: center;
   min-height: var(--toque);
   padding: 0 18px;
-  border: 0;
+  border: 1.5px solid var(--z-familia-borde);
   border-radius: 999px;
-  background: none;
+  background: var(--z-familia-suave);
   color: var(--z-familia);
   font-family: var(--f-nino);
   font-size: 1rem;
@@ -920,12 +958,37 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   cursor: pointer;
 }
 
+.pie-acudiente--sostenido {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pie-acudiente--sostenido .sostenido__barra {
+  background: rgb(118 68 150 / 0.22);
+}
+
+.pie-acudiente__contenido {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.quien__pista-acudiente {
+  margin: 6px 0 2px;
+  max-width: 34ch;
+  font: 600 0.88rem / 1.35 var(--f-ui);
+  color: var(--z-familia);
+  text-align: center;
+}
+
 .bienvenida__voz:focus-visible,
+.bienvenida__accion-voz:focus-visible,
 .bienvenida__cara:focus-visible,
 .bienvenida__btn-tarjeta:focus-visible,
 .bienvenida__btn-invitado:focus-visible,
@@ -1115,12 +1178,18 @@
   text-align: center;
 }
 
+html.gama-baja .bienvenida::before,
+html.gama-baja .bienvenida__goma {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bienvenida::before,
   .bienvenida__goma {
     animation: none;
   }
   .bienvenida__voz,
+  .bienvenida__accion-voz,
   .bienvenida__cara,
   .bienvenida__btn-tarjeta,
   .bienvenida__btn-invitado {

@@ -17,12 +17,13 @@ import {
 import { activarAudio, decir, sonar, sonarBum } from '../audio';
 import { CALCOMANIAS, Calcomania } from '../Calcomania';
 import { dibujo } from '../marca';
-import { Pelota } from '../Pelota';
+import { Pelota, PelotaSvg } from '../Pelota';
 import {
   COLORES_PELOTA,
   colorPelotaDe,
   DISENOS_PELOTA,
   ESTELAS_PELOTA,
+  iconoPelota,
   infoColorPelota,
   infoPelota,
   pelotaDe,
@@ -64,6 +65,28 @@ function IconoEstela({ id, colores }: { id: IdEstelaPelota; colores: readonly st
       className="logros__chispas-disco"
       style={{ background: `conic-gradient(${[...colores, colores[0]].join(', ')})` }}
       aria-hidden="true"
+    />
+  );
+}
+
+function MiniPelota({ diseno }: { diseno: DisenoPelota }) {
+  const [sinImg, setSinImg] = useState(false);
+  if (sinImg) {
+    return (
+      <span className="logros__pelota-mini" aria-hidden="true">
+        <PelotaSvg diseno={diseno} color="original" rebotando={false} />
+      </span>
+    );
+  }
+  return (
+    <img
+      className="logros__pelota-img"
+      src={iconoPelota(diseno)}
+      alt=""
+      width="42"
+      height="42"
+      draggable={false}
+      onError={() => setSinImg(true)}
     />
   );
 }
@@ -305,7 +328,7 @@ export function VistaLogros({ estudianteId = INVITADO, idiomaVoz }: Props) {
               aria-pressed={diseno === p.id}
               onClick={() => elegirDiseno(p.id)}
             >
-              <Basketball size={24} weight="duotone" aria-hidden="true" />
+              <MiniPelota diseno={p.id} />
               <span>{p.nombre}</span>
             </button>
           ))}
@@ -356,7 +379,7 @@ export function VistaLogros({ estudianteId = INVITADO, idiomaVoz }: Props) {
                   if (!abierta) {
                     sonar('intenta');
                     decir(
-                      `La estela de ${e.nombre} se abre cuando completes ${e.misiones} juegos del mapa.`,
+                      `La estela de ${e.nombre} se abre cuando completes ${e.misiones} actividades en Jugar.`,
                       idiomaVoz || 'es-CO',
                     );
                     return;

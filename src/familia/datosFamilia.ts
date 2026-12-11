@@ -51,31 +51,42 @@ export {
   type TemaAprendo,
 };
 
+function tituloLegibleMision(slug: string): string {
+  const limpio = slug.replace(/[-_]+/g, ' ').trim();
+  if (!limpio) return 'Tarea de clase';
+  return limpio.charAt(0).toUpperCase() + limpio.slice(1);
+}
+
 export function combinarTareasEstudiante(
   tareasReales: readonly TareaNino[],
   tareasAdaptador: readonly TareaJuego[],
+  misionesTerritorio?: readonly { id: string; titulo: string }[],
 ): TareaJuego[] {
   if (!tareasReales.length) return [...tareasAdaptador];
   const idsReales = new Set(tareasReales.map((t) => t.id));
-  const convertidas: TareaJuego[] = tareasReales.map((t, idx) => ({
-    id: t.id,
-    titulo: `Tarea de tu profe ${idx + 1}`,
-    materia: t.cartilla.startsWith('matematicas')
-      ? 'Matemáticas'
-      : t.cartilla.startsWith('espanol')
-        ? 'Español'
-        : t.cartilla.startsWith('artistica')
-          ? 'Artística'
-          : 'Inglés',
-    tema: t.mision.replace(/-/g, ' '),
-    cartilla_id: t.cartilla,
-    mision_id: t.mision,
-    contenido: { motor: 'escucha', items: [t.mision] },
-    hasta: t.hasta,
-    hecha: t.hecha,
-    hecha_en: null,
-    descripcionNino: 'Toca el botón verde para abrir esta tarea de tu profe y practicar jugando.',
-  }));
+  const mapaTitulos = new Map((misionesTerritorio ?? []).map((m) => [m.id, m.titulo]));
+  const convertidas: TareaJuego[] = tareasReales.map((t) => {
+    const tituloReal = mapaTitulos.get(t.mision) ?? tituloLegibleMision(t.mision);
+    return {
+      id: t.id,
+      titulo: tituloReal,
+      materia: t.cartilla.startsWith('matematicas')
+        ? 'Matemáticas'
+        : t.cartilla.startsWith('espanol')
+          ? 'Español'
+          : t.cartilla.startsWith('artistica')
+            ? 'Artística'
+            : 'Inglés',
+      tema: tituloReal,
+      cartilla_id: t.cartilla,
+      mision_id: t.mision,
+      contenido: { motor: 'escucha', items: [t.mision] },
+      hasta: t.hasta,
+      hecha: t.hecha,
+      hecha_en: null,
+      descripcionNino: 'Toca el botón verde para jugar esta tarea.',
+    };
+  });
   const adicionales = tareasAdaptador.filter((t) => !idsReales.has(t.id));
   return [...convertidas, ...adicionales];
 }

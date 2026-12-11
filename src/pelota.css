@@ -292,6 +292,12 @@
   }
 }
 
+html.gama-baja .pelota--reposo .pelota__visor,
+html.gama-baja .pelota__svg--rebota .pelota__svg-cuerpo,
+html.gama-baja .pelota__svg--rebota .pelota__svg-sombra {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pelota--reposo .pelota__visor,
   .pelota__svg--rebota .pelota__svg-cuerpo,

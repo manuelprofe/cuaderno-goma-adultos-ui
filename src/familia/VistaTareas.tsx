@@ -33,6 +33,8 @@ interface Props {
   grado: number | null;
   /** Tareas reales que ya existen en el perfil local (si el niño entró con tarjeta). */
   tareasReales: TareaNino[];
+  /** Misiones de la cartilla actual para mostrar nombres reales de las tareas. */
+  misionesTerritorio?: readonly { id: string; titulo: string }[];
   idiomaVoz: string;
   onAbrirMision: (misionId: string, tareaId: string) => void;
   /** Si viene desde "Tarea del día" y aún no hay juego 3D, abre directo el aviso amable de Goma. */
@@ -51,6 +53,7 @@ export function VistaTareas({
   cartillaId,
   grado,
   tareasReales,
+  misionesTerritorio,
   idiomaVoz,
   onAbrirMision,
   tareaInicialMuyPronto = null,
@@ -82,8 +85,8 @@ export function VistaTareas({
   }, [estudianteId, conexion.sinInternet]);
 
   const tareas = useMemo<TareaJuego[]>(
-    () => combinarTareasEstudiante(tareasReales, tareasAdaptador),
-    [tareasReales, tareasAdaptador],
+    () => combinarTareasEstudiante(tareasReales, tareasAdaptador, misionesTerritorio),
+    [tareasReales, tareasAdaptador, misionesTerritorio],
   );
 
   const pendientes = tareas.filter((t) => !t.hecha).length;
@@ -93,9 +96,11 @@ export function VistaTareas({
     activarAudio();
     sonar('toque');
     const frase =
-      pendientes > 0
-        ? `Tienes ${pendientes === 1 ? 'una tarea' : `${pendientes} tareas`} por jugar y ${hechas === 1 ? 'una ya hecha' : `${hechas} ya hechas`}. Toca cualquiera para escucharla.`
-        : `¡Qué alegría! Ya completaste todas tus tareas de hoy, pero puedes volver a jugar la que quieras.`;
+      tareas.length === 0
+        ? '¡Qué alegría! Hoy no tienes tareas pendientes. Puedes entrar a Jugar cuando quieras.'
+        : pendientes > 0
+          ? `Tienes ${pendientes === 1 ? 'una tarea' : `${pendientes} tareas`} por jugar y ${hechas === 1 ? 'una ya hecha' : `${hechas} ya hechas`}. Toca cualquiera para escucharla.`
+          : `¡Qué alegría! Ya completaste todas tus tareas de hoy, pero puedes volver a jugar la que quieras.`;
     decir(frase, idioma);
   };
 
@@ -206,9 +211,11 @@ export function VistaTareas({
         <div>
           <h2 className="subvista__titulo">Tareas</h2>
           <p className="subvista__intro">
-            {pendientes > 0
-              ? `Tienes ${pendientes === 1 ? '1 tarea' : `${pendientes} tareas`} por jugar y ${hechas} con sello de hecha.`
-              : 'Todas las tareas tienen sello de hecha, aunque puedes repetir la que más te guste.'}
+            {tareas.length === 0
+              ? 'Hoy estás al día: no tienes tareas pendientes.'
+              : pendientes > 0
+                ? `Tienes ${pendientes === 1 ? '1 tarea' : `${pendientes} tareas`} por jugar.`
+                : 'Todas tus tareas tienen sello de hecha.'}
           </p>
         </div>
         <button
@@ -254,77 +261,99 @@ export function VistaTareas({
         </div>
       )}
 
-      <div className="subvista__lista" style={{ marginTop: 14 }}>
-        {tareas.map((t) => (
-          <article key={t.id} className={`tarea-card${t.hecha ? ' tarea-card--hecha' : ''}`}>
-            <div className="tarea-card__top">
-              <div className="tarea-card__meta">
-                <span className="tarea-card__materia">
-                  <IconoMateria materia={t.materia} /> {t.materia}
-                </span>
-                <span className="tarea-card__motor">
-                  {etiquetaMotor(t.contenido.motor)} · {t.contenido.items.length}{' '}
-                  {t.contenido.items.length === 1 ? 'reto' : 'retos'}
-                </span>
-              </div>
+      {tareas.length === 0 ? (
+        <div className="casa__aviso-goma" role="status" style={{ marginTop: 14 }}>
+          <img
+            className="casa__aviso-goma-img"
+            src={dibujo('goma-saludar')}
+            alt=""
+            width="68"
+            height="86"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+          />
+          <div className="casa__aviso-goma-txt">
+            <strong>¡Hoy no tienes tareas pendientes!</strong>
+            <p>Apenas tu profe deje una tarea nueva, la verás aquí para jugar con tu pelota.</p>
+            <div className="casa__aviso-acciones">
+              <button type="button" className="btn-nino-principal" onClick={leerResumen}>
+                <SpeakerHigh size={22} weight="duotone" aria-hidden="true" />
+                <span>Escuchar a Goma</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="subvista__lista" style={{ marginTop: 14 }}>
+          {tareas.map((t) => (
+            <article key={t.id} className={`tarea-card${t.hecha ? ' tarea-card--hecha' : ''}`}>
               <button
                 type="button"
-                className="casa__btn-icono casa__btn-icono--voz"
+                className="tarea-card__oir-bloque"
                 aria-label={`Escuchar la tarea ${t.titulo}`}
                 onClick={() => leerTarea(t)}
               >
-                <SpeakerHigh size={24} weight="duotone" aria-hidden="true" />
+                <div className="tarea-card__top">
+                  <div className="tarea-card__meta">
+                    <span className="tarea-card__materia">
+                      <IconoMateria materia={t.materia} /> {t.materia}
+                    </span>
+                  </div>
+                  <span className="casa__btn-icono casa__btn-icono--voz" aria-hidden="true">
+                    <SpeakerHigh size={24} weight="duotone" />
+                  </span>
+                </div>
+
+                <h3 className="tarea-card__titulo">{t.titulo}</h3>
+
+                {t.hasta && (
+                  <span className="tarea-card__fecha">
+                    <CalendarBlank size={20} weight="duotone" aria-hidden="true" />
+                    <span>Para el {fechaLargaCo(t.hasta)}</span>
+                  </span>
+                )}
               </button>
-            </div>
 
-            <h3 className="tarea-card__titulo">{t.titulo}</h3>
-            <p className="tarea-card__desc">{t.descripcionNino}</p>
-
-            {t.hasta && (
-              <span className="tarea-card__fecha">
-                <CalendarBlank size={20} weight="duotone" aria-hidden="true" />
-                <span>Para el {fechaLargaCo(t.hasta)}</span>
-              </span>
-            )}
-
-            <div className="tarea-card__pie">
-              {t.hecha ? (
-                <>
+              <div className="tarea-card__pie">
+                {t.hecha ? (
+                  <>
+                    <button
+                      type="button"
+                      className="sello-hecha"
+                      onClick={() => {
+                        activarAudio();
+                        sonar('acierto');
+                        decir(`¡Muy bien! La tarea ${t.titulo} ya está hecha.`, idioma);
+                      }}
+                    >
+                      <SealCheck size={24} weight="duotone" aria-hidden="true" />
+                      <span>Hecha</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-nino-suave"
+                      onClick={() => ejecutarTarea(t, true)}
+                    >
+                      <Play size={20} weight="duotone" aria-hidden="true" />
+                      <span>Volver a jugar</span>
+                    </button>
+                  </>
+                ) : (
                   <button
                     type="button"
-                    className="sello-hecha"
-                    onClick={() => {
-                      activarAudio();
-                      sonar('acierto');
-                      decir(`¡Muy bien! La tarea ${t.titulo} ya está hecha.`, idioma);
-                    }}
+                    className="btn-nino-principal"
+                    onClick={() => ejecutarTarea(t, false)}
                   >
-                    <SealCheck size={24} weight="duotone" aria-hidden="true" />
-                    <span>Hecha</span>
+                    <Play size={22} weight="duotone" aria-hidden="true" />
+                    <span>Jugar tarea</span>
                   </button>
-                  <button
-                    type="button"
-                    className="btn-nino-suave"
-                    onClick={() => ejecutarTarea(t, true)}
-                  >
-                    <Play size={20} weight="duotone" aria-hidden="true" />
-                    <span>Volver a jugar</span>
-                  </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  className="btn-nino-principal"
-                  onClick={() => ejecutarTarea(t, false)}
-                >
-                  <Play size={22} weight="duotone" aria-hidden="true" />
-                  <span>Jugar tarea</span>
-                </button>
-              )}
-            </div>
-          </article>
-        ))}
-      </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

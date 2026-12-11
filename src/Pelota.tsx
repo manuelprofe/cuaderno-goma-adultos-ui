@@ -18,7 +18,10 @@ import { sonarBum } from './audio';
 import './pelota.css';
 
 const PIEZAS_ESTELA = 8;
-const sinMovimiento = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sinMovimiento = () =>
+  typeof window !== 'undefined' &&
+  (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    document.documentElement.classList.contains('gama-baja'));
 
 export interface PropsPelota {
   diseno: DisenoPelota;
@@ -58,7 +61,7 @@ const COLOR_BASE_DISENO: Record<DisenoPelota, { relleno: string; linea: string; 
   colores: { relleno: '#ffcf3a', linea: '#1f3866', acento: '#19c6b1' },
 };
 
-function PelotaSvg({
+export function PelotaSvg({
   diseno,
   color,
   rebotando,
@@ -218,7 +221,7 @@ export function Pelota({
         el.className = `pelota__pieza${est.tipo === 'emoji' ? ' pelota__pieza--emoji' : ''}`;
         el.style.background = '';
         el.style.fontSize = `${tamLetra}px`;
-        el.textContent = est.piezas[Math.floor(Math.random() * est.piezas.length)] ?? '★';
+        el.textContent = est.piezas[Math.floor(Math.random() * est.piezas.length)] ?? '●';
         el.style.color = est.tipo === 'texto' ? (est.colores[Math.floor(Math.random() * est.colores.length)] ?? '#4f8fd8') : '';
       }
 

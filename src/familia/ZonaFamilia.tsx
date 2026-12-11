@@ -24,6 +24,7 @@ import {
   ShieldCheck,
   SignOut,
   SpeakerHigh,
+  Stop,
   Users,
   WifiSlash,
 } from '@phosphor-icons/react';
@@ -94,7 +95,7 @@ export function ZonaFamilia({
   onNinoQuitado,
   renderProgreso,
 }: Props) {
-  const [pestana, setPestana] = useState<PestanaAdulto>('progreso');
+  const [pestana, setPestana] = useState<PestanaAdulto>('semana');
   const [dobleToque, setDobleToque] = useState(() => leerDobleToque());
   const [tareaAImprimir, setTareaAImprimir] = useState<TareaJuego | null>(null);
   const [pasoQuitar, setPasoQuitar] = useState<'cerrado' | 'confirmar' | 'pendiente'>('cerrado');
@@ -106,6 +107,7 @@ export function ZonaFamilia({
   cerrarRef.current = onVolverACasa;
   const ultimoToqueRef = useRef(Date.now());
   const imprimiendoRef = useRef(false);
+  const finImpresionRef = useRef<number | undefined>(undefined);
 
   useEffect(() => callar, [pestana]);
   useEffect(() => {
@@ -150,7 +152,10 @@ export function ZonaFamilia({
     };
 
     const alDespuesImprimir = () => {
-      imprimiendoRef.current = false;
+      window.clearTimeout(finImpresionRef.current);
+      finImpresionRef.current = window.setTimeout(() => {
+        imprimiendoRef.current = false;
+      }, 600);
       reprogramar();
     };
 
@@ -167,6 +172,7 @@ export function ZonaFamilia({
 
     return () => {
       window.clearTimeout(espera);
+      window.clearTimeout(finImpresionRef.current);
       for (const ev of eventosActividad) {
         window.removeEventListener(ev, reprogramar, { capture: true });
       }
@@ -176,6 +182,15 @@ export function ZonaFamilia({
       window.removeEventListener('afterprint', alDespuesImprimir);
     };
   }, []);
+
+  const lanzarImpresion = () => {
+    window.clearTimeout(finImpresionRef.current);
+    imprimiendoRef.current = true;
+    window.print();
+    finImpresionRef.current = window.setTimeout(() => {
+      imprimiendoRef.current = false;
+    }, 1500);
+  };
 
   const ejecutarQuitar = async (descartar: boolean) => {
     if (quitando || estudianteId === INVITADO) return;
@@ -359,6 +374,7 @@ export function ZonaFamilia({
             cartillaId={cartillaId}
             idioma={idioma}
             onImprimirTarea={abrirImpresionTarea}
+            onImprimirPagina={lanzarImpresion}
           />
         )}
         {pestana === 'progreso' && (
@@ -389,12 +405,42 @@ export function ZonaFamilia({
             <BloqueTareasImprimir estudianteId={estudianteId} onImprimirTarea={abrirImpresionTarea} />
 
             <div className="zfamilia__resumen-envoltura">{renderProgreso()}</div>
+
+            {estudianteId !== INVITADO && (
+              <section className="zfamilia__card zfamilia__dispositivo" aria-label="Sesión de este niño en este celular">
+                <div className="zfamilia__dispositivo-txt">
+                  <h2>Sesión en este celular</h2>
+                  <p>
+                    Este aparato recuerda a {apodo} para entrar directo sin volver a escribir el PIN; si es un celular prestado o del colegio, puede quitarlo aquí al terminar, ya que esto solo olvida el aparato y no borra nada de su avance.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="zfamilia__boton-peligro"
+                  onClick={() => {
+                    activarAudio();
+                    sonar('toque');
+                    setPasoQuitar('confirmar');
+                  }}
+                >
+                  <SignOut size={20} weight="duotone" aria-hidden="true" />
+                  <span>Quitar a este niño de este celular</span>
+                </button>
+              </section>
+            )}
           </div>
         )}
         {pestana === 'asistencia' && (
           <VistaAsistencia estudianteId={estudianteId} apodo={apodo} idioma={idioma} />
         )}
-        {pestana === 'notas' && <VistaNotas estudianteId={estudianteId} apodo={apodo} idioma={idioma} />}
+        {pestana === 'notas' && (
+          <VistaNotas
+            estudianteId={estudianteId}
+            apodo={apodo}
+            idioma={idioma}
+            onImprimirPagina={lanzarImpresion}
+          />
+        )}
         {pestana === 'buzon' && (
           <VistaBuzonYChat
             estudianteId={estudianteId}
@@ -402,29 +448,6 @@ export function ZonaFamilia({
             cartillaId={cartillaId}
             idioma={idioma}
           />
-        )}
-
-        {estudianteId !== INVITADO && (
-          <section className="zfamilia__card zfamilia__dispositivo" aria-label="Sesión de este niño en este celular">
-            <div className="zfamilia__dispositivo-txt">
-              <h2>Sesión en este celular</h2>
-              <p>
-                Este aparato recuerda a {apodo} para entrar directo sin volver a escribir el PIN; si es un celular prestado o del colegio, puede quitarlo aquí al terminar, ya que esto solo olvida el aparato y no borra nada de su avance.
-              </p>
-            </div>
-            <button
-              type="button"
-              className="zfamilia__boton-peligro"
-              onClick={() => {
-                activarAudio();
-                sonar('toque');
-                setPasoQuitar('confirmar');
-              }}
-            >
-              <SignOut size={20} weight="duotone" aria-hidden="true" />
-              <span>Quitar a este niño de este celular</span>
-            </button>
-          </section>
         )}
 
         <p className="zfamilia__proteccion">
@@ -511,6 +534,7 @@ export function ZonaFamilia({
           tarea={tareaAImprimir}
           apodo={apodo}
           onCerrar={() => setTareaAImprimir(null)}
+          onImprimir={lanzarImpresion}
         />
       )}
     </div>
@@ -606,7 +630,7 @@ function BloqueTareasImprimir({
 
       {esEjemplo && (
         <p className="zfamilia__aviso-demo">
-          Tareas de ejemplo disponibles para probar la impresión en hoja de cuaderno mientras se conecta la migración 024.
+          Tareas de ejemplo disponibles para probar la impresión en hoja de cuaderno mientras el colegio activa esta sección.
         </p>
       )}
     </section>
@@ -621,21 +645,27 @@ function VistaMiSemana({
   cartillaId,
   idioma,
   onImprimirTarea,
+  onImprimirPagina,
 }: {
   estudianteId: string;
   apodo: string;
   cartillaId: string;
   idioma: string;
   onImprimirTarea: (tarea: TareaJuego) => void;
+  onImprimirPagina: () => void;
 }) {
   const [resumen, setResumen] = useState<ResumenSemanaFamilia | null>(null);
   const [cargando, setCargando] = useState(true);
   const [errorCarga, setErrorCarga] = useState('');
+  const [leyendo, setLeyendo] = useState(false);
+
+  useEffect(() => callar, []);
 
   useEffect(() => {
     let vivo = true;
     setCargando(true);
     setErrorCarga('');
+    setLeyendo(false);
     const reales = estudianteId === INVITADO ? [] : tareasDe(estudianteId);
     void cargarMiSemana(estudianteId, cartillaId, reales)
       .then((res) => {
@@ -659,6 +689,11 @@ function VistaMiSemana({
     if (!resumen) return;
     activarAudio();
     sonar('toque');
+    if (leyendo) {
+      callar();
+      setLeyendo(false);
+      return;
+    }
     const partes: string[] = [
       `Resumen de esta semana para ${apodo}, ${resumen.rangoTexto.toLowerCase()}.`,
       `Asistió ${resumen.totalAsistidos} ${resumen.totalAsistidos === 1 ? 'día' : 'días'}, completó ${resumen.totalTareasHechas} ${resumen.totalTareasHechas === 1 ? 'tarea' : 'tareas'} y recibió ${resumen.totalNovedades} ${resumen.totalNovedades === 1 ? 'novedad' : 'novedades'} del docente.`,
@@ -683,7 +718,8 @@ function VistaMiSemana({
       }
       if (detalles.length) partes.push(`${d.nombre}: ${detalles.join('; ')}.`);
     }
-    decir(partes.join(' '), idioma);
+    setLeyendo(true);
+    decir(partes.join(' '), idioma, () => setLeyendo(false));
   };
 
   return (
@@ -695,9 +731,24 @@ function VistaMiSemana({
             <p className="fmidia__sub">{resumen ? resumen.rangoTexto : 'Lunes a viernes de esta semana'}</p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            <button type="button" className="zfamilia__volver" onClick={leerSemana} disabled={!resumen}>
-              <SpeakerHigh size={20} weight="duotone" aria-hidden="true" />
-              <span>Escuchar</span>
+            <button
+              type="button"
+              className="zfamilia__volver"
+              aria-pressed={leyendo}
+              onClick={leerSemana}
+              disabled={!resumen}
+            >
+              {leyendo ? (
+                <>
+                  <Stop size={20} weight="duotone" aria-hidden="true" />
+                  <span>Detener</span>
+                </>
+              ) : (
+                <>
+                  <SpeakerHigh size={20} weight="duotone" aria-hidden="true" />
+                  <span>Escuchar</span>
+                </>
+              )}
             </button>
             <button
               type="button"
@@ -705,7 +756,7 @@ function VistaMiSemana({
               onClick={() => {
                 activarAudio();
                 sonar('toque');
-                window.print();
+                onImprimirPagina();
               }}
             >
               <Printer size={20} weight="duotone" aria-hidden="true" />
@@ -909,6 +960,9 @@ function VistaAsistencia({
   const [nota, setNota] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [confirmado, setConfirmado] = useState(false);
+  const [leyendo, setLeyendo] = useState(false);
+
+  useEffect(() => callar, []);
 
   useEffect(() => {
     let vivo = true;
@@ -916,6 +970,7 @@ function VistaAsistencia({
     setErrorCarga('');
     setConfirmado(false);
     setMostrarForm(false);
+    setLeyendo(false);
     void cargarAsistencia(estudianteId, undefined, undefined, periodo)
       .then((res) => {
         if (!vivo) return;
@@ -956,9 +1011,17 @@ function VistaAsistencia({
     if (!asistencia) return;
     activarAudio();
     sonar('toque');
+    if (leyendo) {
+      callar();
+      setLeyendo(false);
+      return;
+    }
     const frase = `Resumen de asistencia del periodo ${periodo} para ${apodo}. Asistió ${asistencia.dias_asistidos} días y faltó ${asistencia.dias_faltados} ${asistencia.dias_faltados === 1 ? 'día' : 'días'}.`;
-    decir(frase, idioma);
+    setLeyendo(true);
+    decir(frase, idioma, () => setLeyendo(false));
   };
+
+  const esPeriodoActivo = periodo === 1;
 
   return (
     <section style={{ display: 'flex', flexDirection: 'column', gap: 16 }} aria-label="Asistencia del periodo">
@@ -971,6 +1034,7 @@ function VistaAsistencia({
             aria-pressed={periodo === p}
             onClick={() => {
               activarAudio();
+              callar();
               sonar('toque');
               setPeriodo(p);
             }}
@@ -992,16 +1056,27 @@ function VistaAsistencia({
               <button
                 type="button"
                 className="zfamilia__volver"
-                aria-label="Escuchar resumen de asistencia"
+                aria-pressed={leyendo}
+                aria-label={leyendo ? 'Detener lectura de asistencia' : 'Escuchar resumen de asistencia'}
                 onClick={leerResumen}
               >
-                <SpeakerHigh size={20} weight="duotone" aria-hidden="true" />
-                <span>Escuchar</span>
+                {leyendo ? (
+                  <>
+                    <Stop size={20} weight="duotone" aria-hidden="true" />
+                    <span>Detener</span>
+                  </>
+                ) : (
+                  <>
+                    <SpeakerHigh size={20} weight="duotone" aria-hidden="true" />
+                    <span>Escuchar</span>
+                  </>
+                )}
               </button>
             </div>
 
             <p>
-              Aquí puede consultar los días de clase registrados para {apodo} durante el periodo {periodo} y avisar al docente si hoy no podrá asistir.
+              Aquí puede consultar los días de clase registrados para {apodo} durante el periodo {periodo}
+              {esPeriodoActivo ? ' y avisar al docente si hoy no podrá asistir.' : '.'}
             </p>
 
             <div className="asistencia__resumen">
@@ -1021,81 +1096,87 @@ function VistaAsistencia({
               </p>
             )}
 
-            {asistencia.aviso_hoy_enviado || confirmado ? (
-              <div className="zfamilia__exito" role="status">
-                <CheckCircle size={24} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
-                <span>
-                  Ya registramos el aviso de inasistencia para hoy ({fechaLargaCo(hoyIso)}), de modo que el docente recibirá la novedad sin necesidad de escribir de nuevo.
-                </span>
-              </div>
-            ) : !mostrarForm ? (
-              <button
-                type="button"
-                className="zfamilia__boton-colegio"
-                onClick={() => {
-                  activarAudio();
-                  sonar('toque');
-                  setMostrarForm(true);
-                }}
-              >
-                <PaperPlaneTilt size={20} weight="duotone" aria-hidden="true" />
-                <span>Avisar que hoy no va</span>
-              </button>
-            ) : (
-              <form onSubmit={(e) => void enviarAviso(e)} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                <div className="asistencia__motivos" role="group" aria-label="Motivo de la inasistencia">
-                  {MOTIVOS_INASISTENCIA.map((m) => (
+            {esPeriodoActivo ? (
+              asistencia.aviso_hoy_enviado || confirmado ? (
+                <div className="zfamilia__exito" role="status">
+                  <CheckCircle size={24} weight="duotone" aria-hidden="true" style={{ flex: 'none' }} />
+                  <span>
+                    Ya registramos el aviso de inasistencia para hoy ({fechaLargaCo(hoyIso)}), de modo que el docente recibirá la novedad sin necesidad de escribir de nuevo.
+                  </span>
+                </div>
+              ) : !mostrarForm ? (
+                <button
+                  type="button"
+                  className="zfamilia__boton-colegio"
+                  onClick={() => {
+                    activarAudio();
+                    sonar('toque');
+                    setMostrarForm(true);
+                  }}
+                >
+                  <PaperPlaneTilt size={20} weight="duotone" aria-hidden="true" />
+                  <span>Avisar que hoy no va</span>
+                </button>
+              ) : (
+                <form onSubmit={(e) => void enviarAviso(e)} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <div className="asistencia__motivos" role="group" aria-label="Motivo de la inasistencia">
+                    {MOTIVOS_INASISTENCIA.map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        className="asistencia__motivo-btn"
+                        aria-pressed={motivo === m}
+                        onClick={() => {
+                          activarAudio();
+                          sonar('toque');
+                          setMotivo(m);
+                        }}
+                      >
+                        {m}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="fbuzon__campo">
+                    <label htmlFor="asistencia-nota">Nota breve para el docente (opcional)</label>
+                    <textarea
+                      id="asistencia-nota"
+                      rows={3}
+                      maxLength={240}
+                      value={nota}
+                      onChange={(e) => setNota(e.target.value)}
+                      placeholder="Por ejemplo: tiene cita médica en la mañana y regresa mañana a clase."
+                    />
+                  </div>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                    <button type="submit" className="zfamilia__boton-colegio" style={{ flex: 1 }} disabled={enviando}>
+                      <PaperPlaneTilt size={20} weight="duotone" aria-hidden="true" />
+                      <span>{enviando ? 'Enviando aviso…' : 'Enviar aviso al docente'}</span>
+                    </button>
                     <button
-                      key={m}
                       type="button"
-                      className="asistencia__motivo-btn"
-                      aria-pressed={motivo === m}
+                      className="zfamilia__volver"
                       onClick={() => {
                         activarAudio();
                         sonar('toque');
-                        setMotivo(m);
+                        setMostrarForm(false);
                       }}
                     >
-                      {m}
+                      Cancelar
                     </button>
-                  ))}
-                </div>
-
-                <div className="fbuzon__campo">
-                  <label htmlFor="asistencia-nota">Nota breve para el docente (opcional)</label>
-                  <textarea
-                    id="asistencia-nota"
-                    rows={3}
-                    maxLength={240}
-                    value={nota}
-                    onChange={(e) => setNota(e.target.value)}
-                    placeholder="Por ejemplo: tiene cita médica en la mañana y regresa mañana a clase."
-                  />
-                </div>
-
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                  <button type="submit" className="zfamilia__boton-colegio" style={{ flex: 1 }} disabled={enviando}>
-                    <PaperPlaneTilt size={20} weight="duotone" aria-hidden="true" />
-                    <span>{enviando ? 'Enviando aviso…' : 'Enviar aviso al docente'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="zfamilia__volver"
-                    onClick={() => {
-                      activarAudio();
-                      sonar('toque');
-                      setMostrarForm(false);
-                    }}
-                  >
-                    Cancelar
-                  </button>
-                </div>
-              </form>
+                  </div>
+                </form>
+              )
+            ) : (
+              <p className="fmidia__sub">
+                El aviso «hoy no va» se registra desde el periodo activo (Periodo 1).
+              </p>
             )}
 
             {asistencia.esEjemplo && (
               <p className="zfamilia__aviso-demo">
-                Vista de ejemplo mientras se aplica la migración 024 del colegio; este espacio nunca se muestra al estudiante.
+                Vista de ejemplo mientras el colegio activa la asistencia en línea; este espacio nunca se muestra al estudiante.
               </p>
             )}
           </div>
@@ -1134,21 +1215,27 @@ function VistaNotas({
   estudianteId,
   apodo,
   idioma,
+  onImprimirPagina,
 }: {
   estudianteId: string;
   apodo: string;
   idioma: string;
+  onImprimirPagina: () => void;
 }) {
   const [periodo, setPeriodo] = useState<number>(1);
   const [listaNotas, setListaNotas] = useState<NotaPublicada[]>([]);
   const [esEjemplo, setEsEjemplo] = useState(true);
   const [cargando, setCargando] = useState(true);
   const [errorCarga, setErrorCarga] = useState('');
+  const [leyendo, setLeyendo] = useState(false);
+
+  useEffect(() => callar, []);
 
   useEffect(() => {
     let vivo = true;
     setCargando(true);
     setErrorCarga('');
+    setLeyendo(false);
     void cargarNotas(estudianteId, periodo)
       .then((res) => {
         if (!vivo) return;
@@ -1171,6 +1258,11 @@ function VistaNotas({
   const leerNotas = () => {
     activarAudio();
     sonar('toque');
+    if (leyendo) {
+      callar();
+      setLeyendo(false);
+      return;
+    }
     const partes = publicadas.map(
       (n) =>
         `En ${n.materia}, desempeño ${n.desempeno}${n.valoracion !== null ? `, valoración ${n.valoracion.toFixed(1)}` : ''}. ${n.comentario ?? ''}`,
@@ -1178,7 +1270,8 @@ function VistaNotas({
     const frase = partes.length
       ? `Notas publicadas del periodo ${periodo} para ${apodo}. ${partes.join(' ')}`
       : `Todavía no hay notas publicadas para ${apodo} en el periodo ${periodo}.`;
-    decir(frase, idioma);
+    setLeyendo(true);
+    decir(frase, idioma, () => setLeyendo(false));
   };
 
   return (
@@ -1192,6 +1285,7 @@ function VistaNotas({
             aria-pressed={periodo === p}
             onClick={() => {
               activarAudio();
+              callar();
               sonar('toque');
               setPeriodo(p);
             }}
@@ -1210,9 +1304,18 @@ function VistaNotas({
             </p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            <button type="button" className="zfamilia__volver" onClick={leerNotas}>
-              <SpeakerHigh size={20} weight="duotone" aria-hidden="true" />
-              <span>Escuchar</span>
+            <button type="button" className="zfamilia__volver" aria-pressed={leyendo} onClick={leerNotas}>
+              {leyendo ? (
+                <>
+                  <Stop size={20} weight="duotone" aria-hidden="true" />
+                  <span>Detener</span>
+                </>
+              ) : (
+                <>
+                  <SpeakerHigh size={20} weight="duotone" aria-hidden="true" />
+                  <span>Escuchar</span>
+                </>
+              )}
             </button>
             <button
               type="button"
@@ -1220,7 +1323,7 @@ function VistaNotas({
               onClick={() => {
                 activarAudio();
                 sonar('toque');
-                window.print();
+                onImprimirPagina();
               }}
             >
               <Printer size={20} weight="duotone" aria-hidden="true" />
@@ -1240,10 +1343,10 @@ function VistaNotas({
             {errorCarga}
           </p>
         </div>
-      ) : listaNotas.length === 0 ? (
+      ) : publicadas.length === 0 ? (
         <div className="zfamilia__card">
           <p className="nota__pendiente">
-            Todavía no hay valoraciones publicadas para el periodo {periodo}, así que apenas el docente las comparta podrá consultarlas aquí.
+            Todavía no hay valoraciones publicadas para el periodo {periodo}. Apenas el docente las comparta podrá consultarlas aquí.
           </p>
         </div>
       ) : (
@@ -1269,7 +1372,7 @@ function VistaNotas({
                 </>
               ) : (
                 <p className="nota__pendiente">
-                  El docente todavía no ha publicado la valoración de {n.materia.toLowerCase()} para el periodo {periodo}, así que apenas la comparta podrá consultarla en este espacio.
+                  El docente todavía no ha publicado la valoración de {n.materia.toLowerCase()} para el periodo {periodo}.
                 </p>
               )}
             </article>
@@ -1279,7 +1382,7 @@ function VistaNotas({
 
       <p className="zfamilia__aviso-demo">
         Las calcomanías del niño reconocen su esfuerzo diario y no reemplazan las valoraciones oficiales que publica el colegio.
-        {esEjemplo ? ' Datos de ejemplo previos a la migración 024.' : ''}
+        {esEjemplo ? ' Datos de ejemplo mientras el colegio activa las notas en línea.' : ''}
       </p>
     </section>
   );
@@ -1542,7 +1645,7 @@ function VistaBuzonYChat({
 
               {chat.esEjemplo && (
                 <p className="zfamilia__aviso-demo">
-                  Mensajes de ejemplo previos a la migración 024; cuando el docente active el modo anuncios en el grupo, el campo de escritura se ocultará automáticamente.
+                  Mensajes de ejemplo mientras el colegio activa el chat del grupo; cuando el docente active el modo anuncios, el campo de escritura se ocultará automáticamente.
                 </p>
               )}
             </>

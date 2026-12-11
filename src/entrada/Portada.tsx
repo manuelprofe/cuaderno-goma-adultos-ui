@@ -5,7 +5,6 @@ import { useState } from 'react';
 import '@fontsource/outfit/latin-400.css';
 import '@fontsource/outfit/latin-600.css';
 import '@fontsource/outfit/latin-700.css';
-import '@fontsource/outfit/latin-800.css';
 import { Basketball, Buildings, CaretRight, Chalkboard } from '@phosphor-icons/react';
 import { activarAudio, sonar } from '../audio';
 import { dibujo } from '../marca';

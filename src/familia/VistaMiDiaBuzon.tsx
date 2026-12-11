@@ -1,7 +1,7 @@
 // Pantallas de la familia: "Mi día" y "Buzón de familias" (ficha docs/fichas/mi-dia-y-buzon.md).
 // Se cargan bajo demanda desde Familia.tsx para no sumar peso a la portada del niño.
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { WifiSlash } from '@phosphor-icons/react';
+import { SpeakerHigh, WifiSlash } from '@phosphor-icons/react';
 import './miDia.css';
 import { activarAudio, callar, decir, sonar } from '../audio';
 import { rutaCartilla } from '../cartillas';
@@ -99,6 +99,7 @@ export function VistaMiDiaBuzon({
   idiomaVoz,
   datosEjemplo,
   ocultarAvisoOffline = false,
+  modoNino = false,
 }: {
   vista: 'mi-dia' | 'buzon';
   estudianteId: string;
@@ -109,6 +110,8 @@ export function VistaMiDiaBuzon({
   datosEjemplo?: DatosMiDiaFamilia;
   /** Si el contenedor padre ya muestra el aviso "Sin internet: viendo lo último guardado". */
   ocultarAvisoOffline?: boolean;
+  /** Cuando se abre desde la Casa del niño: usa tono infantil y oculta acciones de adultos. */
+  modoNino?: boolean;
 }) {
   const sinTarjeta = estudianteId === INVITADO;
   const conexion = useEstadoConexion(estudianteId);
@@ -253,6 +256,7 @@ export function VistaMiDiaBuzon({
         datos={estado.datos}
         error={estado.error}
         titulos={titulos}
+        modoNino={modoNino}
         alReintentar={() => setVersion((v) => v + 1)}
         alMarcarLeida={(id) =>
           alActualizarDatos((d) => ({
@@ -313,6 +317,7 @@ function MiDiaFamilia({
   datos,
   error,
   titulos,
+  modoNino = false,
   alReintentar,
   alMarcarLeida,
 }: {
@@ -325,6 +330,7 @@ function MiDiaFamilia({
   datos: DatosMiDiaFamilia | null | undefined;
   error: string;
   titulos: Record<string, string>;
+  modoNino?: boolean;
   alReintentar: () => void;
   alMarcarLeida: (id: string) => void;
 }) {
@@ -408,7 +414,7 @@ function MiDiaFamilia({
   };
 
   return (
-    <section className="fmidia" aria-label="Mi día">
+    <section className={`fmidia${modoNino ? ' fmidia--nino' : ''}`} aria-label="Mi día">
       <div className="fmidia__tarjeta">
         <p className="fmidia__fecha">{fechaLargaCo(fechaHoy)}</p>
         {datos?.grupo && (
@@ -433,7 +439,7 @@ function MiDiaFamilia({
                 e.currentTarget.style.display = 'none';
               }}
             />
-            <span>{leyendo ? 'Detener la lectura de Goma' : 'Goma lee mi día en voz alta'}</span>
+            <span>{leyendo ? 'Detener a Goma' : 'Goma lee mi día en voz alta'}</span>
           </button>
         )}
       </div>
@@ -441,13 +447,17 @@ function MiDiaFamilia({
       {sinTarjeta && !esEjemplo ? (
         <div className="fmidia__tarjeta">
           <p>
-            Para ver el uniforme del día, las horas de entrada y salida, los temas de clase y las novedades del docente, primero ingrese con la tarjeta escolar del niño desde la pantalla de inicio.
+            {modoNino
+              ? 'Cuando entres con tu tarjeta del colegio, verás aquí tu uniforme, tus horas y los avisos de tu profe.'
+              : 'Para ver el uniforme del día, las horas de entrada y salida, los temas de clase y las novedades del docente, primero ingrese con la tarjeta escolar del niño desde la pantalla de inicio.'}
           </p>
         </div>
       ) : !hayNube && !esEjemplo ? (
         <div className="fmidia__tarjeta">
           <p>
-            Esta copia de la plataforma no está conectada al colegio, así que por ahora Mi día no tiene horario ni novedades activas.
+            {modoNino
+              ? 'Cuando tu colegio se conecte, aquí verás tu uniforme y los avisos del día.'
+              : 'Esta copia de la plataforma no está conectada al colegio, así que por ahora Mi día no tiene horario ni novedades activas.'}
           </p>
         </div>
       ) : cargando ? (
@@ -474,7 +484,9 @@ function MiDiaFamilia({
       ) : datos === null ? (
         <div className="fmidia__tarjeta">
           <p>
-            Mi día todavía no está activo en este colegio porque falta aplicar la actualización de la base de datos, pero mientras tanto el resumen de juegos sigue funcionando como siempre.
+            {modoNino
+              ? 'Muy pronto tu profe activará tu horario y los avisos del salón aquí.'
+              : 'Mi día se mostrará aquí apenas el colegio active el horario del grupo.'}
           </p>
         </div>
       ) : datos ? (
@@ -482,7 +494,9 @@ function MiDiaFamilia({
           <div className="fmidia__tarjeta">
             {calendario.length === 0 ? (
               <p>
-                El docente todavía no ha configurado el horario ni los uniformes de este grupo, así que apenas los guarde los verá aquí cada mañana.
+                {modoNino
+                  ? 'Apenas tu profe guarde el horario del salón, aquí verás tu uniforme de cada día.'
+                  : 'El docente todavía no ha configurado el horario ni los uniformes de este grupo, así que apenas los guarde los verá aquí cada mañana.'}
               </p>
             ) : (
               <>
@@ -497,6 +511,17 @@ function MiDiaFamilia({
                         activarAudio();
                         sonar('toque');
                         setDiaElegido(d.dia);
+                        setLeyendo(false);
+                        const filaDia = calendario.find((c) => c.dia_semana === d.dia);
+                        if (filaDia) {
+                          const uniDia = infoUniforme(filaDia.uniforme);
+                          decir(
+                            `${d.nombre}. ${uniDia.nombre}. Entrada ${formatearHoraCo(filaDia.hora_entrada)}, salida ${formatearHoraCo(filaDia.hora_salida)}.`,
+                            idiomaVoz || 'es-CO',
+                          );
+                        } else {
+                          decir(d.nombre, idiomaVoz || 'es-CO');
+                        }
                       }}
                     >
                       <span>{d.corto}</span>
@@ -506,7 +531,9 @@ function MiDiaFamilia({
 
                 {esDescansoHoy && filaVisible && (
                   <p className="fmidia__sub">
-                    Hoy no hay jornada escolar, pero aquí puede ver lo que toca el {(NOMBRE_DIA[filaVisible.dia_semana] ?? '').toLowerCase()}:
+                    {modoNino
+                      ? `Hoy es descanso. Mira lo que toca el ${(NOMBRE_DIA[filaVisible.dia_semana] ?? '').toLowerCase()}:`
+                      : `Hoy no hay jornada escolar, pero aquí puede ver lo que toca el ${(NOMBRE_DIA[filaVisible.dia_semana] ?? '').toLowerCase()}:`}
                   </p>
                 )}
 
@@ -530,32 +557,61 @@ function MiDiaFamilia({
 
           {datos.temas.length > 0 && (
             <div className="fmidia__tarjeta">
-              <h2>Temas de clase</h2>
-              <p className="fmidia__sub">
-                Estos son los temas que el docente tiene en la planeación del grupo para estos días.
-              </p>
+              <h2>{modoNino ? 'Lo que vemos en clase' : 'Temas de clase'}</h2>
+              {!modoNino && (
+                <p className="fmidia__sub">
+                  Estos son los temas que el docente tiene en la planeación del grupo para estos días.
+                </p>
+              )}
               <ul className="fmidia__temas">
-                {datos.temas.map((t) => (
-                  <li key={`${t.cartilla_id}-${t.tema_id}`}>
-                    <strong>{nombreTema(t, titulos)}</strong>
-                    <span className="fmidia__sub">
-                      {t.clase1 === fechaHoy
-                        ? 'Planeado para hoy (clase 1)'
-                        : t.clase2 === fechaHoy
-                          ? 'Planeado para hoy (clase 2)'
-                          : 'Tema en curso'}
-                    </span>
-                  </li>
-                ))}
+                {datos.temas.map((t) => {
+                  const nombre = nombreTema(t, titulos);
+                  const momento =
+                    t.clase1 === fechaHoy || t.clase2 === fechaHoy ? 'Para hoy' : 'En clase esta semana';
+                  return (
+                    <li key={`${t.cartilla_id}-${t.tema_id}`}>
+                      <div className="fmidia__tema-fila">
+                        <div className="fmidia__tema-txt">
+                          <strong>{nombre}</strong>
+                          <span className="fmidia__sub">
+                            {modoNino
+                              ? momento
+                              : t.clase1 === fechaHoy
+                                ? 'Planeado para hoy (clase 1)'
+                                : t.clase2 === fechaHoy
+                                  ? 'Planeado para hoy (clase 2)'
+                                  : 'Tema en curso'}
+                          </span>
+                        </div>
+                        {modoNino && (
+                          <button
+                            type="button"
+                            className="fmidia__voz-item"
+                            aria-label={`Escuchar tema ${nombre}`}
+                            onClick={() => {
+                              activarAudio();
+                              sonar('toque');
+                              decir(`${nombre}. ${momento}.`, idiomaVoz || 'es-CO');
+                            }}
+                          >
+                            <SpeakerHigh size={22} weight="duotone" aria-hidden="true" />
+                          </button>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
 
           <div className="fmidia__tarjeta">
-            <h2>Novedades del muro</h2>
+            <h2>{modoNino ? 'Avisos de tu profe' : 'Novedades del muro'}</h2>
             {datos.novedades.length === 0 ? (
               <p>
-                Por ahora no hay novedades publicadas para el grupo, así que cuando el docente comparta un aviso o un cambio de rutina lo verá aquí.
+                {modoNino
+                  ? 'Hoy no hay avisos nuevos de tu profe.'
+                  : 'Por ahora no hay novedades publicadas para el grupo, así que cuando el docente comparta un aviso o un cambio de rutina lo verá aquí.'}
               </p>
             ) : (
               <ul className="fmidia__novedades">
@@ -565,23 +621,43 @@ function MiDiaFamilia({
                     className={n.es_cambio ? 'fmidia__novedad fmidia__novedad--cambio' : 'fmidia__novedad'}
                     data-cambio={n.es_cambio ? 'si' : 'no'}
                   >
-                    {n.es_cambio && <span className="fmidia__badge-cambio">Cambio importante</span>}
-                    <p className="fmidia__novedad-texto">{n.texto}</p>
-                    <p className="fmidia__sub">{fechaLargaCo(n.fecha)}</p>
-                    {n.leida ? (
-                      <p className="fmidia__leida">
-                        Lectura confirmada{n.leida_en ? ` · ${fechaHoraCo(n.leida_en)}` : ''}
-                      </p>
-                    ) : (
+                    <div className="fmidia__novedad-cabeza">
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        {n.es_cambio && <span className="fmidia__badge-cambio">Cambio importante</span>}
+                        <p className="fmidia__novedad-texto">{n.texto}</p>
+                        <p className="fmidia__sub">{fechaLargaCo(n.fecha)}</p>
+                      </div>
                       <button
                         type="button"
-                        className="fmidia__confirmar-btn"
-                        disabled={marcandoId === n.id}
-                        onClick={() => void confirmarLectura(n.id)}
+                        className="fmidia__voz-item"
+                        aria-label="Escuchar aviso"
+                        onClick={() => {
+                          activarAudio();
+                          sonar('toque');
+                          decir(
+                            `${n.es_cambio ? 'Cambio importante. ' : ''}${n.texto}`,
+                            idiomaVoz || 'es-CO',
+                          );
+                        }}
                       >
-                        {marcandoId === n.id ? 'Confirmando…' : 'Confirmar lectura'}
+                        <SpeakerHigh size={22} weight="duotone" aria-hidden="true" />
                       </button>
-                    )}
+                    </div>
+                    {!modoNino &&
+                      (n.leida ? (
+                        <p className="fmidia__leida">
+                          Lectura confirmada{n.leida_en ? ` · ${fechaHoraCo(n.leida_en)}` : ''}
+                        </p>
+                      ) : (
+                        <button
+                          type="button"
+                          className="fmidia__confirmar-btn"
+                          disabled={marcandoId === n.id}
+                          onClick={() => void confirmarLectura(n.id)}
+                        >
+                          {marcandoId === n.id ? 'Confirmando…' : 'Confirmar lectura'}
+                        </button>
+                      ))}
                   </li>
                 ))}
               </ul>
@@ -848,7 +924,7 @@ function BuzonFamilia({
             </p>
           ) : datos === null ? (
             <p>
-              El buzón privado con el docente todavía no está activo en este colegio porque falta aplicar la actualización de la base de datos, aunque las preguntas rápidas de Goma ya están disponibles arriba.
+              El buzón privado con el docente se activará cuando el colegio habilite esta opción; mientras tanto puede consultar las preguntas rápidas de Goma arriba.
             </p>
           ) : puedeEscribir ? (
             <>
