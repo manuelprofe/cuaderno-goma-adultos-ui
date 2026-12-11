@@ -37,6 +37,11 @@
     justify-content: space-between;
     gap: var(--e-3);
   }
+  .inicio-colegio__enlace {
+    min-height: 0;
+    padding: 8px 2px;
+    line-height: var(--l-h2);
+  }
 }
 
 .inicio-colegio__cabeza h2 {
@@ -55,10 +60,17 @@
   color: var(--a-tinta);
   text-decoration: none;
   white-space: nowrap;
+  border-radius: 8px;
 }
 
 .inicio-colegio__enlace:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inicio-colegio__enlace:focus-visible {
+  outline: 3px solid var(--a-foco, var(--foco));
+  outline-offset: 3px;
 }
 
 /* ---------- Tarjetas de "Para atender hoy" ---------- */
@@ -75,6 +87,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--e-4);
     align-items: start;
+  }
+  /* Si hay número impar de avisos visibles (p. ej. el tope de 3), el primero ocupa todo el ancho para evitar hueco huérfano. */
+  .inicio-atencion > .inicio-accion:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -196,17 +212,23 @@
   .inicio-accion__arriba {
     padding: var(--e-4);
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--e-4);
+    gap: var(--e-3) var(--e-4);
+  }
+  .inicio-accion__arriba > .inicio-accion__botones {
+    margin-left: auto;
   }
   .inicio-accion--botones-abajo .inicio-accion__arriba {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
     gap: var(--e-3);
   }
   .inicio-accion--botones-abajo .inicio-accion__botones {
     justify-content: flex-end;
+    margin-left: 0;
     padding: 0;
   }
   .inicio-accion__info {
@@ -220,6 +242,10 @@
   }
   .inicio-accion__fila-enlace:hover {
     background: transparent;
+  }
+  .inicio-accion__fila-enlace:hover .inicio-accion__titulo {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .inicio-accion__ico {
     width: 44px;
@@ -256,6 +282,7 @@
   min-height: var(--toque);
   padding: 0 var(--e-2);
   border: 0;
+  border-radius: 10px;
   background: none;
   color: var(--a-tinta);
   font: 700 15px / 1.2 var(--f-texto);
@@ -268,9 +295,23 @@
 
 .inicio-atencion__mas:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.inicio-desplegable__flecha--abierta {
+.inicio-atencion__mas:focus-visible {
+  outline: 3px solid var(--a-foco, var(--foco));
+  outline-offset: 2px;
+}
+
+.inicio-atencion__flecha {
+  display: grid;
+  place-items: center;
+  color: var(--a-tinta);
+  transform: rotate(90deg);
+  transition: transform var(--m-medio) var(--m-curva);
+}
+
+.inicio-atencion__flecha--abierta {
   transform: rotate(-90deg);
 }
 
@@ -312,6 +353,11 @@
 
 .inicio-desplegable__resumen:hover {
   background: var(--a-hundido);
+}
+
+.inicio-desplegable__resumen:focus-visible {
+  outline: 3px solid var(--a-foco, var(--foco));
+  outline-offset: -3px;
 }
 
 .inicio-desplegable__flecha {
@@ -638,7 +684,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .inicio-desplegable__flecha {
+  .inicio-desplegable__flecha,
+  .inicio-atencion__flecha {
     transition: none;
   }
   .inicio-esqueleto__titulo,
@@ -646,4 +693,16 @@
   .inicio-esqueleto__linea {
     animation: none;
   }
+}
+
+html.gama-baja .inicio-desplegable__flecha,
+html.gama-baja .inicio-atencion__flecha,
+html.gama-baja .inicio-accion__fila-enlace {
+  transition: none;
+}
+
+html.gama-baja .inicio-esqueleto__titulo,
+html.gama-baja .inicio-esqueleto__cuadro,
+html.gama-baja .inicio-esqueleto__linea {
+  animation: none;
 }

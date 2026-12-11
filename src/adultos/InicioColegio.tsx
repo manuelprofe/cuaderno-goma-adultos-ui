@@ -508,7 +508,7 @@ function ParaAtenderHoy({
                     : `Ver los otros ${ocultos} avisos`}
               </span>
               <span
-                className={`inicio-desplegable__flecha${mostrarTodos ? ' inicio-desplegable__flecha--abierta' : ''}`}
+                className={`inicio-atencion__flecha${mostrarTodos ? ' inicio-atencion__flecha--abierta' : ''}`}
                 aria-hidden="true"
               >
                 <Icono nombre="siguiente" tam={18} />
