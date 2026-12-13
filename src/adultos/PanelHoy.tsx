@@ -65,6 +65,13 @@ import {
   type EstadoAsistencia,
   type MarcaAsistencia,
 } from './registro';
+import { BitacoraNino } from './BitacoraNino';
+import {
+  cargarAsistenciaDia,
+  guardarAsistenciaDia,
+  type EstadoAsistencia,
+  type MarcaAsistencia,
+} from './registro';
 
 const LLAVE_AUSENTES = 'cuaderno.ausentes.v1';
 const LLAVE_TURNO = 'cuaderno.tu_turno.v1';
@@ -1445,6 +1452,12 @@ function ContenidoBrujula({
           </Boton>
           <Boton icono="estrella" ruta={rutaGrupo(grupoActivo.id, '/estrellas')} onClick={alNavegar}>
             Dar calcomanías
+          </Boton>
+          <Boton icono="asistencia" ruta={rutaGrupo(grupoActivo.id, '/asistencia')} onClick={alNavegar}>
+            Asistencia del grupo
+          </Boton>
+          <Boton icono="registro" ruta={rutaGrupo(grupoActivo.id, '/notas')} onClick={alNavegar}>
+            Notas del periodo
           </Boton>
           <Boton icono="asistencia" ruta={rutaGrupo(grupoActivo.id, '/asistencia')} onClick={alNavegar}>
             Asistencia del grupo

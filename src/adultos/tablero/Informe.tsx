@@ -318,6 +318,22 @@ function Contenido({ l, grupo, ninos, numero, p, docente }: { l: Lectura; grupo:
   }, [bitacoraCarga.datos]);
   const falta024Bitacora = bitacoraCarga.datos?.activoEnNube === false;
 
+  const idsNinos = useMemo(() => ninos.map((n) => n.id), [ninos]);
+  const bitacoraCarga = useCarga(
+    () => cargarBitacoraEstudiantes(idsNinos),
+    `informe-bitacora-${grupo.id}-${idsNinos.length}`,
+  );
+  const bitacoraPorNino = useMemo(() => {
+    const mapa = new Map<string, NotaBitacora[]>();
+    for (const nota of bitacoraCarga.datos?.notas ?? []) {
+      const lista = mapa.get(nota.estudiante_id) ?? [];
+      lista.push(nota);
+      mapa.set(nota.estudiante_id, lista);
+    }
+    return mapa;
+  }, [bitacoraCarga.datos]);
+  const falta024Bitacora = bitacoraCarga.datos?.activoEnNube === false;
+
   useEffect(() => {
     const todas = leerJson<Record<string, Record<string, string>>>(LLAVE_OBS, {});
     guardarJson(LLAVE_OBS, { ...todas, [llaveObs]: obs });

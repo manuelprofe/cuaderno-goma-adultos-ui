@@ -34,6 +34,7 @@ import { cargarCatalogo, nombreCartilla } from '../pensum/datos';
 import { cargarGrupos, cargarNinos, olvidarLecturas } from './docente';
 import { iniciarCola, prepararSalida, useAvisoSalida, useCola } from './estrellas';
 import { iniciarColaRegistro, useColaRegistro } from './registro';
+import { iniciarColaRegistro, useColaRegistro } from './registro';
 import { minutosDesdeProyeccion } from '../proyectando';
 
 /** Resultado de leer la sesión que traen los enlaces de los correos (se lee antes de pintar). */
