@@ -1,28 +1,26 @@
-# Encargo para AI Studio: pulido del inicio del coordinador, segunda vuelta (repo cuaderno-goma-adultos-ui)
+# Encargo del panel del coordinador, tercera vuelta: menos repetición y nada vacío (primero el plan)
 
-Lee este archivo completo junto con `REGLAS.md` y `CONTEXTO.md` del repositorio `cuaderno-goma-adultos-ui`, y sigue su orden: primero respondes con tu plan y tus recomendaciones, y programas solo cuando Manuel diga "aprobado".
+Lee este archivo completo junto con `REGLAS.md` y `CONTEXTO.md` de la raíz, después de sincronizar con GitHub, y sigue su orden: primero respondes con tu plan y tus recomendaciones, y programas solo cuando Manuel y Claude digan "aprobado".
 
-El inicio "Hoy en el colegio" (`src/adultos/InicioColegio.tsx` y `src/adultos/inicioColegio.css`) quedó bien en lo esencial, así que en esta vuelta solo vamos a pulir lo que se vio al probarlo a 390 px y a 1280 px, sin cambiar la estructura ni los datos. Siguen vigentes todas las reglas del prompt anterior: identidad aprobada (Outfit, Phosphor, crema, verde del colegio, cristal), toques de 56 px, sin emojis, nada de nombres de niños ni rankings de docentes, sin tocar Supabase ni las funciones de datos, redacción fluida en español de Colombia hablándole de "usted", y sin mover ni renombrar archivos.
+La segunda vuelta ya está en la plataforma. Esta vuelta sale de una revisión a 390 px que Manuel aprobó (13 dic), con el mismo criterio que el panel docente: cada pantalla responde una sola pregunta del directivo y cada acción tiene un solo lugar principal. No hay funciones nuevas ni cambios en la base de datos.
 
-## Lo que se pide
+## Lo que hay que cambiar, en orden de prioridad
 
-1. **Avisos más compactos en el celular.** A 390 px cada tarjeta de "Para atender hoy" ocupa mucho alto, porque el botón va en una fila completa debajo del texto, y con cinco avisos el directivo tiene que bajar casi dos pantallas antes de ver las cifras. Haz que en celular cada aviso sea una fila tocable completa (ícono, título y una línea de detalle, con una flecha a la derecha) que lleve a la ruta del aviso, de modo que toda la tarjeta sea el botón con un área de al menos 56 px de alto, y deja el detalle largo en una sola línea recortada con puntos suspensivos. El botón "Reenviar" de las invitaciones vencidas y el desplegable "Ver los grupos" se mantienen, pero el desplegable va como una línea discreta debajo, no como un bloque aparte con fondo. En computador se puede conservar la disposición actual en dos columnas.
+1. **Cierre no puede quedar vacío ni hablar de borrar.** Hoy `/colegio/cierre` dice "Aquí irá el cierre del año escolar" y anuncia que explicará "qué se borra al cerrar el año", lo cual choca con una regla fija de la plataforma: el avance de los niños nunca se borra (los grupos se archivan y los colegios se desactivan). Mientras el cierre no exista, quítalo del menú lateral y de la cuadrícula del inicio, y deja la ruta con un texto que diga que el cierre archivará los grupos del año sin borrar nada y que llegará antes del final del año escolar.
+2. **Inicio (`InicioColegio.tsx`) responde "¿qué tengo que atender hoy?".** La sección "Ir a" repite exactamente las tarjetas de la barra inferior, y las cuatro cifras de "El colegio esta semana" son idénticas a las de Avance. Propón un inicio con los avisos de "Para atender hoy" y, debajo, un resumen de una sola línea o una sola tarjeta (por ejemplo "12 de 38 niños activos esta semana · 1 planeación por revisar") que lleve a Avance, sin la cuadrícula "Ir a" en celular.
+3. **Avisos de una sola pieza.** Cada aviso corta su texto con puntos suspensivos y además trae un segundo enlace, "Ver el grupo y su docente", que hace lo mismo que la flecha. Haz que cada aviso sea una sola tarjeta tocable de al menos 56 px con el texto completo en dos líneas como máximo, sin el enlace repetido.
+4. **Nada de nombres internos.** En Docentes aparece "Cartilla: ingles-3" en lugar del nombre que ve la gente ("Inglés · 3.°"); usa el nombre legible de la cartilla en todos los lugares del panel donde se muestre.
+5. **Ayuda para el coordinador.** El docente tiene Ayuda y el coordinador no; agrega una entrada Ayuda (en computador en el menú lateral y en celular dentro de Cuenta) con unas pocas preguntas frecuentes del directivo: cómo invitar a un docente, por qué un grupo no muestra cifras (menos de 5 autorizaciones), cómo revisar una planeación y qué significa cada aviso. En el plan basta con la estructura y los títulos; los textos los revisa Manuel.
+6. **Salir una sola vez.** Salir aparece en el encabezado y en Cuenta; en celular basta con el de Cuenta.
 
-2. **Límite de avisos visibles.** Muestra como máximo tres avisos, por orden de importancia, y si hay más, agrega al final un enlace "Ver los otros N avisos" que despliegue el resto en el mismo lugar, para que el inicio nunca se vuelva una lista larga.
+## Fallas visuales (las mismas del panel docente)
 
-3. **Tarjeta de invitación vencida en computador.** A 1280 px el texto de esa tarjeta queda apretado en una columna angosta, porque los dos botones le quitan el espacio. Haz que en esa tarjeta los botones bajen a una fila propia debajo del texto cuando no quepan con holgura, o que el texto use el ancho completo y los botones queden alineados a la derecha debajo, de modo que el texto nunca tenga menos de unos 260 px de ancho.
+El encabezado y la barra inferior dejan ver el texto de atrás al hacer scroll por el efecto de cristal, así que hay que subirles la opacidad o el desenfoque lo necesario para que nada se lea detrás. Si el panel docente ya lo resolvió en `base.css`, reutiliza ese mismo cambio en lugar de duplicarlo.
 
-4. **Tarjeta "Cierre" con ilustración.** En "Ir a", la tarjeta Cierre muestra solo un ícono, mientras las demás tienen ilustración, así que asígnale la ilustración más cercana que ya exista en `src/adultos/tarjetas.ts` (por ejemplo la de calendario o la de informe) para que la cuadrícula se vea pareja, sin crear imágenes nuevas.
+## Lo que no cambia
 
-5. **Cuadrícula "Ir a" sin tarjeta huérfana.** Con cinco tarjetas, en computador la quinta queda sola en una fila. Haz que en computador las cinco quepan en una sola fila (cinco columnas desde unos 1100 px), y que en celular sigan dos por fila con la última centrada o a lo ancho.
+Sin tocar Supabase ni las funciones de datos, sin mover ni renombrar archivos, sin nombres de niños ni rankings de docentes, con la identidad aprobada, toques de 56 px y redacción fluida hablándole de "usted".
 
-6. **Menú inferior del celular.** Con seis pestañas (Inicio, Avance, Docentes, Planeaciones, Cierre y Cuenta) la barra de abajo queda apretada a 390 px, así que en celular deja solo cinco: Inicio, Avance, Docentes, Planeaciones y Cuenta, porque Cierre ya está en las tarjetas de "Ir a" y se usa una vez al año. En computador el menú lateral conserva las seis. Basta con agregar `solo: 'computador'` a la entrada de Cierre en el arreglo `COLEGIO` de `src/adultos/Adultos.tsx`, que es el mismo mecanismo que ya usa el arreglo `DOCENTE`.
+## Qué respondes ahora
 
-7. **Enlace "Ver tablero completo".** Alinéalo en la misma línea base que el título "El colegio esta semana" en computador, y en celular ponlo debajo del título, alineado a la izquierda, con área de toque de 56 px.
-
-## Al terminar
-
-1. Lista los archivos que modificaste, con una línea por archivo sobre qué cambió.
-2. Corre `npx tsc --noEmit` si puedes y confirma que pasa.
-3. Confirma en la vista previa, a 390 px y a 1280 px, que `/colegio` y `/colegio/avance` abren sin errores y que en el celular las cifras "El colegio esta semana" se alcanzan a ver con poco desplazamiento.
-4. Sube el cambio a GitHub con un mensaje corto, por ejemplo "Pulido del inicio del coordinador", y no guardes este encargo dentro del repositorio.
+Responde en Markdown, sin programar: para cada punto, qué archivos tocas, cómo queda a 390 px de arriba abajo, cuánto mide el inicio después del cambio (en pantallas de celular) y tus recomendaciones numeradas.
