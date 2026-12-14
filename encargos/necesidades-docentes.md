@@ -11,3 +11,6 @@ Lee este archivo con `REGLAS.md` y `CONTEXTO.md` después de sincronizar con Git
 
 ## Límites
 Mismos de `REGLAS.md`: no toques `datos.ts`, `cuenta.ts`, `docente.ts`, Supabase ni la estructura de `src/`; tratamiento de «usted», redacción fluida, 390 px, botones de 56 px, Phosphor dos tonos y nada de rankings. Entrega en un commit por punto, con `npx tsc --noEmit` y `npm run build` en verde y una línea por archivo cambiado.
+
+## Añadido el 14 dic (aprobado por Manuel)
+6. **Imprimir la lista a un toque en Hoy.** La ronda 6 quitó de Hoy el botón de imprimir la lista del grupo y Manuel pidió que vuelva, como acción secundaria discreta de la tarjeta de la próxima clase, sin recargar la pantalla ni duplicar el que ya existe dentro de Tarjetas.
