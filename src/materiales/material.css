@@ -39,9 +39,13 @@
 
 /* Consigna: ícono, frase y botón de oír (el audio siempre tiene su texto). */
 .mat-consigna { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3) var(--e-4); background: var(--a-hundido); border-radius: var(--r-tarjeta); }
-.mat-consigna p { flex: 1; font: 500 var(--t-lead) / var(--l-lead) var(--f-marca); }
+.mat-consigna p { flex: 1; min-width: 0; font: 500 var(--t-lead) / var(--l-lead) var(--f-marca); }
 .mat-consigna__iconos { display: flex; gap: var(--e-1); flex: none; }
 .mat-consigna__iconos img { width: 40px; height: 40px; }
+@media screen and (max-width: 480px) {
+  .mat-consigna { flex-wrap: wrap; }
+  .mat-consigna p { min-width: min(100%, 180px); overflow-wrap: anywhere; }
+}
 .mat-oir { flex: none; width: var(--toque); height: var(--toque); display: grid; place-items: center; border-radius: 50%; border: 0; background: var(--a-tinta); color: #fff; cursor: pointer; }
 .mat-oir:hover { background: var(--a-tinta-activa); }
 .mat-oir:active { transform: scale(0.96); }
@@ -69,8 +73,11 @@ div.mat-palabra { cursor: default; }
 @media (min-width: 720px) { .mat-imagenes-grupo { grid-template-columns: repeat(2, 1fr); } }
 .mat-imagenes__tit { font: 600 var(--t-texto) / var(--l-texto) var(--f-texto); margin-bottom: var(--e-2); }
 .mat-imagenes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--e-2); }
-.mat-celda { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-1); min-height: 88px; padding: var(--e-2); background: var(--a-superficie); border: 1px solid var(--a-linea); border-radius: var(--r-control); font-size: var(--t-meta); color: var(--a-texto-2); }
+.mat-celda { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-1); min-width: 0; min-height: 88px; padding: var(--e-2); background: var(--a-superficie); border: 1px solid var(--a-linea); border-radius: var(--r-control); font-size: var(--t-meta); color: var(--a-texto-2); text-align: center; overflow-wrap: anywhere; }
 .mat-imagenes--recortable .mat-celda { border-style: dashed; }
+@media screen and (max-width: 480px) {
+  .mat-imagenes ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* Prueba */
 .mat-items { display: flex; flex-direction: column; gap: var(--e-3); }

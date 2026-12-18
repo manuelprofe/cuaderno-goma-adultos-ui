@@ -483,7 +483,7 @@ export function PlanTema({ tema }: { tema: string }) {
                   tiposMaterial={entrada.materiales.map((m) => m.tipo)}
                 />
                 {planeadores.map((m) => (
-                  <section key={m.id} className="plan-clase">
+                  <section key={m.id} className="plan-bloque-clase">
                     <h2 className="h3">{m.titulo}</h2>
                     <CuerpoMaterial material={m} nombreTema={entrada.nombre} otros={entrada.materiales} temaId={entrada.id} rutaMaterial={(id) => rutaTema(entrada.id, id)} />
                     <div className="mat-acciones">

@@ -418,6 +418,10 @@
   align-items: center;
   gap: 12px;
 }
+.hoy-clase__fila > div {
+  flex: 1;
+  min-width: 0;
+}
 .hoy-clase__dibujo {
   width: 54px;
   height: auto;
@@ -428,6 +432,11 @@
   color: var(--a-texto);
 }
 .hoy-clase__tema-enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 0;
+  margin: -10px 0;
   color: var(--z-hoy);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
@@ -580,7 +589,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
-@media (max-width: 350px) {
+@media (max-width: 440px) {
   .hoy-cuadricula {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -601,7 +610,7 @@
   position: relative;
   min-height: 112px;
   min-width: var(--toque);
-  padding: 12px 4px 8px;
+  padding: 26px 6px 8px;
   border-radius: var(--r-tarjeta);
   border: 1.5px solid var(--a-linea);
   background: var(--a-superficie);

@@ -3,6 +3,7 @@
    momento (inicio, desarrollo, cierre) marcado al lado. */
 
 .plan-formato { display: flex; flex-direction: column; gap: var(--e-4); --plan-borde: 1px solid var(--a-linea-fuerte); }
+.plan-bloque-clase { display: flex; flex-direction: column; gap: var(--e-3); }
 .plan-acciones { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); }
 .plan-duracion { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); }
 .plan-duracion__et { font-weight: 600; color: var(--a-texto-2); margin-right: var(--e-1); }
@@ -82,6 +83,10 @@ a.plan-recurso--proyectar:hover { background: var(--a-tinta-activa); }
   .plan-ref th { max-width: none; border-right: 0; border-bottom: var(--plan-borde); padding: var(--e-1) var(--e-3); }
   .plan-ref tr:last-child th { border-bottom: var(--plan-borde); }
   .plan-ref tr:not(:last-child) td { border-bottom: var(--plan-borde); }
+}
+
+@media screen and (max-width: 719px) {
+  .plan-fila:not(.plan-fila--abre) td[data-etiqueta='Actividades'] { padding-right: 84px; }
 }
 
 @media print {
@@ -342,7 +347,7 @@ a.plan-recurso--proyectar:hover { background: var(--a-tinta-activa); }
   cursor: pointer;
   font-weight: 600;
   color: var(--a-tinta);
-  min-height: 44px;
+  min-height: var(--toque);
   display: flex;
   align-items: center;
 }
