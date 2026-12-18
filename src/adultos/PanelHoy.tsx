@@ -1279,7 +1279,11 @@ function HoyContenido({
 
       {/* Avisos flotantes de Deshacer (5 segundos) */}
       {avisosDeshacer.length > 0 && (
-        <div className="avisos" role="status" aria-live="polite">
+        <div
+          className={`avisos${modoCuadricula === 'varios' ? ' avisos--varios' : ''}`}
+          role="status"
+          aria-live="polite"
+        >
           {avisosDeshacer.map((a) => {
             const primero = mapaNombres.get(a.ninos[0]) ?? 'Un niño';
             const quien = a.ninos.length === 1 ? primero : `${primero} y ${a.ninos.length - 1} más`;

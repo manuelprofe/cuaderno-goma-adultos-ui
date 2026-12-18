@@ -36,6 +36,12 @@
 .mat-casillas th[scope='row'] { font-weight: 500; }
 .mat-casillas td { text-align: center; width: 96px; }
 .mat-caja { display: inline-block; width: 24px; height: 24px; border: 1.5px solid var(--a-texto-3); border-radius: 6px; vertical-align: middle; }
+@media screen {
+  .mat-casillas { overflow-x: auto; }
+}
+@media screen and (max-width: 480px) {
+  .mat-casillas td { width: 74px; padding: var(--e-2) var(--e-1); }
+}
 
 /* Consigna: ícono, frase y botón de oír (el audio siempre tiene su texto). */
 .mat-consigna { display: flex; align-items: center; gap: var(--e-3); padding: var(--e-3) var(--e-4); background: var(--a-hundido); border-radius: var(--r-tarjeta); }
@@ -67,7 +73,12 @@ div.mat-palabra { cursor: default; }
 .mat-palabra__es { color: var(--a-texto-3); font-size: var(--t-meta); line-height: var(--l-meta); }
 .mat-palabra__oir { position: absolute; top: var(--e-2); right: var(--e-2); color: var(--a-texto-3); }
 .mat-palabra__oir .icono { width: 16px; height: 16px; }
-@media (min-width: 720px) { .mat-palabras { grid-template-columns: repeat(4, 1fr); } }
+@media screen {
+  .mat-palabras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mat-palabra { min-width: 0; overflow-wrap: anywhere; }
+  .mat-palabra--lamina { padding-top: 28px; }
+}
+@media screen and (min-width: 720px) { .mat-palabras { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .mat-imagenes-grupo { display: grid; grid-template-columns: 1fr; gap: var(--e-4); }
 @media (min-width: 720px) { .mat-imagenes-grupo { grid-template-columns: repeat(2, 1fr); } }
@@ -90,6 +101,9 @@ div.mat-palabra { cursor: default; }
 .mat-item__opciones li { display: grid; place-items: center; min-height: 72px; padding: var(--e-2); border: 1px solid var(--a-linea); border-radius: var(--r-control); }
 .mat-item__opciones .mat-visual img { width: 40px; }
 .mat-item__opciones .mat-estrellas { width: 44px; }
+@media screen and (max-width: 480px) {
+  .mat-item__opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 /* Guion y clave: lo que solo ve el docente */
 .mat-guion { margin: 0; padding: var(--e-2) var(--e-4); border-left: 3px solid var(--a-linea-fuerte); color: var(--a-texto-2); max-width: 68ch; }

@@ -11,6 +11,9 @@
 
 /* Membrete con la identidad del colegio: escudo, nombre y sus dos colores. */
 .plan-membrete { display: grid; grid-template-columns: 56px 1fr; gap: var(--e-3); align-items: center; padding: var(--e-3); border: 2px solid var(--plan-color-1); border-bottom-width: 6px; border-bottom-color: var(--plan-color-2); border-radius: var(--r-tarjeta); background: var(--a-superficie); }
+@media screen {
+  .plan-membrete { grid-template-columns: 56px minmax(0, 1fr); }
+}
 .plan-membrete__escudo { width: 56px; height: 56px; object-fit: contain; }
 .plan-membrete__escudo--hueco { display: grid; place-items: center; border: 1px dashed var(--a-linea-fuerte); border-radius: 8px; font-size: 12px; color: var(--a-texto-3); }
 .plan-membrete__texto { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
@@ -57,7 +60,7 @@ td.plan-sin { font-size: var(--t-meta); line-height: var(--l-meta); color: var(-
 
 /* Botones de recurso: abren la lámina, la prueba o la hoja al instante. */
 .plan-recursos { display: flex; flex-wrap: wrap; gap: var(--e-2); margin-bottom: var(--e-2); }
-.plan-recurso { display: inline-flex; align-items: center; gap: var(--e-2); min-height: var(--toque); padding: 0 var(--e-4); border: 1px solid var(--a-linea-fuerte); border-radius: var(--r-control); background: var(--a-superficie); color: var(--a-tinta); font-weight: 600; text-decoration: none; }
+.plan-recurso { display: inline-flex; align-items: center; gap: var(--e-2); min-height: var(--toque); padding: var(--e-2) var(--e-4); border: 1px solid var(--a-linea-fuerte); border-radius: var(--r-control); background: var(--a-superficie); color: var(--a-tinta); font-weight: 600; text-decoration: none; }
 .plan-recurso .icono { width: 20px; height: 20px; flex: none; }
 a.plan-recurso:hover { background: var(--a-hundido); }
 .plan-recurso--proyectar { background: var(--a-tinta); border-color: var(--a-tinta); color: #fff; }
@@ -212,6 +215,23 @@ a.plan-recurso--proyectar:hover { background: var(--a-tinta-activa); }
 .plan-vista-btn--activo {
   background: var(--a-tinta);
   color: #fff;
+}
+@media screen and (max-width: 480px) {
+  .plan-acciones__der {
+    width: 100%;
+  }
+  .plan-vista-toggle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .plan-vista-btn {
+    min-height: var(--toque);
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+    padding: 6px var(--e-2);
+  }
 }
 
 .plan-institucional {
