@@ -7,6 +7,15 @@ import { hoyCo } from './docente';
 
 export type EstadoPlan = 'por-hacer' | 'en-curso' | 'hecho';
 
+/** Cómo cerró el docente la última clase de un tema (cierre de un toque en Hoy). */
+export type ComoQuedo = 'listo' | 'a-medias' | 'no-se-dio';
+
+export interface AjustesPlan {
+  /** `fecha` es la clase que se cerró: si el tema se mueve, se vuelve a preguntar. */
+  cierre?: { como: ComoQuedo; fecha: string };
+  [otro: string]: unknown;
+}
+
 export interface PlanTema {
   grupo_id: string;
   cartilla_id: string;
@@ -14,6 +23,7 @@ export interface PlanTema {
   clase1: string | null;
   clase2: string | null;
   estado: EstadoPlan;
+  ajustes?: AjustesPlan;
 }
 
 export interface ProximaClase {

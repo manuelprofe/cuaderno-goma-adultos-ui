@@ -356,3 +356,21 @@ export function Cortina({ motivo, onMostrar, onInicio, onTermine }: { motivo: st
     </div>
   );
 }
+
+// ---------------------------------------------------------------- Materias (traído de la plataforma para el armador de fichas)
+
+export type ClaveMateria = 'matematicas' | 'espanol' | 'ingles' | 'artistica';
+
+/** Normaliza un nombre o id de cartilla/materia a una de las 4 claves con color propio. */
+export function claveMateria(texto?: string | null): ClaveMateria | undefined {
+  if (!texto) return undefined;
+  const s = texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  if (s.includes('mate')) return 'matematicas';
+  if (s.includes('espa') || s.includes('lengua')) return 'espanol';
+  if (s.includes('ingl')) return 'ingles';
+  if (s.includes('arti') || s.includes('arte')) return 'artistica';
+  return undefined;
+}

@@ -1,0 +1,6144 @@
+{
+ "id": "matematicas-0",
+ "titulo": "El cuaderno de Cuadrito · Transición",
+ "materia": "Matemáticas",
+ "grado": "0",
+ "idiomaVoz": "es-CO",
+ "territorios": [
+  {
+   "id": "bosque",
+   "nombre": "Cuadrito · Página 1",
+   "guia": "cuadrito",
+   "puerta": {
+    "destino": "la página 2",
+    "x": 2075,
+    "y": 2021,
+    "personaje": "cuadrito",
+    "escenaCerrada": "puente-cerrado",
+    "escenaAbierta": "puente-abierto"
+   },
+   "misiones": [
+    {
+     "id": "cuadrito-arriba",
+     "titulo": "Cuadrito salta",
+     "plantilla": "plataformas",
+     "icono": "iconos/arriba.svg",
+     "palabras": [
+      {
+       "es": "arriba",
+       "icono": "iconos/arriba.svg",
+       "frase": "El pájaro está arriba.",
+       "en": "arriba"
+      },
+      {
+       "es": "abajo",
+       "icono": "iconos/abajo.svg",
+       "frase": "El pájaro está abajo.",
+       "en": "abajo"
+      }
+     ],
+     "x": 619,
+     "y": 780,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Vamos a saltar por el cuaderno mientras recoges frutas y abres las puertas contando.",
+       "en": "Vamos a saltar por el cuaderno mientras recoges frutas y abres las puertas contando."
+      }
+     ],
+     "familia": {
+      "tema": "arriba, abajo, encima y debajo",
+      "idea": "En casa, esconda un juguete y dele pistas diciendo que está encima de la cama o debajo de la mesa, para que lo busque y diga dónde estaba."
+     },
+     "plataformas": [
+      {
+       "dice": "Toca las flechas para caminar y el botón amarillo para saltar, de modo que llegues a la bandera.",
+       "mapa": [
+        "..............",
+        "..............",
+        "..........#...",
+        "P....#...##..M",
+        "#######~######"
+       ]
+      },
+      {
+       "dice": "Recoge las tres manzanas, porque la cesta se abre cuando las tengas todas.",
+       "fruta": "iconos/manzana.svg",
+       "mapa": [
+        "................",
+        "...o......o.....",
+        "P.....#o.....B.M",
+        "################"
+       ]
+      },
+      {
+       "dice": "Esta puerta tiene una pregunta, así que camina hasta ella.",
+       "mapa": [
+        "...............",
+        "...............",
+        "P....G.....G..M",
+        "###############"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántas manzanas hay?",
+         "ver": {
+          "imagen": "iconos/manzana.svg",
+          "cantidad": 2
+         },
+         "opciones": [
+          {
+           "texto": "1"
+          },
+          {
+           "texto": "2"
+          },
+          {
+           "texto": "3"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Dos manzanas!"
+        },
+        {
+         "dice": "¿Cuántas estrellas hay?",
+         "ver": {
+          "imagen": "iconos/estrella.svg",
+          "cantidad": 3
+         },
+         "opciones": [
+          {
+           "texto": "2"
+          },
+          {
+           "texto": "3"
+          },
+          {
+           "texto": "1"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Tres estrellas!"
+        }
+       ]
+      },
+      {
+       "dice": "La pared es muy alta, ¿qué te puede ayudar a subir?",
+       "mapa": [
+        ".............M",
+        "..........####",
+        "P...C.....####",
+        "##############"
+       ]
+      },
+      {
+       "dice": "Como hay agua, empuja la caja al agua y úsala de puente.",
+       "mapa": [
+        "................",
+        "................",
+        "P.C.........G..M",
+        "#####~~#########"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuál manzana es la grande?",
+         "opciones": [
+          {
+           "imagen": "iconos/manzana.svg",
+           "tam": "pequeno"
+          },
+          {
+           "imagen": "iconos/manzana.svg",
+           "tam": "grande"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡La grande!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-dentro",
+     "titulo": "Dentro y fuera",
+     "plantilla": "plataformas",
+     "icono": "iconos/dentro.svg",
+     "palabras": [
+      {
+       "es": "dentro",
+       "icono": "iconos/dentro.svg",
+       "frase": "La pelota está dentro de la caja.",
+       "en": "dentro"
+      },
+      {
+       "es": "fuera",
+       "icono": "iconos/fuera.svg",
+       "frase": "La pelota está fuera de la caja.",
+       "en": "fuera"
+      },
+      {
+       "es": "delante",
+       "icono": "iconos/delante.svg",
+       "frase": "El perro está delante del árbol.",
+       "en": "delante"
+      },
+      {
+       "es": "detrás",
+       "icono": "iconos/detras.svg",
+       "frase": "El perro está detrás del árbol.",
+       "aceptar": [
+        "detras"
+       ],
+       "en": "detrás"
+      },
+      {
+       "es": "cerca",
+       "icono": "iconos/cerca.svg",
+       "frase": "El perro está cerca de la casa.",
+       "en": "cerca"
+      },
+      {
+       "es": "lejos",
+       "icono": "iconos/lejos.svg",
+       "frase": "El perro está lejos de la casa.",
+       "en": "lejos"
+      }
+     ],
+     "x": 527,
+     "y": 1563,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Cada puerta te pregunta dónde están las cosas, ¡así que mira bien!",
+       "en": "Cada puerta te pregunta dónde están las cosas, ¡así que mira bien!"
+      }
+     ],
+     "familia": {
+      "tema": "dentro, fuera, delante, detrás, cerca y lejos",
+      "idea": "Jueguen a las estatuas: usted dice «dentro del cuarto», «detrás de la puerta», «cerca de mí», y su hijo se ubica; luego cambian de turno."
+     },
+     "plataformas": [
+      {
+       "dice": "Camina hasta la puerta y mira dónde está la pelota.",
+       "mapa": [
+        "..............",
+        "..............",
+        "P...#....G...M",
+        "##############"
+       ],
+       "retos": [
+        {
+         "dice": "Toca donde la pelota está dentro de la caja.",
+         "opciones": [
+          {
+           "imagen": "iconos/fuera.svg"
+          },
+          {
+           "imagen": "iconos/dentro.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Dentro!"
+        }
+       ]
+      },
+      {
+       "dice": "El puente está apagado, de modo que párate en la palanca y toca el botón.",
+       "mapa": [
+        "................",
+        "................",
+        "P.L........G...M",
+        "####XXX#########"
+       ],
+       "retos": [
+        {
+         "dice": "Toca donde el perro está delante del árbol.",
+         "opciones": [
+          {
+           "imagen": "iconos/detras.svg"
+          },
+          {
+           "imagen": "iconos/delante.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Delante!"
+        }
+       ]
+      },
+      {
+       "dice": "La pared es alta, por eso primero abre la puerta y después usa la caja.",
+       "mapa": [
+        "..............M.",
+        "...........#####",
+        "P..G..C....#####",
+        "################"
+       ],
+       "retos": [
+        {
+         "dice": "Toca donde el perro está cerca de la casa.",
+         "opciones": [
+          {
+           "imagen": "iconos/lejos.svg"
+          },
+          {
+           "imagen": "iconos/cerca.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Cerca!"
+        }
+       ]
+      },
+      {
+       "dice": "Pisa los números en orden: uno, dos y tres, para que así se abra el muro.",
+       "mapa": [
+        "................",
+        "........N.......",
+        "P.......N.....M.",
+        "##2#3##1########"
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-colores",
+     "titulo": "El camino de colores",
+     "plantilla": "plataformas",
+     "icono": "iconos/1f534.svg",
+     "palabras": [
+      {
+       "es": "rojo",
+       "icono": "iconos/1f534.svg",
+       "en": "rojo"
+      },
+      {
+       "es": "azul",
+       "icono": "iconos/1f535.svg",
+       "en": "azul"
+      },
+      {
+       "es": "amarillo",
+       "icono": "iconos/1f7e1.svg",
+       "en": "amarillo"
+      },
+      {
+       "es": "verde",
+       "icono": "iconos/1f7e2.svg",
+       "en": "verde"
+      }
+     ],
+     "x": 780,
+     "y": 989,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Las puertas de colores se abren si tocas el color que te digo.",
+       "en": "Las puertas de colores se abren si tocas el color que te digo."
+      }
+     ],
+     "familia": {
+      "tema": "los colores para agrupar",
+      "idea": "Al guardar la ropa o los juguetes, pídale que haga montones por color y le diga por qué van juntos."
+     },
+     "plataformas": [
+      {
+       "dice": "Escucha bien el color de cada puerta.",
+       "mapa": [
+        "...............",
+        "...............",
+        "P...G.#....G..M",
+        "###############"
+       ],
+       "retos": [
+        {
+         "dice": "Toca el rojo.",
+         "opciones": [
+          {
+           "imagen": "iconos/1f535.svg"
+          },
+          {
+           "imagen": "iconos/1f534.svg"
+          },
+          {
+           "imagen": "iconos/1f7e1.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Rojo!"
+        },
+        {
+         "dice": "Toca el amarillo.",
+         "opciones": [
+          {
+           "imagen": "iconos/1f7e1.svg"
+          },
+          {
+           "imagen": "iconos/1f7e2.svg"
+          }
+         ],
+         "correcta": 0,
+         "bien": "¡Amarillo!"
+        }
+       ]
+      },
+      {
+       "dice": "Hay agua, ¿qué puedes usar de puente?",
+       "mapa": [
+        "................",
+        "................",
+        "P..C.........G.M",
+        "######~~########"
+       ],
+       "retos": [
+        {
+         "dice": "Toca el azul.",
+         "opciones": [
+          {
+           "imagen": "iconos/1f7e2.svg"
+          },
+          {
+           "imagen": "iconos/1f7e3.svg"
+          },
+          {
+           "imagen": "iconos/1f535.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Azul!"
+        }
+       ]
+      },
+      {
+       "dice": "Abre la puerta y después enciende el puente.",
+       "mapa": [
+        "................",
+        "................",
+        "P...G..L.......M",
+        "########XXX#####"
+       ],
+       "retos": [
+        {
+         "dice": "Toca el verde.",
+         "opciones": [
+          {
+           "imagen": "iconos/1f7e2.svg"
+          },
+          {
+           "imagen": "iconos/1f534.svg"
+          }
+         ],
+         "correcta": 0,
+         "bien": "¡Verde!"
+        }
+       ]
+      },
+      {
+       "dice": "Recoge las flores, abre la cesta y responde la pregunta de la puerta.",
+       "fruta": "iconos/flor.svg",
+       "mapa": [
+        "..................",
+        "....o.....o.......",
+        "P.o.....#.o..B.G.M",
+        "##################"
+       ],
+       "retos": [
+        {
+         "dice": "¿Dónde hay más flores?",
+         "opciones": [
+          {
+           "imagen": "iconos/flor.svg",
+           "cantidad": 2
+          },
+          {
+           "imagen": "iconos/flor.svg",
+           "cantidad": 4
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Aquí hay más!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-tamano",
+     "titulo": "Grande y pequeño",
+     "plantilla": "plataformas",
+     "icono": "iconos/grande.svg",
+     "palabras": [
+      {
+       "es": "grande",
+       "icono": "iconos/grande.svg",
+       "frase": "La manzana grande.",
+       "en": "grande"
+      },
+      {
+       "es": "pequeño",
+       "icono": "iconos/pequeno.svg",
+       "frase": "La manzana pequeña.",
+       "aceptar": [
+        "pequeno",
+        "pequeña",
+        "chiquito",
+        "chiquita"
+       ],
+       "en": "pequeño"
+      },
+      {
+       "es": "iguales",
+       "icono": "iconos/iguales.svg",
+       "frase": "Dos frutas iguales.",
+       "aceptar": [
+        "igual"
+       ],
+       "en": "iguales"
+      },
+      {
+       "es": "diferentes",
+       "icono": "iconos/diferentes.svg",
+       "frase": "Dos frutas diferentes.",
+       "aceptar": [
+        "diferente",
+        "distintas",
+        "distinto"
+       ],
+       "en": "diferentes"
+      }
+     ],
+     "x": 1651,
+     "y": 1677,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Para abrir estas puertas hay que mirar bien: grande, pequeño, igual o diferente.",
+       "en": "Para abrir estas puertas hay que mirar bien: grande, pequeño, igual o diferente."
+      }
+     ],
+     "familia": {
+      "tema": "grande y pequeño, igual y diferente",
+      "idea": "En la cocina, muestre dos frutas y pregunte: ¿cuál es la grande?, ¿son iguales o diferentes? Que le explique cómo se dio cuenta."
+     },
+     "plataformas": [
+      {
+       "dice": "Sube los escalones y llega a la puerta.",
+       "mapa": [
+        "...............",
+        "..........#....",
+        "P....G...##...M",
+        "###############"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuál manzana es la pequeña?",
+         "opciones": [
+          {
+           "imagen": "iconos/manzana.svg",
+           "tam": "grande"
+          },
+          {
+           "imagen": "iconos/manzana.svg",
+           "tam": "pequeno"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡La pequeña!"
+        }
+       ]
+      },
+      {
+       "dice": "La puerta está arriba, ¿cómo subes?",
+       "mapa": [
+        "...............",
+        "...........G..M",
+        "........#######",
+        "P..C....#######",
+        "###############"
+       ],
+       "retos": [
+        {
+         "dice": "Toca las que son iguales.",
+         "opciones": [
+          {
+           "imagen": "iconos/iguales.svg"
+          },
+          {
+           "imagen": "iconos/diferentes.svg"
+          }
+         ],
+         "correcta": 0,
+         "bien": "¡Iguales!"
+        }
+       ]
+      },
+      {
+       "dice": "Enciende el puente con la palanca y lleva la caja hasta la pared.",
+       "mapa": [
+        "..............M.",
+        "............####",
+        "PLC.........####",
+        "#####XXX########"
+       ]
+      },
+      {
+       "dice": "Tienes dos paredes y dos cajas, ¡así que piensa cuál usar en cada una!",
+       "mapa": [
+        "......................",
+        ".......#.........##...",
+        "P..C...#....C....##.M.",
+        "######################"
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-cuantos",
+     "titulo": "Toca uno, dos o tres",
+     "plantilla": "contar-toca",
+     "icono": "iconos/tres.svg",
+     "palabras": [
+      {
+       "es": "uno",
+       "icono": "iconos/uno.svg",
+       "frase": "Una estrella.",
+       "aceptar": [
+        "1",
+        "una"
+       ],
+       "en": "uno"
+      },
+      {
+       "es": "dos",
+       "icono": "iconos/dos.svg",
+       "frase": "Dos estrellas.",
+       "aceptar": [
+        "2"
+       ],
+       "en": "dos"
+      },
+      {
+       "es": "tres",
+       "icono": "iconos/tres.svg",
+       "frase": "Tres estrellas.",
+       "aceptar": [
+        "3"
+       ],
+       "en": "tres"
+      }
+     ],
+     "x": 1410,
+     "y": 731,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Escucha cuántos te pido y toca esa cantidad.",
+       "en": "Escucha cuántos te pido y toca esa cantidad."
+      }
+     ],
+     "familia": {
+      "tema": "cuántos hay: uno, dos y tres",
+      "idea": "Ponga en la mesa una, dos o tres cucharas y pregúntele cuántas hay, sin contar con el dedo: ¡de un vistazo! Luego cambien de turno."
+     },
+     "contar": {
+      "numeros": [
+       "uno",
+       "dos",
+       "tres",
+       "cuatro",
+       "cinco",
+       "seis",
+       "siete",
+       "ocho",
+       "nueve",
+       "diez"
+      ],
+      "rondas": [
+       {
+        "objeto": "iconos/manzana.svg",
+        "cantidad": 1,
+        "total": 3,
+        "dice": "Toca una manzana"
+       },
+       {
+        "objeto": "iconos/estrella.svg",
+        "cantidad": 2,
+        "total": 4,
+        "dice": "Toca dos estrellas"
+       },
+       {
+        "objeto": "iconos/pez.svg",
+        "cantidad": 3,
+        "total": 4,
+        "dice": "Toca tres peces"
+       },
+       {
+        "objeto": "iconos/flor.svg",
+        "cantidad": 2,
+        "total": 5,
+        "dice": "Toca dos flores"
+       },
+       {
+        "objeto": "iconos/manzana.svg",
+        "cantidad": 3,
+        "total": 5,
+        "dice": "Toca tres manzanas"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cuadrito-cuantos-2",
+     "titulo": "La puerta de los números",
+     "plantilla": "plataformas",
+     "icono": "iconos/tres.svg",
+     "palabras": [
+      {
+       "es": "uno",
+       "icono": "iconos/uno.svg",
+       "frase": "Una estrella.",
+       "aceptar": [
+        "1",
+        "una"
+       ],
+       "en": "uno"
+      },
+      {
+       "es": "dos",
+       "icono": "iconos/dos.svg",
+       "frase": "Dos estrellas.",
+       "aceptar": [
+        "2"
+       ],
+       "en": "dos"
+      },
+      {
+       "es": "tres",
+       "icono": "iconos/tres.svg",
+       "frase": "Tres estrellas.",
+       "aceptar": [
+        "3"
+       ],
+       "en": "tres"
+      }
+     ],
+     "x": 1582,
+     "y": 740,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Estas puertas te preguntan cuántos hay, por eso cuenta despacito.",
+       "en": "Estas puertas te preguntan cuántos hay, por eso cuenta despacito."
+      }
+     ],
+     "familia": {
+      "tema": "cuántos hay: uno, dos y tres",
+      "idea": "Ponga en la mesa una, dos o tres cucharas y pregúntele cuántas hay, sin contar con el dedo: ¡de un vistazo! Luego cambien de turno."
+     },
+     "requiere": "cuadrito-cuantos",
+     "plataformas": [
+      {
+       "dice": "Cuenta lo que te muestra cada puerta.",
+       "mapa": [
+        "................",
+        "................",
+        "P...G....#..G..M",
+        "################"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántos peces hay?",
+         "ver": {
+          "imagen": "iconos/pez.svg",
+          "cantidad": 1
+         },
+         "opciones": [
+          {
+           "texto": "1"
+          },
+          {
+           "texto": "2"
+          },
+          {
+           "texto": "3"
+          }
+         ],
+         "correcta": 0,
+         "bien": "¡Uno!"
+        },
+        {
+         "dice": "¿Cuántas flores hay?",
+         "ver": {
+          "imagen": "iconos/flor.svg",
+          "cantidad": 3
+         },
+         "opciones": [
+          {
+           "texto": "3"
+          },
+          {
+           "texto": "1"
+          },
+          {
+           "texto": "2"
+          }
+         ],
+         "correcta": 0,
+         "bien": "¡Tres flores!"
+        }
+       ]
+      },
+      {
+       "dice": "Sube la escalera, baja y busca la puerta.",
+       "mapa": [
+        "................",
+        "......##........",
+        ".....###........",
+        "P...####....G..M",
+        "################"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántas estrellas hay?",
+         "ver": {
+          "imagen": "iconos/estrella.svg",
+          "cantidad": 2
+         },
+         "opciones": [
+          {
+           "texto": "3"
+          },
+          {
+           "texto": "2"
+          },
+          {
+           "texto": "1"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Dos estrellas!"
+        }
+       ]
+      },
+      {
+       "dice": "Usa la caja para cruzar el agua.",
+       "mapa": [
+        "................",
+        "................",
+        "P...C......G...M",
+        "#######~~#######"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántos peces hay?",
+         "ver": {
+          "imagen": "iconos/pez.svg",
+          "cantidad": 3
+         },
+         "opciones": [
+          {
+           "texto": "2"
+          },
+          {
+           "texto": "1"
+          },
+          {
+           "texto": "3"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Tres peces!"
+        }
+       ]
+      },
+      {
+       "dice": "Las placas están revueltas, de modo que písalas en orden: uno, dos, tres, cuatro, cinco.",
+       "mapa": [
+        "...................",
+        "..........N........",
+        "P.........N....G..M",
+        "#3#1#52#4##########"
+       ],
+       "retos": [
+        {
+         "dice": "Uno, dos, tres, cuatro... ¿qué número sigue?",
+         "opciones": [
+          {
+           "texto": "5"
+          },
+          {
+           "texto": "2"
+          },
+          {
+           "texto": "4"
+          }
+         ],
+         "correcta": 0,
+         "bien": "¡Cinco!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-formas",
+     "titulo": "Formas en el camino",
+     "plantilla": "plataformas",
+     "icono": "iconos/triangulo.svg",
+     "palabras": [
+      {
+       "es": "círculo",
+       "icono": "iconos/circulo.svg",
+       "aceptar": [
+        "circulo"
+       ],
+       "en": "círculo"
+      },
+      {
+       "es": "cuadrado",
+       "icono": "iconos/cuadrado.svg",
+       "en": "cuadrado"
+      },
+      {
+       "es": "triángulo",
+       "icono": "iconos/triangulo.svg",
+       "aceptar": [
+        "triangulo"
+       ],
+       "en": "triángulo"
+      },
+      {
+       "es": "rectángulo",
+       "icono": "iconos/rectangulo.svg",
+       "aceptar": [
+        "rectangulo"
+       ],
+       "en": "rectángulo"
+      }
+     ],
+     "x": 757,
+     "y": 2079,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Cada puerta tiene una forma escondida, así que toca la que te digo.",
+       "en": "Cada puerta tiene una forma escondida, así que toca la que te digo."
+      }
+     ],
+     "familia": {
+      "tema": "las formas: círculo, cuadrado, triángulo y rectángulo",
+      "idea": "Salgan a buscar formas en la casa o en la calle: la tapa es un círculo, la ventana un cuadrado y gana quien encuentre más."
+     },
+     "plataformas": [
+      {
+       "dice": "Escucha el nombre de la forma.",
+       "mapa": [
+        "................",
+        "................",
+        "P..G...#...G...M",
+        "################"
+       ],
+       "retos": [
+        {
+         "dice": "Toca el círculo.",
+         "opciones": [
+          {
+           "imagen": "iconos/cuadrado.svg"
+          },
+          {
+           "imagen": "iconos/circulo.svg"
+          },
+          {
+           "imagen": "iconos/triangulo.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡El círculo!"
+        },
+        {
+         "dice": "Toca el triángulo.",
+         "opciones": [
+          {
+           "imagen": "iconos/triangulo.svg"
+          },
+          {
+           "imagen": "iconos/rectangulo.svg"
+          }
+         ],
+         "correcta": 0,
+         "bien": "¡El triángulo!"
+        }
+       ]
+      },
+      {
+       "dice": "Enciende el puente y sigue.",
+       "mapa": [
+        "................",
+        "................",
+        "P.L.....G......M",
+        "###XXX##########"
+       ],
+       "retos": [
+        {
+         "dice": "Toca el cuadrado.",
+         "opciones": [
+          {
+           "imagen": "iconos/circulo.svg"
+          },
+          {
+           "imagen": "iconos/cuadrado.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡El cuadrado!"
+        }
+       ]
+      },
+      {
+       "dice": "Abre la puerta y usa la caja para subir.",
+       "mapa": [
+        "..............M.",
+        "...........#####",
+        "P..G...C...#####",
+        "################"
+       ],
+       "retos": [
+        {
+         "dice": "Toca el rectángulo.",
+         "opciones": [
+          {
+           "imagen": "iconos/rectangulo.svg"
+          },
+          {
+           "imagen": "iconos/triangulo.svg"
+          },
+          {
+           "imagen": "iconos/circulo.svg"
+          }
+         ],
+         "correcta": 0,
+         "bien": "¡El rectángulo!"
+        }
+       ]
+      },
+      {
+       "dice": "El último reto: usa la palanca, la puerta y la caja para llegar arriba.",
+       "mapa": [
+        "...................M.",
+        "................#####",
+        "PL.G.C..........#####",
+        "#######XXX###########"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuál forma tiene tres lados?",
+         "opciones": [
+          {
+           "imagen": "iconos/cuadrado.svg"
+          },
+          {
+           "imagen": "iconos/triangulo.svg"
+          },
+          {
+           "imagen": "iconos/circulo.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡El triángulo tiene tres lados!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-pozo",
+     "titulo": "El pozo de las parejas",
+     "plantilla": "memoria",
+     "icono": "mundo/objeto-6.webp",
+     "palabras": [],
+     "palabrasDe": [
+      "cuadrito-arriba",
+      "cuadrito-dentro",
+      "cuadrito-colores",
+      "cuadrito-tamano",
+      "cuadrito-cuantos",
+      "cuadrito-cuantos-2",
+      "cuadrito-formas"
+     ],
+     "requiereAlguna": [
+      "cuadrito-arriba",
+      "cuadrito-dentro",
+      "cuadrito-colores",
+      "cuadrito-tamano",
+      "cuadrito-cuantos"
+     ],
+     "escenaDormida": "pozo-dormido",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4,
+     "antes": [
+      {
+       "quien": "goma",
+       "es": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas.",
+       "en": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas."
+      }
+     ],
+     "opcional": true,
+     "x": 1257,
+     "y": 1405
+    },
+    {
+     "id": "cuadrito-saltar",
+     "titulo": "Saltar a la respuesta",
+     "plantilla": "saltar",
+     "icono": "iconos/saltar.svg",
+     "palabras": [
+      {
+       "es": "uno",
+       "icono": "iconos/uno.svg",
+       "frase": "Una estrella.",
+       "aceptar": [
+        "1",
+        "una"
+       ],
+       "en": "uno"
+      },
+      {
+       "es": "dos",
+       "icono": "iconos/dos.svg",
+       "frase": "Dos estrellas.",
+       "aceptar": [
+        "2"
+       ],
+       "en": "dos"
+      },
+      {
+       "es": "tres",
+       "icono": "iconos/tres.svg",
+       "frase": "Tres estrellas.",
+       "aceptar": [
+        "3"
+       ],
+       "en": "tres"
+      }
+     ],
+     "x": 1257,
+     "y": 1405,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Vamos a saltar sobre las piedras del valle, así que escucha cada cuenta y toca el número correcto para que tu pelota rebote hasta allá.",
+       "en": "Vamos a saltar sobre las piedras del valle, así que escucha cada cuenta y toca el número correcto para que tu pelota rebote hasta allá."
+      }
+     ],
+     "familia": {
+      "tema": "sumas y restas hasta diez",
+      "idea": "En la cocina o en la mesa, ponga algunas frutas o cucharas y jueguen a agregar o quitar unas pocas para descubrir juntos cuántas quedan."
+     },
+     "opcional": true,
+     "saltar": [
+      {
+       "operacion": "suma",
+       "a": 2,
+       "b": 1,
+       "respuesta": 3,
+       "opciones": [
+        4,
+        2,
+        3
+       ],
+       "objeto": "mango",
+       "texto": "Mira estos dos mangos dulces y sumemos un mango más, así que toca la piedra con el total para que tu pelota salte.",
+       "pista": "Esa piedra se hundió un poquito, pero no pasa nada porque tu pelota vuelve y puedes contar los mangos uno por uno con calma.",
+       "felicitacion": "¡Saltaste de maravilla, porque dos mangos más un mango nos dan tres mangos!"
+      },
+      {
+       "operacion": "suma",
+       "a": 3,
+       "b": 2,
+       "respuesta": 5,
+       "opciones": [
+        4,
+        5,
+        6
+       ],
+       "objeto": "mango",
+       "texto": "En la vereda recogimos tres mangos y después llegaron dos mangos más, entonces ¿a qué piedra debe saltar tu pelota?",
+       "pista": "Esa piedra bajó suave, así que cuenta los tres mangos primeros y sigue contando dos más sin afán.",
+       "felicitacion": "¡Qué gran salto diste, ya que tres mangos más dos mangos son cinco mangos!"
+      },
+      {
+       "operacion": "suma",
+       "a": 2,
+       "b": 4,
+       "respuesta": 6,
+       "opciones": [
+        5,
+        8,
+        6
+       ],
+       "objeto": "arepa",
+       "texto": "En la mesa hay dos arepas calientes y trajeron cuatro arepas más, así que busca la piedra que tiene el total.",
+       "pista": "Volvamos a mirar con tranquilidad, porque si cuentas todas las arepas del dibujo sabrás a cuál piedra saltar.",
+       "felicitacion": "¡Muy bien hecho, porque dos arepas más cuatro arepas son seis arepas!"
+      },
+      {
+       "operacion": "suma",
+       "a": 4,
+       "b": 3,
+       "respuesta": 7,
+       "opciones": [
+        7,
+        6,
+        9
+       ],
+       "objeto": "panela",
+       "texto": "Tenemos cuatro panelas de la finca y luego agregamos tres panelas más, entonces ¿qué número debemos tocar?",
+       "pista": "Esa piedra todavía no es la respuesta, pero si cuentas las cuatro panelas junto con las otras tres encontrarás el número.",
+       "felicitacion": "¡Caíste justo en el centro, porque cuatro panelas más tres panelas suman siete panelas!"
+      },
+      {
+       "operacion": "resta",
+       "a": 5,
+       "b": 2,
+       "respuesta": 3,
+       "opciones": [
+        2,
+        3,
+        4
+       ],
+       "objeto": "guayaba",
+       "texto": "Había cinco guayabas en el árbol y regalamos dos guayabas tachadas, así que ¿cuántas guayabas quedaron?",
+       "pista": "Fíjate con calma en las guayabas que quedaron sin tachar, porque ese número es el de la piedra correcta.",
+       "felicitacion": "¡Súper bien, ya que si a cinco guayabas les quitamos dos, nos quedan tres guayabas!"
+      },
+      {
+       "operacion": "suma",
+       "a": 5,
+       "b": 3,
+       "respuesta": 8,
+       "opciones": [
+        7,
+        9,
+        8
+       ],
+       "objeto": "naranja",
+       "texto": "Recogimos cinco naranjas en la loma y luego cogimos tres naranjas más, entonces ¿hasta qué piedra salta tu pelota?",
+       "pista": "Tómate tu tiempo para contar desde cinco y sumar tres naranjas más, pues así verás la piedra correcta.",
+       "felicitacion": "¡Qué buen brinco diste, porque cinco naranjas más tres naranjas nos dan ocho naranjas!"
+      },
+      {
+       "operacion": "resta",
+       "a": 7,
+       "b": 3,
+       "respuesta": 4,
+       "opciones": [
+        4,
+        3,
+        5
+       ],
+       "objeto": "mango",
+       "texto": "Teníamos siete mangos en la canasta y compartimos tres mangos tachados, así que ¿cuántos mangos quedan ahora?",
+       "pista": "Intentemos otra vez sin afán, pues solo debes contar los mangos que siguen libres sin tachar.",
+       "felicitacion": "¡Lo lograste genial, porque siete mangos menos tres mangos dejan cuatro mangos!"
+      },
+      {
+       "operacion": "suma",
+       "a": 6,
+       "b": 3,
+       "respuesta": 9,
+       "opciones": [
+        8,
+        9,
+        10
+       ],
+       "objeto": "cafe",
+       "texto": "En el cafetal había seis sacos de café y trajeron tres sacos más, entonces ¿qué piedra marca el total?",
+       "pista": "No pasa nada si esa piedra se hundió, porque al contar todos los sacos de café uno a uno verás el número.",
+       "felicitacion": "¡Saltaste altísimo, ya que seis sacos de café más tres son nueve sacos!"
+      },
+      {
+       "operacion": "suma",
+       "a": 6,
+       "b": 4,
+       "respuesta": 10,
+       "opciones": [
+        8,
+        9,
+        10
+       ],
+       "objeto": "arepa",
+       "texto": "Preparamos seis arepas en la mañana y luego asamos cuatro arepas más, así que ¿qué número completa la cuenta?",
+       "pista": "Cuenta con calma las seis arepas y luego las cuatro más, así tu pelota caerá en la piedra correcta.",
+       "felicitacion": "¡Fantástico salto, porque seis arepas más cuatro arepas completan diez arepas!"
+      },
+      {
+       "operacion": "resta",
+       "a": 9,
+       "b": 4,
+       "respuesta": 5,
+       "opciones": [
+        6,
+        5,
+        4
+       ],
+       "objeto": "panela",
+       "texto": "Esta es la última pregunta del valle, donde teníamos nueve panelas y usamos cuatro tachadas, así que ¿cuántas quedaron?",
+       "pista": "Ya estás en el último salto, así que cuenta despacio las panelas sin tachar para llegar a la meta.",
+       "felicitacion": "¡Llegaste a la meta de maravilla, porque nueve panelas menos cuatro nos dejan cinco panelas!"
+      }
+     ]
+    }
+   ],
+   "personajes": {
+    "goma": {
+     "nombre": "Goma",
+     "imagen": "personajes/goma-saludar.webp",
+     "ancho": 96
+    },
+    "tito": {
+     "nombre": "Tito",
+     "imagen": "personajes/vecino-1.webp",
+     "ancho": 67
+    },
+    "pua": {
+     "nombre": "Púa",
+     "imagen": "personajes/vecino-2.webp",
+     "ancho": 66
+    },
+    "abu": {
+     "nombre": "Abu",
+     "imagen": "personajes/vecino-3.webp",
+     "ancho": 78
+    },
+    "nuez": {
+     "nombre": "Nuez",
+     "imagen": "personajes/vecino-4.webp",
+     "ancho": 67
+    },
+    "caro": {
+     "nombre": "Caro",
+     "imagen": "personajes/vecino-5.webp",
+     "ancho": 72
+    },
+    "rayo": {
+     "nombre": "Rayo",
+     "imagen": "personajes/vecino-6.webp",
+     "ancho": 68
+    },
+    "cuadrito": {
+     "nombre": "Cuadrito",
+     "imagen": "personajes/cuadrito-saludar.webp",
+     "ancho": 96
+    }
+   },
+   "idiomaPorAvance": [
+    "es"
+   ],
+   "mundo": {
+    "ancho": 2293,
+    "inicio": {
+     "x": 1020,
+     "y": 2638
+    },
+    "habitantes": [
+     {
+      "id": "goma",
+      "personaje": "goma",
+      "x": 917,
+      "y": 2595,
+      "escena": "goma"
+     },
+     {
+      "id": "cuadrito",
+      "personaje": "cuadrito",
+      "x": 1376,
+      "y": 1304,
+      "escena": "cuadrito"
+     },
+     {
+      "id": "caro",
+      "personaje": "caro",
+      "x": 321,
+      "y": 889,
+      "escena": "caro-listo",
+      "zona": "cuadrito-arriba",
+      "encargo": {
+       "pide": {
+        "es": "arriba",
+        "icono": "iconos/arriba.svg",
+        "frase": "El pájaro está arriba.",
+        "en": "arriba"
+       },
+       "opciones": [
+        {
+         "es": "abajo",
+         "icono": "iconos/abajo.svg",
+         "frase": "El pájaro está abajo.",
+         "en": "abajo"
+        },
+        {
+         "es": "arriba",
+         "icono": "iconos/arriba.svg",
+         "frase": "El pájaro está arriba.",
+         "en": "arriba"
+        },
+        {
+         "es": "debajo",
+         "icono": "iconos/debajo.svg",
+         "frase": "El gato está debajo de la silla.",
+         "en": "debajo"
+        }
+       ],
+       "x": 757,
+       "y": 837,
+       "escenaPide": "caro-pide",
+       "escenaOtra": "caro-otra",
+       "escenaGracias": "caro-gracias",
+       "escenaListo": "caro-listo"
+      }
+     },
+     {
+      "id": "tito",
+      "personaje": "tito",
+      "x": 1078,
+      "y": 860,
+      "escena": "tito-listo",
+      "zona": "cuadrito-dentro",
+      "encargo": {
+       "pide": {
+        "es": "dentro",
+        "icono": "iconos/dentro.svg",
+        "frase": "La pelota está dentro de la caja.",
+        "en": "dentro"
+       },
+       "opciones": [
+        {
+         "es": "fuera",
+         "icono": "iconos/fuera.svg",
+         "frase": "La pelota está fuera de la caja.",
+         "en": "fuera"
+        },
+        {
+         "es": "dentro",
+         "icono": "iconos/dentro.svg",
+         "frase": "La pelota está dentro de la caja.",
+         "en": "dentro"
+        },
+        {
+         "es": "lejos",
+         "icono": "iconos/lejos.svg",
+         "frase": "El perro está lejos de la casa.",
+         "en": "lejos"
+        }
+       ],
+       "x": 1318,
+       "y": 946,
+       "escenaPide": "tito-pide",
+       "escenaOtra": "tito-otra",
+       "escenaGracias": "tito-gracias",
+       "escenaListo": "tito-listo"
+      }
+     },
+     {
+      "id": "abu",
+      "personaje": "abu",
+      "x": 1811,
+      "y": 874,
+      "escena": "abu-listo",
+      "zona": "cuadrito-colores",
+      "encargo": {
+       "pide": {
+        "es": "rojo",
+        "icono": "iconos/1f534.svg",
+        "en": "rojo"
+       },
+       "opciones": [
+        {
+         "es": "azul",
+         "icono": "iconos/1f535.svg",
+         "en": "azul"
+        },
+        {
+         "es": "rojo",
+         "icono": "iconos/1f534.svg",
+         "en": "rojo"
+        },
+        {
+         "es": "amarillo",
+         "icono": "iconos/1f7e1.svg",
+         "en": "amarillo"
+        }
+       ],
+       "x": 1605,
+       "y": 774,
+       "escenaPide": "abu-pide",
+       "escenaOtra": "abu-otra",
+       "escenaGracias": "abu-gracias",
+       "escenaListo": "abu-listo"
+      }
+     },
+     {
+      "id": "pua",
+      "personaje": "pua",
+      "x": 1926,
+      "y": 1720,
+      "escena": "pua-listo",
+      "zona": "cuadrito-tamano",
+      "encargo": {
+       "pide": {
+        "es": "grande",
+        "icono": "iconos/grande.svg",
+        "frase": "La manzana grande.",
+        "en": "grande"
+       },
+       "opciones": [
+        {
+         "es": "pequeño",
+         "icono": "iconos/pequeno.svg",
+         "frase": "La manzana pequeña.",
+         "aceptar": [
+          "pequeno",
+          "pequeña",
+          "chiquito",
+          "chiquita"
+         ],
+         "en": "pequeño"
+        },
+        {
+         "es": "grande",
+         "icono": "iconos/grande.svg",
+         "frase": "La manzana grande.",
+         "en": "grande"
+        },
+        {
+         "es": "iguales",
+         "icono": "iconos/iguales.svg",
+         "frase": "Dos frutas iguales.",
+         "aceptar": [
+          "igual"
+         ],
+         "en": "iguales"
+        }
+       ],
+       "x": 1559,
+       "y": 1304,
+       "escenaPide": "pua-pide",
+       "escenaOtra": "pua-otra",
+       "escenaGracias": "pua-gracias",
+       "escenaListo": "pua-listo"
+      }
+     },
+     {
+      "id": "nuez",
+      "personaje": "nuez",
+      "x": 573,
+      "y": 1606,
+      "escena": "nuez-listo",
+      "zona": "cuadrito-cuantos",
+      "encargo": {
+       "pide": {
+        "es": "tres",
+        "icono": "iconos/tres.svg",
+        "frase": "Tres estrellas.",
+        "aceptar": [
+         "3"
+        ],
+        "en": "tres"
+       },
+       "opciones": [
+        {
+         "es": "uno",
+         "icono": "iconos/uno.svg",
+         "frase": "Una estrella.",
+         "aceptar": [
+          "1",
+          "una"
+         ],
+         "en": "uno"
+        },
+        {
+         "es": "tres",
+         "icono": "iconos/tres.svg",
+         "frase": "Tres estrellas.",
+         "aceptar": [
+          "3"
+         ],
+         "en": "tres"
+        },
+        {
+         "es": "dos",
+         "icono": "iconos/dos.svg",
+         "frase": "Dos estrellas.",
+         "aceptar": [
+          "2"
+         ],
+         "en": "dos"
+        }
+       ],
+       "x": 848,
+       "y": 2007,
+       "escenaPide": "nuez-pide",
+       "escenaOtra": "nuez-otra",
+       "escenaGracias": "nuez-gracias",
+       "escenaListo": "nuez-listo"
+      }
+     },
+     {
+      "id": "rayo",
+      "personaje": "rayo",
+      "x": 1078,
+      "y": 2208,
+      "escena": "rayo"
+     }
+    ],
+    "luciernagas": [],
+    "mapa": "fondos/pagina-1.webp",
+    "alto": 2867,
+    "tiposArbol": [],
+    "arboles": [],
+    "luces": [
+     {
+      "x": 1146,
+      "y": 1433,
+      "radio": 5160
+     }
+    ],
+    "radioLuzMision": 420,
+    "criaturas": [
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 1146,
+      "y": 2724,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.8,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      }
+     },
+     {
+      "imagen": "mundo/animal-2.webp",
+      "ancho": 46,
+      "x": 1284,
+      "y": 2523,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.9,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-2.webp",
+       "pronuncia": "bá-ter-flai"
+      }
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 559,
+      "y": 690,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.0,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "cuadrito-arriba"
+     },
+     {
+      "imagen": "mundo/animal-2.webp",
+      "ancho": 46,
+      "x": 828,
+      "y": 650,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.1,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-2.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "cuadrito-arriba"
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 857,
+      "y": 684,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.2000000000000002,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "cuadrito-arriba"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 587,
+      "y": 1473,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.4,
+      "palabra": {
+       "en": "abeja",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "cuadrito-dentro"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 674,
+      "y": 1501,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5,
+      "palabra": {
+       "en": "abeja",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "cuadrito-dentro"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 989,
+      "y": 1530,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5999999999999999,
+      "palabra": {
+       "en": "abeja",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "cuadrito-dentro"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 720,
+      "y": 899,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "rana",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "cuadrito-colores"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 1046,
+      "y": 919,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "rana",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "cuadrito-colores"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 1109,
+      "y": 899,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "rana",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "cuadrito-colores"
+     },
+     {
+      "imagen": "mundo/animal-6.webp",
+      "ancho": 58,
+      "x": 1711,
+      "y": 1587,
+      "radio": 260,
+      "movimiento": "planea",
+      "rapidez": 0.3,
+      "palabra": {
+       "en": "pájaro",
+       "es": "pájaro",
+       "icono": "mundo/animal-6.webp",
+       "pronuncia": "berd"
+      },
+      "aparece": "cuadrito-tamano"
+     },
+     {
+      "imagen": "mundo/animal-6.webp",
+      "ancho": 58,
+      "x": 1751,
+      "y": 1659,
+      "radio": 260,
+      "movimiento": "planea",
+      "rapidez": 0.26,
+      "palabra": {
+       "en": "pájaro",
+       "es": "pájaro",
+       "icono": "mundo/animal-6.webp",
+       "pronuncia": "berd"
+      },
+      "aparece": "cuadrito-tamano"
+     },
+     {
+      "imagen": "mundo/animal-4.webp",
+      "ancho": 84,
+      "x": 2009,
+      "y": 1573,
+      "radio": 240,
+      "movimiento": "planea",
+      "rapidez": 0.2,
+      "palabra": {
+       "en": "búho",
+       "es": "búho",
+       "icono": "mundo/animal-4.webp",
+       "pronuncia": "aul"
+      },
+      "aparece": "cuadrito-tamano"
+     },
+     {
+      "imagen": "mundo/animal-4.webp",
+      "ancho": 84,
+      "x": 1350,
+      "y": 641,
+      "radio": 220,
+      "movimiento": "planea",
+      "rapidez": 0.18,
+      "palabra": {
+       "en": "búho",
+       "es": "búho",
+       "icono": "mundo/animal-4.webp",
+       "pronuncia": "aul"
+      },
+      "aparece": "cuadrito-cuantos"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 1642,
+      "y": 650,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5,
+      "palabra": {
+       "en": "abeja",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "cuadrito-cuantos-2"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 1694,
+      "y": 741,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5999999999999999,
+      "palabra": {
+       "en": "abeja",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "cuadrito-cuantos-2"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 817,
+      "y": 1989,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "rana",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "cuadrito-formas"
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 869,
+      "y": 1969,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.8,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "cuadrito-formas"
+     },
+     {
+      "imagen": "mundo/animal-2.webp",
+      "ancho": 46,
+      "x": 1317,
+      "y": 1315,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.9,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-2.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "cuadrito-pozo"
+     }
+    ],
+    "objetos": [
+     {
+      "imagen": "pagina/parque.webp",
+      "ancho": 280,
+      "x": 1811,
+      "y": 1571,
+      "choque": 80,
+      "zona": "cuadrito-tamano"
+     },
+     {
+      "imagen": "pagina/torre.webp",
+      "ancho": 150,
+      "x": 825,
+      "y": 1978,
+      "choque": 50,
+      "zona": "cuadrito-formas"
+     },
+     {
+      "imagen": "pagina/pozo.webp",
+      "ancho": 150,
+      "x": 1250,
+      "y": 1333,
+      "choque": 45,
+      "zona": "cuadrito-pozo"
+     },
+     {
+      "imagen": "pagina/buzon.webp",
+      "ancho": 90,
+      "x": 791,
+      "y": 2494,
+      "choque": 20,
+      "zona": "cuadrito-formas"
+     },
+     {
+      "imagen": "pagina/puente.webp",
+      "ancho": 200,
+      "x": 2144,
+      "y": 2041,
+      "choque": 0,
+      "zona": "cuadrito-tamano"
+     },
+     {
+      "imagen": "pagina/banca.webp",
+      "ancho": 110,
+      "x": 1192,
+      "y": 2595,
+      "choque": 30,
+      "zona": "cuadrito-formas"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1043,
+      "y": 751,
+      "choque": 0,
+      "aparece": "cuadrito-arriba"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1032,
+      "y": 1534,
+      "choque": 0,
+      "aparece": "cuadrito-dentro"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1284,
+      "y": 1104,
+      "choque": 0,
+      "aparece": "cuadrito-colores"
+     },
+     {
+      "imagen": "pagina/banca.webp",
+      "ancho": 100,
+      "x": 1605,
+      "y": 1792,
+      "choque": 0,
+      "aparece": "cuadrito-tamano"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1697,
+      "y": 946,
+      "choque": 0,
+      "aparece": "cuadrito-cuantos-2"
+     },
+     {
+      "imagen": "pagina/banca.webp",
+      "ancho": 100,
+      "x": 1468,
+      "y": 860,
+      "choque": 0,
+      "aparece": "cuadrito-cuantos-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 963,
+      "y": 2179,
+      "choque": 0,
+      "aparece": "cuadrito-formas"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1146,
+      "y": 1276,
+      "choque": 0,
+      "aparece": "cuadrito-pozo"
+     }
+    ],
+    "colorPenumbra": "rgb(0 0 0 / 0)",
+    "celda": 20,
+    "agua": [],
+    "frente": [],
+    "huellas": [
+     {
+      "x": 774,
+      "y": 800,
+      "icono": "iconos/arriba.svg",
+      "mision": "cuadrito-arriba"
+     },
+     {
+      "x": 762,
+      "y": 743,
+      "icono": "iconos/arriba.svg",
+      "mision": "cuadrito-arriba"
+     },
+     {
+      "x": 762,
+      "y": 743,
+      "icono": "iconos/arriba.svg",
+      "mision": "cuadrito-arriba"
+     },
+     {
+      "x": 1181,
+      "y": 1680,
+      "icono": "iconos/dentro.svg",
+      "mision": "cuadrito-dentro"
+     },
+     {
+      "x": 975,
+      "y": 1608,
+      "icono": "iconos/dentro.svg",
+      "mision": "cuadrito-dentro"
+     },
+     {
+      "x": 780,
+      "y": 1565,
+      "icono": "iconos/dentro.svg",
+      "mision": "cuadrito-dentro"
+     },
+     {
+      "x": 1284,
+      "y": 968,
+      "icono": "iconos/1f534.svg",
+      "mision": "cuadrito-colores"
+     },
+     {
+      "x": 1089,
+      "y": 993,
+      "icono": "iconos/1f534.svg",
+      "mision": "cuadrito-colores"
+     },
+     {
+      "x": 1089,
+      "y": 993,
+      "icono": "iconos/1f534.svg",
+      "mision": "cuadrito-colores"
+     },
+     {
+      "x": 1536,
+      "y": 1276,
+      "icono": "iconos/grande.svg",
+      "mision": "cuadrito-tamano"
+     },
+     {
+      "x": 1662,
+      "y": 1419,
+      "icono": "iconos/grande.svg",
+      "mision": "cuadrito-tamano"
+     },
+     {
+      "x": 1748,
+      "y": 1548,
+      "icono": "iconos/grande.svg",
+      "mision": "cuadrito-tamano"
+     },
+     {
+      "x": 1353,
+      "y": 763,
+      "icono": "iconos/tres.svg",
+      "mision": "cuadrito-cuantos"
+     },
+     {
+      "x": 1502,
+      "y": 755,
+      "icono": "iconos/tres.svg",
+      "mision": "cuadrito-cuantos"
+     },
+     {
+      "x": 1662,
+      "y": 798,
+      "icono": "iconos/tres.svg",
+      "mision": "cuadrito-cuantos"
+     },
+     {
+      "x": 1032,
+      "y": 1935,
+      "icono": "iconos/triangulo.svg",
+      "mision": "cuadrito-formas"
+     },
+     {
+      "x": 900,
+      "y": 2000,
+      "icono": "iconos/triangulo.svg",
+      "mision": "cuadrito-formas"
+     },
+     {
+      "x": 900,
+      "y": 2000,
+      "icono": "iconos/triangulo.svg",
+      "mision": "cuadrito-formas"
+     }
+    ],
+    "caminable": {
+     "celda": 20,
+     "ancho": 115,
+     "alto": 144,
+     "filas": [
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "36,5,34,8,32",
+      "34,9,31,10,31",
+      "33,11,29,12,30",
+      "32,13,27,14,29",
+      "32,13,23,18,29",
+      "31,15,16,25,28",
+      "31,15,12,29,28",
+      "31,15,7,34,28",
+      "24,64,27",
+      "12,78,25",
+      "10,81,24",
+      "9,61,2,20,23",
+      "9,61,3,19,23",
+      "9,49,5,8,3,19,22",
+      "9,45,9,8,4,8,2,9,21",
+      "8,17,16,14,6,11,6,2,6,9,20",
+      "8,7,26,31,15,9,19",
+      "8,7,25,33,14,10,18",
+      "8,7,25,33,15,10,17",
+      "8,7,25,33,16,10,16",
+      "7,8,25,34,16,9,16",
+      "7,7,26,26,1,7,17,8,16",
+      "7,7,27,21,5,7,18,7,16",
+      "7,7,27,14,12,8,17,8,15",
+      "6,8,28,12,14,7,18,7,15",
+      "6,7,30,10,15,7,18,7,15",
+      "6,7,31,8,16,8,17,7,15",
+      "6,8,55,7,17,7,15",
+      "7,7,55,8,16,7,15",
+      "7,7,55,9,15,7,15",
+      "7,7,56,9,14,7,15",
+      "7,7,56,9,15,7,14",
+      "7,7,55,11,14,7,14",
+      "8,7,45,6,3,12,13,7,14",
+      "8,7,43,24,12,7,14",
+      "8,7,43,25,10,8,14",
+      "8,7,42,27,9,7,15",
+      "8,7,42,28,7,8,15",
+      "8,8,41,19,1,9,6,8,15",
+      "9,7,41,18,2,9,6,7,16",
+      "9,7,41,18,3,9,4,8,16",
+      "9,7,17,7,18,17,4,9,3,7,17",
+      "9,7,15,11,16,9,1,7,5,9,1,8,17",
+      "9,7,14,13,17,6,2,7,6,8,1,8,17",
+      "10,7,4,23,23,8,6,16,18",
+      "10,35,21,8,8,15,18",
+      "10,38,18,8,9,13,19",
+      "10,41,14,8,10,14,18",
+      "10,44,11,8,9,16,17",
+      "11,46,7,8,10,16,17",
+      "11,49,3,9,10,16,17",
+      "13,8,8,33,1,8,11,16,17",
+      "30,40,12,16,17",
+      "30,13,4,23,12,16,17",
+      "31,11,8,25,7,16,17",
+      "33,8,12,26,3,16,17",
+      "36,2,18,26,1,14,18",
+      "57,40,18",
+      "56,40,19",
+      "55,40,20",
+      "54,11,4,24,22",
+      "53,10,12,19,21",
+      "52,10,16,18,19",
+      "50,11,20,16,18",
+      "49,11,24,15,1,5,10",
+      "39,5,3,12,28,19,9",
+      "38,20,30,19,8",
+      "37,21,32,18,7",
+      "36,21,35,17,6",
+      "35,22,37,15,6",
+      "35,21,39,14,6",
+      "35,21,39,14,6",
+      "35,21,39,14,6",
+      "35,20,40,14,6",
+      "35,20,41,12,7",
+      "36,18,43,10,8",
+      "35,19,44,8,9",
+      "34,12,1,7,45,6,10",
+      "34,11,2,7,61",
+      "33,8,6,7,61",
+      "33,8,6,7,61",
+      "32,8,7,7,61",
+      "32,8,8,7,60",
+      "31,8,9,7,60",
+      "31,8,9,7,60",
+      "32,8,8,7,60",
+      "32,8,8,7,60",
+      "33,7,8,7,60",
+      "33,8,7,7,60",
+      "34,13,1,7,60",
+      "34,21,60",
+      "35,20,60",
+      "35,20,60",
+      "36,19,60",
+      "36,19,60",
+      "36,19,60",
+      "36,18,61",
+      "36,18,61",
+      "36,18,61",
+      "37,17,61",
+      "37,17,61",
+      "38,16,61",
+      "40,14,61",
+      "42,3,2,7,61",
+      "48,5,62",
+      "48,4,63",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115"
+     ]
+    },
+    "letreros": [
+     {
+      "x": 1078,
+      "y": 2437,
+      "lleva": [
+       {
+        "mision": "cuadrito-formas",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": -117
+       },
+       {
+        "mision": "cuadrito-dentro",
+        "color": "#f6c744",
+        "nombre": "amarillo",
+        "giro": -117
+       },
+       {
+        "mision": "puente",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": -117
+       }
+      ]
+     },
+     {
+      "x": 1215,
+      "y": 1835,
+      "lleva": [
+       {
+        "mision": "cuadrito-dentro",
+        "color": "#f6c744",
+        "nombre": "amarillo",
+        "giro": -133
+       },
+       {
+        "mision": "puente",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": -30
+       },
+       {
+        "mision": "cuadrito-formas",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": 162
+       }
+      ]
+     },
+     {
+      "x": 1525,
+      "y": 1233,
+      "lleva": [
+       {
+        "mision": "cuadrito-pozo",
+        "color": "#5696de",
+        "nombre": "azul",
+        "giro": 150
+       },
+       {
+        "mision": "cuadrito-tamano",
+        "color": "#6ebe78",
+        "nombre": "verde",
+        "giro": 67
+       },
+       {
+        "mision": "cuadrito-colores",
+        "color": "#e25c54",
+        "nombre": "rojo",
+        "giro": -133
+       }
+      ]
+     },
+     {
+      "x": 1433,
+      "y": 860,
+      "lleva": [
+       {
+        "mision": "cuadrito-colores",
+        "color": "#e25c54",
+        "nombre": "rojo",
+        "giro": -150
+       },
+       {
+        "mision": "cuadrito-arriba",
+        "color": "#f08ca0",
+        "nombre": "rosado",
+        "giro": -150
+       },
+       {
+        "mision": "cuadrito-cuantos",
+        "color": "#f5a050",
+        "nombre": "naranja",
+        "giro": -90
+       }
+      ]
+     },
+     {
+      "x": 848,
+      "y": 903,
+      "lleva": [
+       {
+        "mision": "cuadrito-arriba",
+        "color": "#f08ca0",
+        "nombre": "rosado",
+        "giro": -153
+       }
+      ]
+     }
+    ],
+    "mapaLapiz": "fondos/pagina-1-lapiz.webp",
+    "atajos": [
+     {
+      "zona": "cuadrito-cuantos-2",
+      "bloqueos": [
+       {
+        "x": 1862,
+        "y": 972,
+        "r": 85
+       },
+       {
+        "x": 1909,
+        "y": 1389,
+        "r": 85
+       }
+      ]
+     },
+     {
+      "zona": "cuadrito-tamano",
+      "bloqueos": [
+       {
+        "x": 709,
+        "y": 2261,
+        "r": 85
+       },
+       {
+        "x": 716,
+        "y": 2316,
+        "r": 85
+       }
+      ]
+     },
+     {
+      "zona": "cuadrito-dentro",
+      "bloqueos": [
+       {
+        "x": 213,
+        "y": 1039,
+        "r": 85
+       },
+       {
+        "x": 461,
+        "y": 1559,
+        "r": 85
+       }
+      ]
+     }
+    ],
+    "manchas": [
+     {
+      "x": 0,
+      "y": 0,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.71
+     },
+     {
+      "x": 300,
+      "y": 0,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.6
+     },
+     {
+      "x": 600,
+      "y": 0,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.54
+     },
+     {
+      "x": 900,
+      "y": 0,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.54
+     },
+     {
+      "x": 1200,
+      "y": 0,
+      "r": 300,
+      "zona": "cuadrito-cuantos",
+      "retraso": 0.54
+     },
+     {
+      "x": 1500,
+      "y": 0,
+      "r": 300,
+      "zona": "cuadrito-cuantos",
+      "retraso": 0.53
+     },
+     {
+      "x": 1800,
+      "y": 0,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.55
+     },
+     {
+      "x": 2100,
+      "y": 0,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.64
+     },
+     {
+      "x": 2400,
+      "y": 0,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.75
+     },
+     {
+      "x": 0,
+      "y": 300,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.56
+     },
+     {
+      "x": 300,
+      "y": 300,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.41
+     },
+     {
+      "x": 600,
+      "y": 300,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.34
+     },
+     {
+      "x": 900,
+      "y": 300,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.33
+     },
+     {
+      "x": 1200,
+      "y": 300,
+      "r": 300,
+      "zona": "cuadrito-cuantos",
+      "retraso": 0.34
+     },
+     {
+      "x": 1500,
+      "y": 300,
+      "r": 300,
+      "zona": "cuadrito-cuantos",
+      "retraso": 0.31
+     },
+     {
+      "x": 1800,
+      "y": 300,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.35
+     },
+     {
+      "x": 2100,
+      "y": 300,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.45
+     },
+     {
+      "x": 2400,
+      "y": 300,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.6
+     },
+     {
+      "x": 0,
+      "y": 600,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.46
+     },
+     {
+      "x": 300,
+      "y": 600,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.26
+     },
+     {
+      "x": 600,
+      "y": 600,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.13
+     },
+     {
+      "x": 900,
+      "y": 600,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.12
+     },
+     {
+      "x": 1200,
+      "y": 600,
+      "r": 300,
+      "zona": "cuadrito-cuantos",
+      "retraso": 0.18
+     },
+     {
+      "x": 1500,
+      "y": 600,
+      "r": 300,
+      "zona": "cuadrito-cuantos",
+      "retraso": 0.11
+     },
+     {
+      "x": 1800,
+      "y": 600,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.17
+     },
+     {
+      "x": 2100,
+      "y": 600,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.3
+     },
+     {
+      "x": 2400,
+      "y": 600,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.49
+     },
+     {
+      "x": 0,
+      "y": 900,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.45
+     },
+     {
+      "x": 300,
+      "y": 900,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 900,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.09
+     },
+     {
+      "x": 900,
+      "y": 900,
+      "r": 300,
+      "zona": "cuadrito-arriba",
+      "retraso": 0.09
+     },
+     {
+      "x": 1200,
+      "y": 900,
+      "r": 300,
+      "zona": "cuadrito-colores",
+      "retraso": 0.07
+     },
+     {
+      "x": 1500,
+      "y": 900,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.13
+     },
+     {
+      "x": 1800,
+      "y": 900,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.4
+     },
+     {
+      "x": 2100,
+      "y": 900,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.25
+     },
+     {
+      "x": 2400,
+      "y": 900,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.46
+     },
+     {
+      "x": 0,
+      "y": 1200,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.4
+     },
+     {
+      "x": 300,
+      "y": 1200,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 1200,
+      "r": 300,
+      "zona": "cuadrito-colores",
+      "retraso": 0.2
+     },
+     {
+      "x": 900,
+      "y": 1200,
+      "r": 300,
+      "zona": "cuadrito-colores",
+      "retraso": 0.15
+     },
+     {
+      "x": 1200,
+      "y": 1200,
+      "r": 300,
+      "zona": "cuadrito-pozo",
+      "retraso": 0.15
+     },
+     {
+      "x": 1500,
+      "y": 1200,
+      "r": 300,
+      "zona": "cuadrito-pozo",
+      "retraso": 0.23
+     },
+     {
+      "x": 1800,
+      "y": 1200,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.4
+     },
+     {
+      "x": 2100,
+      "y": 1200,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.4
+     },
+     {
+      "x": 2400,
+      "y": 1200,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.46
+     },
+     {
+      "x": 0,
+      "y": 1500,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.38
+     },
+     {
+      "x": 300,
+      "y": 1500,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 1500,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.4
+     },
+     {
+      "x": 900,
+      "y": 1500,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 1500,
+      "r": 300,
+      "zona": "cuadrito-pozo",
+      "retraso": 0.08
+     },
+     {
+      "x": 1500,
+      "y": 1500,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.17
+     },
+     {
+      "x": 1800,
+      "y": 1500,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.4
+     },
+     {
+      "x": 2100,
+      "y": 1500,
+      "r": 300,
+      "zona": "cuadrito-cuantos-2",
+      "retraso": 0.4
+     },
+     {
+      "x": 2400,
+      "y": 1500,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.34
+     },
+     {
+      "x": 0,
+      "y": 1800,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.41
+     },
+     {
+      "x": 300,
+      "y": 1800,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.23
+     },
+     {
+      "x": 600,
+      "y": 1800,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.18
+     },
+     {
+      "x": 900,
+      "y": 1800,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.13
+     },
+     {
+      "x": 1200,
+      "y": 1800,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.23
+     },
+     {
+      "x": 1500,
+      "y": 1800,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.14
+     },
+     {
+      "x": 1800,
+      "y": 1800,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.04
+     },
+     {
+      "x": 2100,
+      "y": 1800,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.15
+     },
+     {
+      "x": 2400,
+      "y": 1800,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.34
+     },
+     {
+      "x": 0,
+      "y": 2100,
+      "r": 300,
+      "zona": "cuadrito-dentro",
+      "retraso": 0.54
+     },
+     {
+      "x": 300,
+      "y": 2100,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.33
+     },
+     {
+      "x": 600,
+      "y": 2100,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.4
+     },
+     {
+      "x": 900,
+      "y": 2100,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 2100,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.2
+     },
+     {
+      "x": 1500,
+      "y": 2100,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.32
+     },
+     {
+      "x": 1800,
+      "y": 2100,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.25
+     },
+     {
+      "x": 2100,
+      "y": 2100,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.32
+     },
+     {
+      "x": 2400,
+      "y": 2100,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.45
+     },
+     {
+      "x": 0,
+      "y": 2400,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.59
+     },
+     {
+      "x": 300,
+      "y": 2400,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 2400,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.4
+     },
+     {
+      "x": 900,
+      "y": 2400,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 2400,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.31
+     },
+     {
+      "x": 1500,
+      "y": 2400,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.48
+     },
+     {
+      "x": 1800,
+      "y": 2400,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.47
+     },
+     {
+      "x": 2100,
+      "y": 2400,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.51
+     },
+     {
+      "x": 2400,
+      "y": 2400,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.62
+     },
+     {
+      "x": 0,
+      "y": 2700,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.7
+     },
+     {
+      "x": 300,
+      "y": 2700,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.55
+     },
+     {
+      "x": 600,
+      "y": 2700,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.46
+     },
+     {
+      "x": 900,
+      "y": 2700,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 2700,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.5
+     },
+     {
+      "x": 1500,
+      "y": 2700,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.61
+     },
+     {
+      "x": 1800,
+      "y": 2700,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.68
+     },
+     {
+      "x": 2100,
+      "y": 2700,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.71
+     },
+     {
+      "x": 2400,
+      "y": 2700,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.8
+     },
+     {
+      "x": 0,
+      "y": 3000,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.85
+     },
+     {
+      "x": 300,
+      "y": 3000,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.73
+     },
+     {
+      "x": 600,
+      "y": 3000,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.67
+     },
+     {
+      "x": 900,
+      "y": 3000,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.67
+     },
+     {
+      "x": 1200,
+      "y": 3000,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.7
+     },
+     {
+      "x": 1500,
+      "y": 3000,
+      "r": 300,
+      "zona": "cuadrito-formas",
+      "retraso": 0.79
+     },
+     {
+      "x": 1800,
+      "y": 3000,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.89
+     },
+     {
+      "x": 2100,
+      "y": 3000,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.92
+     },
+     {
+      "x": 2400,
+      "y": 3000,
+      "r": 300,
+      "zona": "cuadrito-tamano",
+      "retraso": 0.99
+     }
+    ],
+    "tramos": [
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        252,
+        860
+       ],
+       [
+        527,
+        837
+       ],
+       [
+        780,
+        831
+       ],
+       [
+        1032,
+        826
+       ],
+       [
+        1284,
+        774
+       ]
+      ]
+     },
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        1284,
+        774
+       ],
+       [
+        1376,
+        946
+       ],
+       [
+        1468,
+        1204
+       ],
+       [
+        1445,
+        1347
+       ],
+       [
+        1422,
+        1491
+       ],
+       [
+        1284,
+        1720
+       ],
+       [
+        1101,
+        1892
+       ],
+       [
+        1009,
+        2122
+       ],
+       [
+        1032,
+        2380
+       ],
+       [
+        1009,
+        2652
+       ]
+      ]
+     },
+     {
+      "nombre": "rosado",
+      "color": "#f08ca0",
+      "puntos": [
+       [
+        780,
+        831
+       ],
+       [
+        768,
+        768
+       ],
+       [
+        757,
+        717
+       ]
+      ]
+     },
+     {
+      "nombre": "rojo",
+      "color": "#e25c54",
+      "puntos": [
+       [
+        1376,
+        946
+       ],
+       [
+        1192,
+        989
+       ],
+       [
+        986,
+        998
+       ]
+      ]
+     },
+     {
+      "nombre": "amarillo",
+      "color": "#f6c744",
+      "puntos": [
+       [
+        1284,
+        1720
+       ],
+       [
+        1078,
+        1640
+       ],
+       [
+        871,
+        1577
+       ],
+       [
+        688,
+        1554
+       ]
+      ]
+     },
+     {
+      "nombre": "naranja",
+      "color": "#f5a050",
+      "puntos": [
+       [
+        1284,
+        774
+       ],
+       [
+        1422,
+        751
+       ],
+       [
+        1582,
+        760
+       ],
+       [
+        1743,
+        837
+       ]
+      ]
+     },
+     {
+      "nombre": "verde",
+      "color": "#6ebe78",
+      "puntos": [
+       [
+        1468,
+        1204
+       ],
+       [
+        1605,
+        1347
+       ],
+       [
+        1720,
+        1491
+       ],
+       [
+        1777,
+        1606
+       ]
+      ]
+     },
+     {
+      "nombre": "morado",
+      "color": "#a078cd",
+      "puntos": [
+       [
+        1101,
+        1892
+       ],
+       [
+        963,
+        1978
+       ],
+       [
+        837,
+        2021
+       ]
+      ]
+     },
+     {
+      "nombre": "morado",
+      "color": "#a078cd",
+      "puntos": [
+       [
+        1284,
+        1720
+       ],
+       [
+        1513,
+        1763
+       ],
+       [
+        1743,
+        1835
+       ],
+       [
+        1949,
+        1950
+       ],
+       [
+        2064,
+        2021
+       ]
+      ]
+     },
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        1445,
+        1347
+       ],
+       [
+        1284,
+        1353
+       ]
+      ]
+     },
+     {
+      "nombre": "celeste",
+      "color": "#78cdeb",
+      "puntos": [
+       [
+        1743,
+        837
+       ],
+       [
+        1915,
+        1032
+       ],
+       [
+        1949,
+        1290
+       ],
+       [
+        1846,
+        1548
+       ]
+      ],
+      "zona": "cuadrito-cuantos-2"
+     },
+     {
+      "nombre": "café",
+      "color": "#b07a4c",
+      "puntos": [
+       [
+        837,
+        2021
+       ],
+       [
+        699,
+        2279
+       ],
+       [
+        803,
+        2500
+       ]
+      ],
+      "zona": "cuadrito-tamano"
+     },
+     {
+      "nombre": "rojo",
+      "color": "#e25c54",
+      "puntos": [
+       [
+        252,
+        860
+       ],
+       [
+        195,
+        1118
+       ],
+       [
+        275,
+        1563
+       ],
+       [
+        688,
+        1554
+       ]
+      ],
+      "zona": "cuadrito-dentro"
+     }
+    ]
+   },
+   "escenas": {
+    "intro": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.",
+       "en": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida."
+      },
+      {
+       "quien": "goma",
+       "es": "Esta es la primera página de Cuadrito, donde jugamos con los números, las formas y los lugares.",
+       "en": "Esta es la primera página de Cuadrito, donde jugamos con los números, las formas y los lugares."
+      },
+      {
+       "quien": "cuadrito",
+       "es": "¡Hola! Soy Cuadrito y me encanta contar, mirar y comparar.",
+       "en": "¡Hola! Soy Cuadrito y me encanta contar, mirar y comparar."
+      },
+      {
+       "quien": "goma",
+       "es": "La página está a lápiz: cada misión que terminas la llena de color, ¿empezamos?",
+       "en": "La página está a lápiz: cada misión que terminas la llena de color, ¿empezamos?",
+       "opciones": [
+        {
+         "es": "¡Sí, vamos!",
+         "en": "¡Sí, vamos!",
+         "ir": "elegir"
+        },
+        {
+         "es": "¿Cómo me muevo?",
+         "en": "¿Cómo me muevo?",
+         "ir": "ayuda"
+        }
+       ]
+      }
+     ]
+    },
+    "ayuda": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!",
+       "en": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!"
+      },
+      {
+       "quien": "goma",
+       "es": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.",
+       "en": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir."
+      },
+      {
+       "quien": "goma",
+       "es": "Los vecinos de esta página perdieron algo, ¡ayúdalos a encontrarlo!",
+       "en": "Los vecinos de esta página perdieron algo, ¡ayúdalos a encontrarlo!"
+      }
+     ],
+     "luego": "elegir"
+    },
+    "elegir": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¿A dónde vamos primero? Tú decides.",
+       "en": "¿A dónde vamos primero? Tú decides.",
+       "opciones": [
+        {
+         "es": "Arriba y abajo: camino rosado",
+         "en": "Arriba y abajo: camino rosado",
+         "destino": "cuadrito-arriba",
+         "icono": "iconos/arriba.svg"
+        },
+        {
+         "es": "Dentro y fuera: camino amarillo",
+         "en": "Dentro y fuera: camino amarillo",
+         "destino": "cuadrito-dentro",
+         "icono": "iconos/dentro.svg"
+        },
+        {
+         "es": "Los colores: camino rojo",
+         "en": "Los colores: camino rojo",
+         "destino": "cuadrito-colores",
+         "icono": "iconos/1f534.svg"
+        }
+       ]
+      }
+     ]
+    },
+    "despues": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?",
+       "en": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?"
+      }
+     ]
+    },
+    "puente-cerrado": {
+     "lineas": [
+      {
+       "quien": "cuadrito",
+       "es": "¡Hola! ¡Pronto, la página siguiente!",
+       "en": "¡Hola! ¡Pronto, la página siguiente!"
+      },
+      {
+       "quien": "goma",
+       "es": "Cuando termines todas las misiones de esta página, Cuadrito la voltea y aparece la siguiente.",
+       "en": "Cuando termines todas las misiones de esta página, Cuadrito la voltea y aparece la siguiente."
+      }
+     ]
+    },
+    "puente-abierto": {
+     "lineas": [
+      {
+       "quien": "cuadrito",
+       "es": "¡Lo lograste! ¡Contaste, miraste y comparaste muy bien!",
+       "en": "¡Lo lograste! ¡Contaste, miraste y comparaste muy bien!"
+      },
+      {
+       "quien": "goma",
+       "es": "¡La página está llena!, y la página 2 se abre muy pronto, ¡te esperamos!",
+       "en": "¡La página está llena!, y la página 2 se abre muy pronto, ¡te esperamos!"
+      }
+     ]
+    },
+    "dormida": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.",
+       "en": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino."
+      }
+     ]
+    },
+    "pozo-dormido": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "Termina cualquier misión de un camino y el pozo despertará.",
+       "en": "Termina cualquier misión de un camino y el pozo despertará."
+      }
+     ]
+    },
+    "rayo": {
+     "lineas": [
+      {
+       "quien": "rayo",
+       "es": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...",
+       "en": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente..."
+      },
+      {
+       "quien": "rayo",
+       "es": "...pero siempre llego tarde: ¡nunca sé si voy cerca o lejos!",
+       "en": "...pero siempre llego tarde: ¡nunca sé si voy cerca o lejos!"
+      },
+      {
+       "quien": "rayo",
+       "es": "Termina todas las misiones de la página y Cuadrito la voltea.",
+       "en": "Termina todas las misiones de la página y Cuadrito la voltea."
+      }
+     ]
+    },
+    "caro-pide": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "Hooola... Soy Caro, voy despacito, despacito... y se me perdió un dibujo de mi cuaderno.",
+       "en": "Hooola... Soy Caro, voy despacito, despacito... y se me perdió un dibujo de mi cuaderno."
+      },
+      {
+       "quien": "caro",
+       "es": "Era el pájaro que está arriba del árbol y se encuentra más adelante en este camino, ¿me lo traes?",
+       "en": "Era el pájaro que está arriba del árbol y se encuentra más adelante en este camino, ¿me lo traes?"
+      }
+     ]
+    },
+    "caro-otra": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "Mmm... ese no es, ¡pero no pasa nada! Yo también me equivoco, así que mira dónde está el pájaro.",
+       "en": "Mmm... ese no es, ¡pero no pasa nada! Yo también me equivoco, así que mira dónde está el pájaro."
+      }
+     ]
+    },
+    "caro-gracias": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "¡Ese es, pues el pájaro está arriba! ¡Gracias!",
+       "en": "¡Ese es, pues el pájaro está arriba! ¡Gracias!"
+      },
+      {
+       "quien": "caro",
+       "es": "Lo guardé en tu álbum, ¡así que gracias por tomarte tu tiempo conmigo!",
+       "en": "Lo guardé en tu álbum, ¡así que gracias por tomarte tu tiempo conmigo!"
+      }
+     ]
+    },
+    "caro-listo": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "Arriba, abajo... arriba, abajo, ¿lo dices conmigo?",
+       "en": "Arriba, abajo... arriba, abajo, ¿lo dices conmigo?"
+      }
+     ]
+    },
+    "tito-pide": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "¡Hola, hola! Soy Tito y estaba jugando a la pelota, pero ya no sé dónde la dejé.",
+       "en": "¡Hola, hola! Soy Tito y estaba jugando a la pelota, pero ya no sé dónde la dejé."
+      },
+      {
+       "quien": "tito",
+       "es": "Creo que la guardé dentro de la caja, de modo que búscala por este camino, ¿sí?",
+       "en": "Creo que la guardé dentro de la caja, de modo que búscala por este camino, ¿sí?"
+      }
+     ]
+    },
+    "tito-otra": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "¡Uy, esa no, pues ahí la pelota no está dentro! Mira otra vez, sin afán.",
+       "en": "¡Uy, esa no, pues ahí la pelota no está dentro! Mira otra vez, sin afán."
+      }
+     ]
+    },
+    "tito-gracias": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "¡Ahí estaba, dentro de la caja! ¡Gracias, amigo!",
+       "en": "¡Ahí estaba, dentro de la caja! ¡Gracias, amigo!"
+      },
+      {
+       "quien": "tito",
+       "es": "La guardé en tu álbum, bien adentro.",
+       "en": "La guardé en tu álbum, bien adentro."
+      }
+     ]
+    },
+    "tito-listo": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "Dentro, fuera, dentro, fuera... ¡qué divertido!",
+       "en": "Dentro, fuera, dentro, fuera... ¡qué divertido!"
+      }
+     ]
+    },
+    "abu-pide": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "Buenas, amigo; soy Abu y llevo cien años ordenando mis piedras por colores...",
+       "en": "Buenas, amigo; soy Abu y llevo cien años ordenando mis piedras por colores..."
+      },
+      {
+       "quien": "abu",
+       "es": "...y hoy se me perdió el color rojo, el cual está más adelante, así que búscalo con calma.",
+       "en": "...y hoy se me perdió el color rojo, el cual está más adelante, así que búscalo con calma."
+      }
+     ]
+    },
+    "abu-otra": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "Mmm, ese es otro color, pero los sabios también se equivocan, de modo que busca el rojo con calma.",
+       "en": "Mmm, ese es otro color, pero los sabios también se equivocan, de modo que busca el rojo con calma."
+      }
+     ]
+    },
+    "abu-gracias": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "¡Rojo! Ya puedo poner juntas todas mis piedras rojas.",
+       "en": "¡Rojo! Ya puedo poner juntas todas mis piedras rojas."
+      },
+      {
+       "quien": "abu",
+       "es": "Guárdalo en tu álbum, porque un color nunca sobra.",
+       "en": "Guárdalo en tu álbum, porque un color nunca sobra."
+      }
+     ]
+    },
+    "abu-listo": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "Las rojas con las rojas, las azules con las azules... ¿me ayudas a separarlas?",
+       "en": "Las rojas con las rojas, las azules con las azules... ¿me ayudas a separarlas?"
+      }
+     ]
+    },
+    "pua-pide": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "¡Hola! Soy Púa y tenía dos manzanas, una grande y una pequeña...",
+       "en": "¡Hola! Soy Púa y tenía dos manzanas, una grande y una pequeña..."
+      },
+      {
+       "quien": "pua",
+       "es": "...y se me rodó la grande por este camino, ¿me la traes?",
+       "en": "...y se me rodó la grande por este camino, ¿me la traes?"
+      }
+     ]
+    },
+    "pua-otra": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "Esa no es la grande, ¡pero tranquilo! Mira bien cuál es más grande.",
+       "en": "Esa no es la grande, ¡pero tranquilo! Mira bien cuál es más grande."
+      }
+     ]
+    },
+    "pua-gracias": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "¡La grande! Ahora tengo las dos otra vez.",
+       "en": "¡La grande! Ahora tengo las dos otra vez."
+      },
+      {
+       "quien": "pua",
+       "es": "La guardé en tu álbum, ¡así que gracias!",
+       "en": "La guardé en tu álbum, ¡así que gracias!"
+      }
+     ]
+    },
+    "pua-listo": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "Una grande y una pequeña... ¿cuál te comerías tú?",
+       "en": "Una grande y una pequeña... ¿cuál te comerías tú?"
+      }
+     ]
+    },
+    "nuez-pide": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "¡Hola! Soy Nuez y dibujé tres estrellas para regalarles a mis amigos...",
+       "en": "¡Hola! Soy Nuez y dibujé tres estrellas para regalarles a mis amigos..."
+      },
+      {
+       "quien": "nuez",
+       "es": "...y se me cayó el dibujo de las tres estrellas, que está más adelante, ¿me ayudas a encontrarlo?",
+       "en": "...y se me cayó el dibujo de las tres estrellas, que está más adelante, ¿me ayudas a encontrarlo?"
+      }
+     ]
+    },
+    "nuez-otra": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "Mmm, ahí no hay tres, ¡pero no pasa nada! Mira cuántas hay de un vistazo.",
+       "en": "Mmm, ahí no hay tres, ¡pero no pasa nada! Mira cuántas hay de un vistazo."
+      }
+     ]
+    },
+    "nuez-gracias": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "¡Tres! Una, dos, tres: ¡una estrella para cada amigo!",
+       "en": "¡Tres! Una, dos, tres: ¡una estrella para cada amigo!"
+      },
+      {
+       "quien": "nuez",
+       "es": "Lo guardé en tu álbum, ¡así que gracias por compartir!",
+       "en": "Lo guardé en tu álbum, ¡así que gracias por compartir!"
+      }
+     ]
+    },
+    "nuez-listo": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "Uno, dos, tres... ¿cuentas conmigo?",
+       "en": "Uno, dos, tres... ¿cuentas conmigo?"
+      }
+     ]
+    },
+    "goma": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¿Te equivocaste? ¡No pasa nada! Soy un borrador: borrar no es perder, es mejorar.",
+       "en": "¿Te equivocaste? ¡No pasa nada! Soy un borrador: borrar no es perder, es mejorar."
+      },
+      {
+       "quien": "goma",
+       "es": "Equivocarse es parte de aprender: dilo conmigo.",
+       "en": "Equivocarse es parte de aprender: dilo conmigo.",
+       "opciones": [
+        {
+         "es": "¡Yo puedo!",
+         "en": "¡Yo puedo!"
+        },
+        {
+         "es": "¡Lo intento otra vez!",
+         "en": "¡Lo intento otra vez!"
+        }
+       ]
+      },
+      {
+       "quien": "goma",
+       "es": "¡Así se dice! Sigue explorando.",
+       "en": "¡Así se dice! Sigue explorando."
+      }
+     ]
+    },
+    "cuadrito": {
+     "lineas": [
+      {
+       "quien": "cuadrito",
+       "es": "¡Hola! ¡Qué bueno verte! Mira cuántas cosas hay para contar en esta página.",
+       "en": "¡Hola! ¡Qué bueno verte! Mira cuántas cosas hay para contar en esta página."
+      },
+      {
+       "quien": "goma",
+       "es": "Hay misiones por dibujar y vecinos que necesitan ayuda.",
+       "en": "Hay misiones por dibujar y vecinos que necesitan ayuda."
+      }
+     ],
+     "luego": "elegir"
+    },
+    "atajo": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!",
+       "en": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "periodo-2",
+   "nombre": "Cuadrito · Página 2",
+   "guia": "cuadrito",
+   "personajes": {
+    "cuadrito": {
+     "nombre": "Cuadrito",
+     "imagen": "personajes/cuadrito-saludar.webp",
+     "ancho": 96
+    },
+    "goma": {
+     "nombre": "Goma",
+     "imagen": "personajes/goma-saludar.webp",
+     "ancho": 96
+    }
+   },
+   "bienvenida": "¡Pasaste a la página dos! Este es el valle del río, donde hay garzas blancas, mangos y puentes de madera, así que vamos a contar y a cuidar el agua.",
+   "misiones": [
+    {
+     "id": "cuadrito-p2-valle",
+     "titulo": "Mangos del valle",
+     "plantilla": "plataformas",
+     "icono": "iconos/1f96d.svg",
+     "palabras": [
+      {
+       "es": "siete",
+       "icono": "iconos/0037_20e3.svg",
+       "frase": "Siete mangos.",
+       "aceptar": [
+        "7"
+       ],
+       "en": "siete"
+      },
+      {
+       "es": "ocho",
+       "icono": "iconos/0038_20e3.svg",
+       "frase": "Ocho mangos.",
+       "aceptar": [
+        "8"
+       ],
+       "en": "ocho"
+      },
+      {
+       "es": "nueve",
+       "icono": "iconos/0039_20e3.svg",
+       "frase": "Nueve mangos.",
+       "aceptar": [
+        "9"
+       ],
+       "en": "nueve"
+      },
+      {
+       "es": "diez",
+       "icono": "iconos/1f51f.svg",
+       "frase": "Diez mangos.",
+       "aceptar": [
+        "10"
+       ],
+       "en": "diez"
+      },
+      {
+       "es": "mango",
+       "icono": "iconos/1f96d.svg",
+       "frase": "El mango está maduro.",
+       "en": "mango"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Estamos en el valle del río, de modo que cuenta los mangos con cuidado porque cada puerta te pregunta.",
+       "en": "Estamos en el valle del río, de modo que cuenta los mangos con cuidado porque cada puerta te pregunta."
+      }
+     ],
+     "familia": {
+      "tema": "contar hasta 10 uno a uno",
+      "idea": "Al subir escalones o guardar frutas, cuenten juntos hasta 10 tocando cada cosa una sola vez; al final pregunte «¿cuántas hay en total?», pues el último número que dice su hijo es la respuesta."
+     },
+     "plataformas": [
+      {
+       "dice": "Recoge siete mangos cuéntandolos uno por uno, y después sigue.",
+       "mapa": [
+        "......................",
+        "......o.o.....o.o.....",
+        "P.o.o.=.=...o.=.=..B.M",
+        "######################"
+       ],
+       "fruta": "iconos/1f96d.svg"
+      },
+      {
+       "dice": "Empuja la caja al agua, pues más adelante hay dos puertas.",
+       "mapa": [
+        "......................",
+        "......................",
+        "P.C........G.....G...M",
+        "######~~##############"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántas vacas hay en el potrero?",
+         "ver": {
+          "imagen": "iconos/1f404.svg",
+          "cantidad": 7
+         },
+         "opciones": [
+          {
+           "texto": "6"
+          },
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "9"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Siete vacas!"
+        },
+        {
+         "dice": "¿Cuántas garzas hay en el río?",
+         "ver": {
+          "imagen": "iconos/garza.svg",
+          "cantidad": 9
+         },
+         "opciones": [
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "10"
+          },
+          {
+           "texto": "9"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Nueve garzas!"
+        }
+       ]
+      },
+      {
+       "dice": "Mueve la palanca para armar el puente y luego usa la caja.",
+       "mapa": [
+        "........................",
+        "........................",
+        "P.L.......C........G...M",
+        "#####XXX######~~########"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántos mangos hay en la rama?",
+         "ver": {
+          "imagen": "iconos/1f96d.svg",
+          "cantidad": 10
+         },
+         "opciones": [
+          {
+           "texto": "9"
+          },
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "10"
+          },
+          {
+           "texto": "7"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Diez mangos!"
+        }
+       ]
+      },
+      {
+       "dice": "Pisa uno, dos y tres para que se abra el muro, y luego usa la puerta y la caja para subir.",
+       "mapa": [
+        "........................",
+        "......................M.",
+        "..........N........#####",
+        "P.........N..G..C..#####",
+        "###3#1#2################"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántos plátanos hay?",
+         "ver": {
+          "imagen": "iconos/1f34c.svg",
+          "cantidad": 8
+         },
+         "opciones": [
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "9"
+          },
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "10"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Ocho plátanos!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-p2-valle-2",
+     "titulo": "Las garzas del río",
+     "plantilla": "contar-toca",
+     "icono": "iconos/garza.svg",
+     "palabras": [
+      {
+       "es": "cuatro",
+       "icono": "iconos/0034_20e3.svg",
+       "frase": "Cuatro mangos.",
+       "aceptar": [
+        "4"
+       ],
+       "en": "cuatro"
+      },
+      {
+       "es": "cinco",
+       "icono": "iconos/0035_20e3.svg",
+       "frase": "Cinco mangos.",
+       "aceptar": [
+        "5"
+       ],
+       "en": "cinco"
+      },
+      {
+       "es": "seis",
+       "icono": "iconos/0036_20e3.svg",
+       "frase": "Seis mangos.",
+       "aceptar": [
+        "6"
+       ],
+       "en": "seis"
+      },
+      {
+       "es": "garza",
+       "icono": "iconos/garza.svg",
+       "frase": "La garza blanca vuela sobre el río.",
+       "en": "garza"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Toca justo los que te pido, sin tocar ni uno más.",
+       "en": "Toca justo los que te pido, sin tocar ni uno más."
+      }
+     ],
+     "familia": {
+      "tema": "contar hasta 10 uno a uno",
+      "idea": "Al subir escalones o guardar frutas, cuenten juntos hasta 10 tocando cada cosa una sola vez; al final pregunte «¿cuántas hay en total?», pues el último número que dice su hijo es la respuesta."
+     },
+     "requiere": "cuadrito-p2-valle",
+     "contar": {
+      "numeros": [
+       "uno",
+       "dos",
+       "tres",
+       "cuatro",
+       "cinco",
+       "seis",
+       "siete",
+       "ocho",
+       "nueve",
+       "diez"
+      ],
+      "rondas": [
+       {
+        "objeto": "iconos/garza.svg",
+        "cantidad": 4,
+        "total": 7,
+        "dice": "Toca cuatro garzas"
+       },
+       {
+        "objeto": "iconos/botella.svg",
+        "cantidad": 5,
+        "total": 8,
+        "dice": "Toca cinco botellas"
+       },
+       {
+        "objeto": "iconos/1f96d.svg",
+        "cantidad": 6,
+        "total": 9,
+        "dice": "Toca seis mangos"
+       },
+       {
+        "objeto": "iconos/1f41f.svg",
+        "cantidad": 7,
+        "total": 10,
+        "dice": "Toca siete peces"
+       },
+       {
+        "objeto": "iconos/garza.svg",
+        "cantidad": 8,
+        "total": 11,
+        "dice": "Toca ocho garzas"
+       },
+       {
+        "objeto": "iconos/1f404.svg",
+        "cantidad": 6,
+        "total": 10,
+        "dice": "Toca seis vacas"
+       },
+       {
+        "objeto": "iconos/botella.svg",
+        "cantidad": 9,
+        "total": 12,
+        "dice": "Toca nueve botellas"
+       },
+       {
+        "objeto": "iconos/1f96d.svg",
+        "cantidad": 10,
+        "total": 12,
+        "dice": "Toca diez mangos"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cuadrito-p2-numeros",
+     "titulo": "Placas del puente",
+     "plantilla": "plataformas",
+     "icono": "iconos/0039_20e3.svg",
+     "palabras": [
+      {
+       "es": "uno",
+       "icono": "iconos/uno.svg",
+       "frase": "Una estrella.",
+       "aceptar": [
+        "1",
+        "una"
+       ],
+       "en": "uno"
+      },
+      {
+       "es": "cinco",
+       "icono": "iconos/0035_20e3.svg",
+       "frase": "Cinco mangos.",
+       "aceptar": [
+        "5"
+       ],
+       "en": "cinco"
+      },
+      {
+       "es": "nueve",
+       "icono": "iconos/0039_20e3.svg",
+       "frase": "Nueve mangos.",
+       "aceptar": [
+        "9"
+       ],
+       "en": "nueve"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "El puente de madera tiene números, así que pisa en orden.",
+       "en": "El puente de madera tiene números, así que pisa en orden."
+      }
+     ],
+     "familia": {
+      "tema": "los números del 1 al 10 y el grupo de diez",
+      "idea": "Cuenten los diez dedos de las manos y pida: «muéstrame cinco, ahora siete»; luego pregunte cuántos años tiene y que lo muestre con los dedos, para que así el número viva en su cuerpo."
+     },
+     "plataformas": [
+      {
+       "dice": "Las placas están revueltas, por eso písalas en orden, del uno al cinco.",
+       "mapa": [
+        "........................",
+        ".............N..........",
+        "P............N...G....M.",
+        "##3#1#5#2#4#############"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántas botellas hay?",
+         "ver": {
+          "imagen": "iconos/botella.svg",
+          "cantidad": 6
+         },
+         "opciones": [
+          {
+           "texto": "5"
+          },
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "6"
+          },
+          {
+           "texto": "8"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Seis botellas!"
+        }
+       ]
+      },
+      {
+       "dice": "Ahora son siete placas, así que písalas en orden.",
+       "mapa": [
+        "........................",
+        ".................N......",
+        "P................N..G..M",
+        "##4#1#6#3#7#2#5#########"
+       ],
+       "retos": [
+        {
+         "dice": "Uno, dos, tres, cuatro, cinco, seis, siete... ¿qué número sigue?",
+         "opciones": [
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "9"
+          },
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "10"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Ocho!"
+        }
+       ]
+      },
+      {
+       "dice": "Son nueve placas, de modo que empieza por el uno y sigue hasta el nueve.",
+       "mapa": [
+        "........................",
+        "....................N...",
+        "P...................N..M",
+        "#6#2#9#4#1#8#3#7#5######"
+       ]
+      },
+      {
+       "dice": "Usa todo lo que aprendiste: palanca, placas, caja y puerta.",
+       "mapa": [
+        "........................",
+        ".............N..........",
+        "PL...........N.C.....G.M",
+        "###XXX#2#3#1######~~####"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántos mangos hay?",
+         "ver": {
+          "imagen": "iconos/1f96d.svg",
+          "cantidad": 10
+         },
+         "opciones": [
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "9"
+          },
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "10"
+          }
+         ],
+         "correcta": 3,
+         "bien": "¡Diez mangos!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-p2-numeros-2",
+     "titulo": "Del uno al diez",
+     "plantilla": "ordenar",
+     "icono": "iconos/1f51f.svg",
+     "palabras": [
+      {
+       "es": "uno",
+       "icono": "iconos/uno.svg",
+       "frase": "Una estrella.",
+       "aceptar": [
+        "1",
+        "una"
+       ],
+       "en": "uno"
+      },
+      {
+       "es": "cinco",
+       "icono": "iconos/0035_20e3.svg",
+       "frase": "Cinco mangos.",
+       "aceptar": [
+        "5"
+       ],
+       "en": "cinco"
+      },
+      {
+       "es": "diez",
+       "icono": "iconos/1f51f.svg",
+       "frase": "Diez mangos.",
+       "aceptar": [
+        "10"
+       ],
+       "en": "diez"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Pon los números en fila, de menos a más.",
+       "en": "Pon los números en fila, de menos a más."
+      }
+     ],
+     "familia": {
+      "tema": "los números del 1 al 10 y el grupo de diez",
+      "idea": "Cuenten los diez dedos de las manos y pida: «muéstrame cinco, ahora siete»; luego pregunte cuántos años tiene y que lo muestre con los dedos, para que así el número viva en su cuerpo."
+     },
+     "requiere": "cuadrito-p2-numeros",
+     "ordenar": [
+      {
+       "pide": "Ordena del uno al cinco.",
+       "tarjetas": [
+        {
+         "dice": "uno",
+         "texto": "1"
+        },
+        {
+         "dice": "dos",
+         "texto": "2"
+        },
+        {
+         "dice": "tres",
+         "texto": "3"
+        },
+        {
+         "dice": "cuatro",
+         "texto": "4"
+        },
+        {
+         "dice": "cinco",
+         "texto": "5"
+        }
+       ]
+      },
+      {
+       "pide": "Ordena del seis al diez.",
+       "tarjetas": [
+        {
+         "dice": "seis",
+         "texto": "6"
+        },
+        {
+         "dice": "siete",
+         "texto": "7"
+        },
+        {
+         "dice": "ocho",
+         "texto": "8"
+        },
+        {
+         "dice": "nueve",
+         "texto": "9"
+        },
+        {
+         "dice": "diez",
+         "texto": "10"
+        }
+       ]
+      },
+      {
+       "pide": "Ordena de menos a más mientras cuentas los puntos.",
+       "tarjetas": [
+        {
+         "dice": "tres",
+         "icono": "iconos/tres.svg"
+        },
+        {
+         "dice": "cinco",
+         "icono": "iconos/puntos5.svg"
+        },
+        {
+         "dice": "seis",
+         "icono": "iconos/puntos6.svg"
+        },
+        {
+         "dice": "ocho",
+         "icono": "iconos/puntos8.svg"
+        }
+       ]
+      },
+      {
+       "pide": "Ordena del uno al siete.",
+       "tarjetas": [
+        {
+         "dice": "uno",
+         "texto": "1"
+        },
+        {
+         "dice": "dos",
+         "texto": "2"
+        },
+        {
+         "dice": "tres",
+         "texto": "3"
+        },
+        {
+         "dice": "cuatro",
+         "texto": "4"
+        },
+        {
+         "dice": "cinco",
+         "texto": "5"
+        },
+        {
+         "dice": "seis",
+         "texto": "6"
+        },
+        {
+         "dice": "siete",
+         "texto": "7"
+        }
+       ]
+      },
+      {
+       "pide": "Ordena observando el número y los puntos.",
+       "tarjetas": [
+        {
+         "dice": "cuatro",
+         "texto": "4",
+         "icono": "iconos/puntos4.svg"
+        },
+        {
+         "dice": "siete",
+         "texto": "7",
+         "icono": "iconos/puntos7.svg"
+        },
+        {
+         "dice": "nueve",
+         "texto": "9",
+         "icono": "iconos/puntos9.svg"
+        },
+        {
+         "dice": "diez",
+         "texto": "10",
+         "icono": "iconos/puntos10.svg"
+        }
+       ]
+      },
+      {
+       "pide": "Ordena del uno al diez, ¡que tú puedes!",
+       "tarjetas": [
+        {
+         "dice": "uno",
+         "texto": "1"
+        },
+        {
+         "dice": "dos",
+         "texto": "2"
+        },
+        {
+         "dice": "tres",
+         "texto": "3"
+        },
+        {
+         "dice": "cuatro",
+         "texto": "4"
+        },
+        {
+         "dice": "cinco",
+         "texto": "5"
+        },
+        {
+         "dice": "seis",
+         "texto": "6"
+        },
+        {
+         "dice": "siete",
+         "texto": "7"
+        },
+        {
+         "dice": "ocho",
+         "texto": "8"
+        },
+        {
+         "dice": "nueve",
+         "texto": "9"
+        },
+        {
+         "dice": "diez",
+         "texto": "10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cuadrito-p2-numeros-3",
+     "titulo": "Un grupo de diez",
+     "plantilla": "contar-toca",
+     "icono": "iconos/puntos10.svg",
+     "palabras": [
+      {
+       "es": "ocho",
+       "icono": "iconos/0038_20e3.svg",
+       "frase": "Ocho mangos.",
+       "aceptar": [
+        "8"
+       ],
+       "en": "ocho"
+      },
+      {
+       "es": "nueve",
+       "icono": "iconos/0039_20e3.svg",
+       "frase": "Nueve mangos.",
+       "aceptar": [
+        "9"
+       ],
+       "en": "nueve"
+      },
+      {
+       "es": "diez",
+       "icono": "iconos/1f51f.svg",
+       "frase": "Diez mangos.",
+       "aceptar": [
+        "10"
+       ],
+       "en": "diez"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Diez es un grupo grande, así que vamos a juntar diez.",
+       "en": "Diez es un grupo grande, así que vamos a juntar diez."
+      }
+     ],
+     "familia": {
+      "tema": "los números del 1 al 10 y el grupo de diez",
+      "idea": "Cuenten los diez dedos de las manos y pida: «muéstrame cinco, ahora siete»; luego pregunte cuántos años tiene y que lo muestre con los dedos, para que así el número viva en su cuerpo."
+     },
+     "requiere": "cuadrito-p2-numeros-2",
+     "contar": {
+      "numeros": [
+       "uno",
+       "dos",
+       "tres",
+       "cuatro",
+       "cinco",
+       "seis",
+       "siete",
+       "ocho",
+       "nueve",
+       "diez"
+      ],
+      "rondas": [
+       {
+        "objeto": "iconos/1f56f.svg",
+        "cantidad": 5,
+        "total": 9,
+        "dice": "Toca cinco velitas, que son los años que tienes"
+       },
+       {
+        "objeto": "iconos/1f446.svg",
+        "cantidad": 10,
+        "total": 12,
+        "dice": "Toca diez dedos, porque son dos manos de cinco."
+       },
+       {
+        "objeto": "iconos/garza.svg",
+        "cantidad": 8,
+        "total": 11,
+        "dice": "Toca ocho garzas"
+       },
+       {
+        "objeto": "iconos/1f96d.svg",
+        "cantidad": 10,
+        "total": 12,
+        "dice": "Toca diez mangos para formar un grupo de diez."
+       },
+       {
+        "objeto": "iconos/1f41f.svg",
+        "cantidad": 9,
+        "total": 12,
+        "dice": "Toca nueve peces"
+       },
+       {
+        "objeto": "iconos/botella.svg",
+        "cantidad": 10,
+        "total": 12,
+        "dice": "Toca diez botellas y arma otro grupo de diez."
+       }
+      ]
+     }
+    },
+    {
+     "id": "cuadrito-p2-formas",
+     "titulo": "Formas del valle",
+     "plantilla": "plataformas",
+     "icono": "iconos/circulo.svg",
+     "palabras": [
+      {
+       "es": "círculo",
+       "icono": "iconos/circulo.svg",
+       "aceptar": [
+        "circulo"
+       ],
+       "en": "círculo"
+      },
+      {
+       "es": "cuadrado",
+       "icono": "iconos/cuadrado.svg",
+       "en": "cuadrado"
+      },
+      {
+       "es": "triángulo",
+       "icono": "iconos/triangulo.svg",
+       "aceptar": [
+        "triangulo"
+       ],
+       "en": "triángulo"
+      },
+      {
+       "es": "rectángulo",
+       "icono": "iconos/rectangulo.svg",
+       "aceptar": [
+        "rectangulo"
+       ],
+       "en": "rectángulo"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "En el valle hay formas por todas partes, así que cada puerta te pide una.",
+       "en": "En el valle hay formas por todas partes, así que cada puerta te pide una."
+      }
+     ],
+     "familia": {
+      "tema": "formas: círculo, cuadrado, triángulo y rectángulo; rueda y caja",
+      "idea": "Salgan a buscar formas como la ventana, la puerta o la rueda de la bici y después pregunte qué rueda y qué se queda quieto, probando con una pelota y una caja."
+     },
+     "plataformas": [
+      {
+       "dice": "Cada puerta te pide una forma, así que escucha bien.",
+       "mapa": [
+        "......................",
+        "......................",
+        "P....G....G....G.....M",
+        "######################"
+       ],
+       "retos": [
+        {
+         "dice": "Toca la forma redonda.",
+         "opciones": [
+          {
+           "imagen": "iconos/triangulo.svg"
+          },
+          {
+           "imagen": "iconos/cuadrado.svg"
+          },
+          {
+           "imagen": "iconos/circulo.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡El círculo es redondo!"
+        },
+        {
+         "dice": "Toca la forma que tiene tres puntas.",
+         "opciones": [
+          {
+           "imagen": "iconos/circulo.svg"
+          },
+          {
+           "imagen": "iconos/rectangulo.svg"
+          },
+          {
+           "imagen": "iconos/cuadrado.svg"
+          },
+          {
+           "imagen": "iconos/triangulo.svg"
+          }
+         ],
+         "correcta": 3,
+         "bien": "¡El triángulo!"
+        },
+        {
+         "dice": "Toca lo que tiene forma de círculo.",
+         "opciones": [
+          {
+           "imagen": "iconos/1fa9f.svg"
+          },
+          {
+           "imagen": "iconos/1f6aa.svg"
+          },
+          {
+           "imagen": "iconos/1f6de.svg"
+          },
+          {
+           "imagen": "iconos/1f355.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡La rueda es un círculo!"
+        }
+       ]
+      },
+      {
+       "dice": "Enciende el puente y, después, dos puertas.",
+       "mapa": [
+        "......................",
+        "......................",
+        "P.L.......G....G.....M",
+        "####XXX###############"
+       ],
+       "retos": [
+        {
+         "dice": "¿Qué forma tiene la puerta de madera?",
+         "opciones": [
+          {
+           "imagen": "iconos/circulo.svg"
+          },
+          {
+           "imagen": "iconos/rectangulo.svg"
+          },
+          {
+           "imagen": "iconos/triangulo.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Un rectángulo!"
+        },
+        {
+         "dice": "¿Qué forma tiene la ventana?",
+         "opciones": [
+          {
+           "imagen": "iconos/circulo.svg"
+          },
+          {
+           "imagen": "iconos/cuadrado.svg"
+          },
+          {
+           "imagen": "iconos/triangulo.svg"
+          },
+          {
+           "imagen": "iconos/rectangulo.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Un cuadrado!"
+        }
+       ]
+      },
+      {
+       "dice": "Vamos a armar figuras con piezas para que luego subas con la caja.",
+       "mapa": [
+        "......................",
+        "....................M.",
+        "................######",
+        "P...G..G..C.....######",
+        "######################"
+       ],
+       "retos": [
+        {
+         "dice": "Para armar la casita necesito un cuadrado y un triángulo, así que toca las piezas.",
+         "opciones": [
+          {
+           "imagen": "iconos/piezas-circulos.svg"
+          },
+          {
+           "imagen": "iconos/piezas-triangulos.svg"
+          },
+          {
+           "imagen": "iconos/piezas-cuadrado-triangulo.svg"
+          },
+          {
+           "imagen": "iconos/piezas-rectangulos.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Cuadrado y triángulo! Sale una casita."
+        },
+        {
+         "dice": "¿Cuántos cuadrados hay?",
+         "ver": {
+          "imagen": "iconos/cuadrado.svg",
+          "cantidad": 6
+         },
+         "opciones": [
+          {
+           "texto": "5"
+          },
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "6"
+          },
+          {
+           "texto": "8"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Seis cuadrados!"
+        }
+       ]
+      },
+      {
+       "dice": "Empuja la caja al agua para cruzar dos puertas más.",
+       "mapa": [
+        "........................",
+        "........................",
+        "P..C.........G....G....M",
+        "########~~##############"
+       ],
+       "retos": [
+        {
+         "dice": "Toca lo que tiene cuatro lados iguales.",
+         "opciones": [
+          {
+           "imagen": "iconos/triangulo.svg"
+          },
+          {
+           "imagen": "iconos/rectangulo.svg"
+          },
+          {
+           "imagen": "iconos/cuadrado.svg"
+          },
+          {
+           "imagen": "iconos/circulo.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡El cuadrado!"
+        },
+        {
+         "dice": "Toca el rectángulo.",
+         "opciones": [
+          {
+           "imagen": "iconos/cuadrado.svg"
+          },
+          {
+           "imagen": "iconos/rectangulo.svg"
+          },
+          {
+           "imagen": "iconos/triangulo.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡El rectángulo!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-p2-formas-2",
+     "titulo": "Rueda y caja",
+     "plantilla": "plataformas",
+     "icono": "iconos/1f6de.svg",
+     "palabras": [
+      {
+       "es": "rueda",
+       "icono": "iconos/1f6de.svg",
+       "frase": "La rueda rueda.",
+       "en": "rueda"
+      },
+      {
+       "es": "caja",
+       "icono": "iconos/1f4e6.svg",
+       "frase": "La caja no rueda.",
+       "en": "caja"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Unas cosas ruedan y otras no, pero las puertas lo saben.",
+       "en": "Unas cosas ruedan y otras no, pero las puertas lo saben."
+      }
+     ],
+     "familia": {
+      "tema": "formas: círculo, cuadrado, triángulo y rectángulo; rueda y caja",
+      "idea": "Salgan a buscar formas como la ventana, la puerta o la rueda de la bici y después pregunte qué rueda y qué se queda quieto, probando con una pelota y una caja."
+     },
+     "requiere": "cuadrito-p2-formas",
+     "plataformas": [
+      {
+       "dice": "¿Qué rueda y qué se queda quieto? Escucha.",
+       "mapa": [
+        "......................",
+        "......................",
+        "P.....G......G.......M",
+        "######################"
+       ],
+       "retos": [
+        {
+         "dice": "Toca lo que rueda.",
+         "opciones": [
+          {
+           "imagen": "iconos/1f4e6.svg"
+          },
+          {
+           "imagen": "iconos/1f6de.svg"
+          },
+          {
+           "imagen": "iconos/1f9f1.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡La rueda rueda!"
+        },
+        {
+         "dice": "Toca lo que no rueda.",
+         "opciones": [
+          {
+           "imagen": "iconos/26bd.svg"
+          },
+          {
+           "imagen": "iconos/1f6de.svg"
+          },
+          {
+           "imagen": "iconos/1f4e6.svg"
+          },
+          {
+           "imagen": "iconos/1f3b2.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡La caja no rueda!"
+        }
+       ]
+      },
+      {
+       "dice": "Palanca, caja y dos puertas.",
+       "mapa": [
+        "........................",
+        "........................",
+        "P.L........G..C.....G..M",
+        "#####XXX#######~~#######"
+       ],
+       "retos": [
+        {
+         "dice": "Toca lo que rueda como una pelota.",
+         "opciones": [
+          {
+           "imagen": "iconos/1f4e6.svg"
+          },
+          {
+           "imagen": "iconos/1f9f1.svg"
+          },
+          {
+           "imagen": "iconos/26bd.svg"
+          },
+          {
+           "imagen": "iconos/1f3b2.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡La pelota rueda!"
+        },
+        {
+         "dice": "¿Qué lleva un carro para rodar?",
+         "opciones": [
+          {
+           "imagen": "iconos/1f4e6.svg"
+          },
+          {
+           "imagen": "iconos/1f6de.svg"
+          },
+          {
+           "imagen": "iconos/1f9f1.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Las ruedas!"
+        }
+       ]
+      },
+      {
+       "dice": "Sube con la caja, la cual no rueda pero ayuda.",
+       "mapa": [
+        "......................",
+        "....................M.",
+        "...............#######",
+        "P...G....C.....#######",
+        "######################"
+       ],
+       "retos": [
+        {
+         "dice": "Toca la cosa que se apila bien.",
+         "opciones": [
+          {
+           "imagen": "iconos/26bd.svg"
+          },
+          {
+           "imagen": "iconos/1f6de.svg"
+          },
+          {
+           "imagen": "iconos/1f4e6.svg"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡La caja se apila!"
+        }
+       ]
+      },
+      {
+       "dice": "Pisa uno, dos, tres y cuatro para luego pasar por dos puertas.",
+       "mapa": [
+        "........................",
+        "...........N............",
+        "P..........N..G....G...M",
+        "##2#4#1#3###############"
+       ],
+       "retos": [
+        {
+         "dice": "Toca lo que rueda.",
+         "opciones": [
+          {
+           "imagen": "iconos/1f9f1.svg"
+          },
+          {
+           "imagen": "iconos/1f4e6.svg"
+          },
+          {
+           "imagen": "iconos/1f3b2.svg"
+          },
+          {
+           "imagen": "iconos/1f6de.svg"
+          }
+         ],
+         "correcta": 3,
+         "bien": "¡La rueda!"
+        },
+        {
+         "dice": "¿Cuántas ruedas hay?",
+         "ver": {
+          "imagen": "iconos/1f6de.svg",
+          "cantidad": 8
+         },
+         "opciones": [
+          {
+           "texto": "6"
+          },
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "9"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Ocho ruedas!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-p2-cuidado",
+     "titulo": "Cuidamos el río",
+     "plantilla": "plataformas",
+     "icono": "iconos/botella.svg",
+     "palabras": [
+      {
+       "es": "botella",
+       "icono": "iconos/botella.svg",
+       "frase": "La botella vacía va a la caneca.",
+       "en": "botella"
+      },
+      {
+       "es": "caneca",
+       "icono": "iconos/267b.svg",
+       "frase": "La caneca de reciclaje.",
+       "aceptar": [
+        "caneca de reciclaje"
+       ],
+       "en": "caneca"
+      },
+      {
+       "es": "río",
+       "icono": "iconos/1f30a.svg",
+       "frase": "El río es de todos.",
+       "aceptar": [
+        "rio"
+       ],
+       "en": "río"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "El río es de todos, así que recoge las botellas y llévalas a reciclar.",
+       "en": "El río es de todos, así que recoge las botellas y llévalas a reciclar."
+      }
+     ],
+     "familia": {
+      "tema": "cuidar el río: reciclar, no botar basura y sembrar",
+      "idea": "Junten botellas limpias y cuéntenlas antes de ponerlas en la caneca de reciclaje; además, siembren una semilla en una matera y rieguen con cuidado porque el agua es de todos."
+     },
+     "plataformas": [
+      {
+       "dice": "Hay botellas en la orilla, así que recógelas y cuéntalas para reciclar.",
+       "mapa": [
+        "......................",
+        "......................",
+        "P..o.o..o.o..o....B..M",
+        "######################"
+       ],
+       "fruta": "iconos/botella.svg"
+      },
+      {
+       "dice": "Más botellas y el agua, de modo que debes usar la caja y contar ocho.",
+       "mapa": [
+        "........................",
+        "................o..o....",
+        "P..o.o.C........=.o.o.BM",
+        "############~~##########"
+       ],
+       "fruta": "iconos/botella.svg"
+      },
+      {
+       "dice": "El río es de todos, por eso contesta con cuidado.",
+       "mapa": [
+        "........................",
+        "........................",
+        "P....G.....G.....G.....M",
+        "########################"
+       ],
+       "retos": [
+        {
+         "dice": "Hay una botella vacía, ¿dónde la ponemos?",
+         "opciones": [
+          {
+           "imagen": "iconos/1f30a.svg"
+          },
+          {
+           "imagen": "iconos/267b.svg"
+          },
+          {
+           "imagen": "iconos/1f333.svg"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡En la caneca de reciclaje!"
+        },
+        {
+         "dice": "Cuidemos el agua, ¿cuántas gotas hay?",
+         "ver": {
+          "imagen": "iconos/1f4a7.svg",
+          "cantidad": 6
+         },
+         "opciones": [
+          {
+           "texto": "7"
+          },
+          {
+           "texto": "5"
+          },
+          {
+           "texto": "6"
+          },
+          {
+           "texto": "8"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Seis gotas!"
+        },
+        {
+         "dice": "¿Cuántas botellas vamos a reciclar?",
+         "ver": {
+          "imagen": "iconos/botella.svg",
+          "cantidad": 10
+         },
+         "opciones": [
+          {
+           "texto": "9"
+          },
+          {
+           "texto": "10"
+          },
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "7"
+          }
+         ],
+         "correcta": 1,
+         "bien": "¡Diez botellas!"
+        }
+       ]
+      },
+      {
+       "dice": "Vamos a sembrar, así que pisa uno, dos y tres antes de pasar por el puente y la caja.",
+       "mapa": [
+        "........................",
+        "..............N.........",
+        "PL............N.C.....GM",
+        "###XXX##3#1#2######~~###"
+       ],
+       "retos": [
+        {
+         "dice": "¿Cuántos árboles sembramos?",
+         "ver": {
+          "imagen": "iconos/1f333.svg",
+          "cantidad": 9
+         },
+         "opciones": [
+          {
+           "texto": "8"
+          },
+          {
+           "texto": "10"
+          },
+          {
+           "texto": "9"
+          },
+          {
+           "texto": "7"
+          }
+         ],
+         "correcta": 2,
+         "bien": "¡Nueve árboles!"
+        }
+       ]
+      }
+     ],
+     "numeros": [
+      "uno",
+      "dos",
+      "tres",
+      "cuatro",
+      "cinco",
+      "seis",
+      "siete",
+      "ocho",
+      "nueve",
+      "diez"
+     ]
+    },
+    {
+     "id": "cuadrito-p2-cuidado-2",
+     "titulo": "Sembramos árboles",
+     "plantilla": "contar-toca",
+     "icono": "iconos/1f333.svg",
+     "palabras": [
+      {
+       "es": "árbol",
+       "icono": "iconos/1f333.svg",
+       "frase": "Sembramos un árbol.",
+       "aceptar": [
+        "arbol"
+       ],
+       "en": "árbol"
+      },
+      {
+       "es": "cinco",
+       "icono": "iconos/0035_20e3.svg",
+       "frase": "Cinco mangos.",
+       "aceptar": [
+        "5"
+       ],
+       "en": "cinco"
+      },
+      {
+       "es": "diez",
+       "icono": "iconos/1f51f.svg",
+       "frase": "Diez mangos.",
+       "aceptar": [
+        "10"
+       ],
+       "en": "diez"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "cuadrito",
+       "es": "Los árboles cuidan el río, por eso toca los que te pido.",
+       "en": "Los árboles cuidan el río, por eso toca los que te pido."
+      }
+     ],
+     "familia": {
+      "tema": "cuidar el río: reciclar, no botar basura y sembrar",
+      "idea": "Junten botellas limpias y cuéntenlas antes de ponerlas en la caneca de reciclaje; además, siembren una semilla en una matera y rieguen con cuidado porque el agua es de todos."
+     },
+     "requiere": "cuadrito-p2-cuidado",
+     "contar": {
+      "numeros": [
+       "uno",
+       "dos",
+       "tres",
+       "cuatro",
+       "cinco",
+       "seis",
+       "siete",
+       "ocho",
+       "nueve",
+       "diez"
+      ],
+      "rondas": [
+       {
+        "objeto": "iconos/1f333.svg",
+        "cantidad": 5,
+        "total": 9,
+        "dice": "Toca cinco árboles porque vamos a sembrar."
+       },
+       {
+        "objeto": "iconos/1f331.svg",
+        "cantidad": 6,
+        "total": 10,
+        "dice": "Toca seis plantitas"
+       },
+       {
+        "objeto": "iconos/1f4a7.svg",
+        "cantidad": 7,
+        "total": 11,
+        "dice": "Toca siete gotas para que cuidemos el agua."
+       },
+       {
+        "objeto": "iconos/garza.svg",
+        "cantidad": 8,
+        "total": 12,
+        "dice": "Toca ocho garzas, ya que les gusta el río limpio."
+       },
+       {
+        "objeto": "iconos/botella.svg",
+        "cantidad": 9,
+        "total": 12,
+        "dice": "Toca nueve botellas para reciclar"
+       },
+       {
+        "objeto": "iconos/1f333.svg",
+        "cantidad": 10,
+        "total": 12,
+        "dice": "Toca diez árboles y forma un bosque."
+       }
+      ]
+     }
+    }
+   ],
+   "idiomaPorAvance": [
+    "es"
+   ],
+   "escenas": {},
+   "fondo": "fondos/periodo-2.webp"
+  }
+ ],
+ "idiomaHistoria": "es-US",
+ "heroes": [
+  {
+   "id": "tavi",
+   "nombre": "Coco",
+   "imagen": "personajes/heroe-1.webp",
+   "ancho": 76,
+   "saludo": {
+    "es": "¡Hola! Soy Coco.",
+    "en": "¡Hola! Soy Coco."
+   },
+   "anclas": {
+    "cabeza": {
+     "x": 0.5,
+     "y": 0.16,
+     "escala": 1
+    },
+    "cara": {
+     "x": 0.5,
+     "y": 0.47,
+     "escala": 0.95
+    },
+    "cuello": {
+     "x": 0.5,
+     "y": 0.88,
+     "escala": 0.85
+    },
+    "espalda": {
+     "x": 0.5,
+     "y": 0.6,
+     "escala": 1
+    }
+   },
+   "alto": 92
+  },
+  {
+   "id": "mika",
+   "nombre": "Nube",
+   "imagen": "personajes/heroe-2.webp",
+   "ancho": 96,
+   "saludo": {
+    "es": "¡Hola! Soy Nube.",
+    "en": "¡Hola! Soy Nube."
+   },
+   "anclas": {
+    "cabeza": {
+     "x": 0.58,
+     "y": 0.04,
+     "escala": 0.85
+    },
+    "cara": {
+     "x": 0.56,
+     "y": 0.36,
+     "escala": 0.85
+    },
+    "cuello": {
+     "x": 0.56,
+     "y": 0.84,
+     "escala": 0.8
+    },
+    "espalda": {
+     "x": 0.5,
+     "y": 0.58,
+     "escala": 1
+    }
+   },
+   "alto": 73
+  },
+  {
+   "id": "bruno",
+   "nombre": "Rulo",
+   "imagen": "personajes/heroe-3.webp",
+   "ancho": 64,
+   "saludo": {
+    "es": "¡Hola! Soy Rulo.",
+    "en": "¡Hola! Soy Rulo."
+   },
+   "anclas": {
+    "cabeza": {
+     "x": 0.52,
+     "y": 0.2,
+     "escala": 1
+    },
+    "cara": {
+     "x": 0.52,
+     "y": 0.46,
+     "escala": 0.95
+    },
+    "cuello": {
+     "x": 0.52,
+     "y": 0.74,
+     "escala": 0.9
+    },
+    "espalda": {
+     "x": 0.5,
+     "y": 0.6,
+     "escala": 1
+    }
+   },
+   "alto": 109
+  }
+ ],
+ "estelas": [
+  {
+   "id": "oro",
+   "estrellas": 0,
+   "colores": [
+    "#fff3a6",
+    "#ffd95a"
+   ]
+  },
+  {
+   "id": "menta",
+   "estrellas": 8,
+   "colores": [
+    "#b6fff0",
+    "#19c6b1"
+   ]
+  },
+  {
+   "id": "rosa",
+   "estrellas": 18,
+   "colores": [
+    "#ffd0e6",
+    "#ff5fa2"
+   ]
+  },
+  {
+   "id": "arcoiris",
+   "estrellas": 28,
+   "colores": [
+    "#ff5f6d",
+    "#ffc371",
+    "#fff36b",
+    "#6bffb0",
+    "#6bc5ff",
+    "#c58bff"
+   ]
+  }
+ ],
+ "ayudas": {
+  "memoria-tutorial": {
+   "es": "¡Iguales! Ahora tú.",
+   "en": "¡Iguales! Ahora tú."
+  },
+  "memoria-pista1": {
+   "es": "Escucha bien: cada dibujo tiene su nombre.",
+   "en": "Escucha bien: cada dibujo tiene su nombre."
+  },
+  "memoria-pista2": {
+   "es": "Mira, por aquí.",
+   "en": "Mira, por aquí."
+  },
+  "atrapa-inicio": {
+   "es": "Atrapa el dibujo que te digo.",
+   "en": "Atrapa el dibujo que te digo."
+  },
+  "vestidor-pronto": {
+   "es": "¡Pronto! Sigue llenando la página.",
+   "en": "¡Pronto! Sigue llenando la página."
+  },
+  "entrada-quien": {
+   "es": "¿Quién va a jugar?",
+   "en": "¿Quién va a jugar?"
+  },
+  "entrada-busca": {
+   "es": "Busca tu cara",
+   "en": "Busca tu cara"
+  },
+  "entrada-clave": {
+   "es": "Toca tus tres dibujos",
+   "en": "Toca tus tres dibujos"
+  },
+  "entrada-errado": {
+   "es": "Esas no son, pero prueba otra vez con calma",
+   "en": "Esas no son, pero prueba otra vez con calma"
+  },
+  "entrada-descanso": {
+   "es": "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto",
+   "en": "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto"
+  },
+  "entrada-ayuda": {
+   "es": "Goma necesita un descanso, por eso pídele ayuda a tu profe",
+   "en": "Goma necesita un descanso, por eso pídele ayuda a tu profe"
+  },
+  "entrada-hola": {
+   "es": "¡Hola! Vamos al cuaderno",
+   "en": "¡Hola! Vamos al cuaderno"
+  },
+  "entrada-unir": {
+   "es": "¿Este camino lo recorriste tú?",
+   "en": "¿Este camino lo recorriste tú?"
+  },
+  "entrada-contadas": {
+   "es": "Goma sumó tu avance",
+   "en": "Goma sumó tu avance"
+  },
+  "entrada-sin-red": {
+   "es": "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!",
+   "en": "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!"
+  },
+  "entrada-materia": {
+   "es": "¿Qué quieres aprender hoy?",
+   "en": "¿Qué quieres aprender hoy?"
+  },
+  "contar-otra-vez": {
+   "es": "Casi. Contemos otra vez, despacito.",
+   "en": "Casi. Contemos otra vez, despacito."
+  },
+  "plataformas-agua": {
+   "es": "¡Uy, al agua!, pero Goma te saca para que pruebes otra vez.",
+   "en": "¡Uy, al agua!, pero Goma te saca para que pruebes otra vez."
+  },
+  "plataformas-alto": {
+   "es": "Está muy alto para un salto, así que mira qué hay cerca que te ayude.",
+   "en": "Está muy alto para un salto, así que mira qué hay cerca que te ayude."
+  },
+  "plataformas-reto": {
+   "es": "Casi. Mira otra vez y cuenta despacito.",
+   "en": "Casi. Mira otra vez y cuenta despacito."
+  },
+  "plataformas-meta": {
+   "es": "¡Llegaste!",
+   "en": "¡Llegaste!"
+  },
+  "plataformas-cesta": {
+   "es": "La cesta sigue cerrada porque faltan frutas, ¡búscalas!",
+   "en": "La cesta sigue cerrada porque faltan frutas, ¡búscalas!"
+  },
+  "plataformas-placa-orden": {
+   "es": "Todavía no, así que busca el {n}.",
+   "en": "Todavía no, así que busca el {n}."
+  },
+  "plataformas-placas": {
+   "es": "¡Muy bien! Se abrió el camino.",
+   "en": "¡Muy bien! Se abrió el camino."
+  }
+ },
+ "imagenes": {
+  "portada": "personajes/cuadrito-saludar.webp",
+  "fiesta": "personajes/cuadrito-celebrar.webp"
+ },
+ "accesorios": [
+  {
+   "id": "bufanda",
+   "nombre": {
+    "es": "Bufanda de rayas",
+    "en": "Bufanda de rayas"
+   },
+   "ranura": "cuello",
+   "estrellas": 1,
+   "imagen": "accesorios/bufanda.webp",
+   "punto": [
+    0.5,
+    0.2
+   ],
+   "ancho": 0.6
+  },
+  {
+   "id": "gafas-estrella",
+   "nombre": {
+    "es": "Gafas de estrella",
+    "en": "Gafas de estrella"
+   },
+   "ranura": "cara",
+   "estrellas": 6,
+   "imagen": "accesorios/gafas-estrella.webp",
+   "punto": [
+    0.43,
+    0.5
+   ],
+   "ancho": 0.66
+  },
+  {
+   "id": "antena-luciernaga",
+   "nombre": {
+    "es": "Antena con luciérnaga",
+    "en": "Antena con luciérnaga"
+   },
+   "ranura": "cabeza",
+   "estrellas": 12,
+   "imagen": "accesorios/antena-luciernaga.webp",
+   "punto": [
+    0.37,
+    0.4
+   ],
+   "ancho": 1.05
+  },
+  {
+   "id": "capa-hojas",
+   "nombre": {
+    "es": "Capa de hojas",
+    "en": "Capa de hojas"
+   },
+   "ranura": "espalda",
+   "estrellas": 20,
+   "imagen": "accesorios/capa-hojas.webp",
+   "punto": [
+    0.5,
+    0.2
+   ],
+   "ancho": 1.1
+  },
+  {
+   "id": "corona-flores",
+   "nombre": {
+    "es": "Corona de flores",
+    "en": "Corona de flores"
+   },
+   "ranura": "cabeza",
+   "estrellas": 24,
+   "imagen": "accesorios/corona-flores.webp",
+   "punto": [
+    0.5,
+    0.5
+   ],
+   "ancho": 0.8
+  },
+  {
+   "id": "mochila-cohete",
+   "nombre": {
+    "es": "Mochila cohete",
+    "en": "Mochila cohete"
+   },
+   "ranura": "espalda",
+   "estrellas": 30,
+   "imagen": "accesorios/mochila-cohete.webp",
+   "punto": [
+    0.5,
+    0.45
+   ],
+   "ancho": 1.05
+  }
+ ],
+ "voz": {
+  "es": {
+   "...pero siempre llego tarde: ¡nunca sé si voy cerca o lejos!": "voz/es-38d2c499254c.mp3",
+   "...y hoy se me perdió el color rojo, el cual está más adelante, así que búscalo con calma.": "voz/es-cd35191f135a.mp3",
+   "...y se me cayó el dibujo de las tres estrellas, que está más adelante, ¿me ayudas a encontrarlo?": "voz/es-a0e3c31bfae5.mp3",
+   "...y se me rodó la grande por este camino, ¿me la traes?": "voz/es-6c7f5d5c2260.mp3",
+   "Arriba, abajo... arriba, abajo, ¿lo dices conmigo?": "voz/es-656571e170d1.mp3",
+   "Atrapa el dibujo que te digo.": "voz/es-cd58ed6162fe.mp3",
+   "Buenas, amigo; soy Abu y llevo cien años ordenando mis piedras por colores...": "voz/es-4c07cbfbabb9.mp3",
+   "Busca tu cara": "voz/es-e3a12969482e.mp3",
+   "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.": "voz/es-b3563b1624d4.mp3",
+   "Cada puerta te pregunta dónde están las cosas, ¡así que mira bien!": "voz/es-e2c9abcf1348.mp3",
+   "Cada puerta tiene una forma escondida, así que toca la que te digo.": "voz/es-cf72ffc73255.mp3",
+   "Casi. Contemos otra vez, despacito.": "voz/es-83738b8e006f.mp3",
+   "Casi. Mira otra vez y cuenta despacito.": "voz/es-56884ae99cde.mp3",
+   "Cinco mangos.": "voz/es-6b947ce83f51.mp3",
+   "Creo que la guardé dentro de la caja, de modo que búscala por este camino, ¿sí?": "voz/es-4df52f77d649.mp3",
+   "Cuando termines todas las misiones de esta página, Cuadrito la voltea y aparece la siguiente.": "voz/es-691cd945e48a.mp3",
+   "Cuatro mangos.": "voz/es-9ca154bafe3c.mp3",
+   "Dentro, fuera, dentro, fuera... ¡qué divertido!": "voz/es-c1e5a4bb9423.mp3",
+   "Diez es un grupo grande, así que vamos a juntar diez.": "voz/es-35b174b9039c.mp3",
+   "Diez mangos.": "voz/es-3c831815a024.mp3",
+   "Dos estrellas.": "voz/es-f87c22426143.mp3",
+   "Dos frutas diferentes.": "voz/es-0fa9b7db1fac.mp3",
+   "Dos frutas iguales.": "voz/es-a013f68c2c88.mp3",
+   "El gato está debajo de la silla.": "voz/es-f92bcee97a4e.mp3",
+   "El mango está maduro.": "voz/es-344db0a84a75.mp3",
+   "El perro está cerca de la casa.": "voz/es-68cb2c1d144b.mp3",
+   "El perro está delante del árbol.": "voz/es-111531e85a99.mp3",
+   "El perro está detrás del árbol.": "voz/es-2802b6185953.mp3",
+   "El perro está lejos de la casa.": "voz/es-c729acde3152.mp3",
+   "El puente de madera tiene números, así que pisa en orden.": "voz/es-3e0592f306f1.mp3",
+   "El pájaro está abajo.": "voz/es-c075949e4e97.mp3",
+   "El pájaro está arriba.": "voz/es-83c52777bbed.mp3",
+   "El río es de todos, así que recoge las botellas y llévalas a reciclar.": "voz/es-0a5695f1f83b.mp3",
+   "El río es de todos.": "voz/es-c574e33334b7.mp3",
+   "En el valle hay formas por todas partes, así que cada puerta te pide una.": "voz/es-ca7321d87f95.mp3",
+   "Equivocarse es parte de aprender: dilo conmigo.": "voz/es-dfe6960d72ad.mp3",
+   "Era el pájaro que está arriba del árbol y se encuentra más adelante en este camino, ¿me lo traes?": "voz/es-e5641e3a004c.mp3",
+   "Esa no es la grande, ¡pero tranquilo! Mira bien cuál es más grande.": "voz/es-1d7233425dda.mp3",
+   "Esas no son, pero prueba otra vez con calma": "voz/es-0a574edfc355.mp3",
+   "Escucha bien: cada dibujo tiene su nombre.": "voz/es-26d771e2c00d.mp3",
+   "Escucha cuántos te pido y toca esa cantidad.": "voz/es-f803b4e102e4.mp3",
+   "Esta es la primera página de Cuadrito, donde jugamos con los números, las formas y los lugares.": "voz/es-d267d0b40d7e.mp3",
+   "Estamos en el valle del río, de modo que cuenta los mangos con cuidado porque cada puerta te pregunta.": "voz/es-ea5a39e5aa52.mp3",
+   "Estas puertas te preguntan cuántos hay, por eso cuenta despacito.": "voz/es-67b4e87bb24f.mp3",
+   "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.": "voz/es-e53cd8b0a9c3.mp3",
+   "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas.": "voz/es-893f67ed543c.mp3",
+   "Está muy alto para un salto, así que mira qué hay cerca que te ayude.": "voz/es-428b78f4abc0.mp3",
+   "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto": "voz/es-05a91553c4d1.mp3",
+   "Goma necesita un descanso, por eso pídele ayuda a tu profe": "voz/es-2613eb7da4b3.mp3",
+   "Goma sumó tu avance": "voz/es-0b957e48aea3.mp3",
+   "Guárdalo en tu álbum, porque un color nunca sobra.": "voz/es-cc2d19f41c1c.mp3",
+   "Hay misiones por dibujar y vecinos que necesitan ayuda.": "voz/es-8f34dcafda25.mp3",
+   "Hooola... Soy Caro, voy despacito, despacito... y se me perdió un dibujo de mi cuaderno.": "voz/es-210bad46a9cc.mp3",
+   "La botella vacía va a la caneca.": "voz/es-3f6704b5d127.mp3",
+   "La caja no rueda.": "voz/es-1c36817c3ab3.mp3",
+   "La caneca de reciclaje.": "voz/es-dd26961e1fc8.mp3",
+   "La cesta sigue cerrada porque faltan frutas, ¡búscalas!": "voz/es-ee5eeb104104.mp3",
+   "La garza blanca vuela sobre el río.": "voz/es-6c1e19fbedc5.mp3",
+   "La guardé en tu álbum, bien adentro.": "voz/es-cd478a0ee211.mp3",
+   "La guardé en tu álbum, ¡así que gracias!": "voz/es-e44dff67b7f3.mp3",
+   "La manzana grande.": "voz/es-909c8b69907b.mp3",
+   "La manzana pequeña.": "voz/es-2d5e110dc488.mp3",
+   "La pelota está dentro de la caja.": "voz/es-eaf723bf66f4.mp3",
+   "La pelota está fuera de la caja.": "voz/es-4993ed833810.mp3",
+   "La página está a lápiz: cada misión que terminas la llena de color, ¿empezamos?": "voz/es-4fd91c8c637a.mp3",
+   "La rueda rueda.": "voz/es-a6cc5ae17d94.mp3",
+   "Las puertas de colores se abren si tocas el color que te digo.": "voz/es-a3ea4dd166e1.mp3",
+   "Las rojas con las rojas, las azules con las azules... ¿me ayudas a separarlas?": "voz/es-565a6748ebf8.mp3",
+   "Lo guardé en tu álbum, ¡así que gracias por compartir!": "voz/es-00a8192c5ced.mp3",
+   "Lo guardé en tu álbum, ¡así que gracias por tomarte tu tiempo conmigo!": "voz/es-4f979d279b7c.mp3",
+   "Los vecinos de esta página perdieron algo, ¡ayúdalos a encontrarlo!": "voz/es-57f85ab7e5eb.mp3",
+   "Los árboles cuidan el río, por eso toca los que te pido.": "voz/es-2c589bc4697b.mp3",
+   "Mira, por aquí.": "voz/es-c061d6a02e29.mp3",
+   "Mmm, ahí no hay tres, ¡pero no pasa nada! Mira cuántas hay de un vistazo.": "voz/es-d7974e0c8516.mp3",
+   "Mmm, ese es otro color, pero los sabios también se equivocan, de modo que busca el rojo con calma.": "voz/es-09c3d921b03d.mp3",
+   "Mmm... ese no es, ¡pero no pasa nada! Yo también me equivoco, así que mira dónde está el pájaro.": "voz/es-f9e408d88e55.mp3",
+   "Nueve mangos.": "voz/es-6f5d00dc8c02.mp3",
+   "Ocho mangos.": "voz/es-8e0bca5532bb.mp3",
+   "Para abrir estas puertas hay que mirar bien: grande, pequeño, igual o diferente.": "voz/es-b9ad605184c3.mp3",
+   "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!": "voz/es-265acc9f5d3c.mp3",
+   "Pon los números en fila, de menos a más.": "voz/es-5a8c4fc996cb.mp3",
+   "Seis mangos.": "voz/es-b439ba69c0fd.mp3",
+   "Sembramos un árbol.": "voz/es-a6eed2470503.mp3",
+   "Siete mangos.": "voz/es-5bcf3268f1bc.mp3",
+   "Termina cualquier misión de un camino y el pozo despertará.": "voz/es-f9d225b0fa77.mp3",
+   "Termina todas las misiones de la página y Cuadrito la voltea.": "voz/es-b63cc77c38f7.mp3",
+   "Toca justo los que te pido, sin tocar ni uno más.": "voz/es-6f827a57e80f.mp3",
+   "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!": "voz/es-a8a939b53922.mp3",
+   "Toca tus tres dibujos": "voz/es-ad4597927e11.mp3",
+   "Todavía no, así que busca el {n}.": "voz/es-c8e029762061.mp3",
+   "Tres estrellas.": "voz/es-91cb038420cb.mp3",
+   "Una estrella.": "voz/es-a47ec1d40074.mp3",
+   "Una grande y una pequeña... ¿cuál te comerías tú?": "voz/es-e12629bfc869.mp3",
+   "Unas cosas ruedan y otras no, pero las puertas lo saben.": "voz/es-5f5862717ade.mp3",
+   "Uno, dos, tres... ¿cuentas conmigo?": "voz/es-29bd0c2cc5d7.mp3",
+   "Vamos a saltar por el cuaderno mientras recoges frutas y abres las puertas contando.": "voz/es-4d8e3354b7b1.mp3",
+   "Vamos a saltar sobre las piedras del valle, así que escucha cada cuenta y toca el número correcto para que tu pelota rebote hasta allá.": "voz/es-9780d33f064b.mp3",
+   "¡Ahí estaba, dentro de la caja! ¡Gracias, amigo!": "voz/es-15be3c8f30ec.mp3",
+   "¡Así se dice! Sigue explorando.": "voz/es-a08fd87be825.mp3",
+   "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...": "voz/es-255b497303fb.mp3",
+   "¡Ese es, pues el pájaro está arriba! ¡Gracias!": "voz/es-40266aab6c06.mp3",
+   "¡Hola! Soy Coco.": "voz/es-e04635669173.mp3",
+   "¡Hola! Soy Cuadrito y me encanta contar, mirar y comparar.": "voz/es-129b8b51ead5.mp3",
+   "¡Hola! Soy Nube.": "voz/es-dd4e926a9e6f.mp3",
+   "¡Hola! Soy Nuez y dibujé tres estrellas para regalarles a mis amigos...": "voz/es-a33bb9a5d22a.mp3",
+   "¡Hola! Soy Púa y tenía dos manzanas, una grande y una pequeña...": "voz/es-1f97dd79eb4f.mp3",
+   "¡Hola! Soy Rulo.": "voz/es-881f27b28bdc.mp3",
+   "¡Hola! Vamos al cuaderno": "voz/es-edc609686157.mp3",
+   "¡Hola! ¡Pronto, la página siguiente!": "voz/es-fa414820f0fd.mp3",
+   "¡Hola! ¡Qué bueno verte! Mira cuántas cosas hay para contar en esta página.": "voz/es-e600de54d27f.mp3",
+   "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.": "voz/es-89f1bfa6e406.mp3",
+   "¡Hola, hola! Soy Tito y estaba jugando a la pelota, pero ya no sé dónde la dejé.": "voz/es-52e5806f2c99.mp3",
+   "¡Iguales! Ahora tú.": "voz/es-acbb455e7f35.mp3",
+   "¡La grande! Ahora tengo las dos otra vez.": "voz/es-a9e3b50233d8.mp3",
+   "¡La página está llena!, y la página 2 se abre muy pronto, ¡te esperamos!": "voz/es-27974a8cd289.mp3",
+   "¡Llegaste!": "voz/es-ee0cd1398000.mp3",
+   "¡Lo intento otra vez!": "voz/es-637954448439.mp3",
+   "¡Lo lograste! ¡Contaste, miraste y comparaste muy bien!": "voz/es-25c8fd3a88e8.mp3",
+   "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!": "voz/es-2ec1e4f7bed9.mp3",
+   "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?": "voz/es-7279eaf27ae3.mp3",
+   "¡Muy bien! Se abrió el camino.": "voz/es-8063fe90a52e.mp3",
+   "¡Pronto! Sigue llenando la página.": "voz/es-c78de387c55e.mp3",
+   "¡Rojo! Ya puedo poner juntas todas mis piedras rojas.": "voz/es-56f108e8a3f8.mp3",
+   "¡Sí, vamos!": "voz/es-e7db1cdd8728.mp3",
+   "¡Tres! Una, dos, tres: ¡una estrella para cada amigo!": "voz/es-11a742988bb8.mp3",
+   "¡Uy, al agua!, pero Goma te saca para que pruebes otra vez.": "voz/es-5614abbaf980.mp3",
+   "¡Uy, esa no, pues ahí la pelota no está dentro! Mira otra vez, sin afán.": "voz/es-bd82c07f8a8c.mp3",
+   "¡Yo puedo!": "voz/es-125247a84af3.mp3",
+   "¿A dónde vamos primero? Tú decides.": "voz/es-746c8a65ad54.mp3",
+   "¿Cómo me muevo?": "voz/es-95ee8786bb2f.mp3",
+   "¿Este camino lo recorriste tú?": "voz/es-f4e3fd3c53a0.mp3",
+   "¿Quién va a jugar?": "voz/es-4de3f30f5265.mp3",
+   "¿Qué quieres aprender hoy?": "voz/es-d5757742694e.mp3",
+   "¿Te equivocaste? ¡No pasa nada! Soy un borrador: borrar no es perder, es mejorar.": "voz/es-f0b12aa72dec.mp3"
+  },
+  "en": {
+   "Arriba y abajo: camino rosado": "voz/en-aafa66685666.mp3",
+   "Dentro y fuera: camino amarillo": "voz/en-eb870f6d89a8.mp3",
+   "Los colores: camino rojo": "voz/en-01c72a742355.mp3",
+   "abajo": "voz/en-37632682aab2.mp3",
+   "abeja": "voz/en-c006dca0ab0f.mp3",
+   "amarillo": "voz/en-9a06ab56d87e.mp3",
+   "arriba": "voz/en-cc19156c6971.mp3",
+   "azul": "voz/en-dd2f6cb43474.mp3",
+   "botella": "voz/en-699e5f93821b.mp3",
+   "búho": "voz/en-f03ca27f34c0.mp3",
+   "caja": "voz/en-7375d65756c4.mp3",
+   "caneca": "voz/en-a00fde3267d7.mp3",
+   "cerca": "voz/en-c48be1e6e129.mp3",
+   "cinco": "voz/en-c38ed84538be.mp3",
+   "cuadrado": "voz/en-607791200992.mp3",
+   "cuatro": "voz/en-ef524c56f791.mp3",
+   "círculo": "voz/en-6d06eb39a160.mp3",
+   "debajo": "voz/en-37c608abb614.mp3",
+   "delante": "voz/en-e9fbec45994c.mp3",
+   "dentro": "voz/en-4387754dc72b.mp3",
+   "detrás": "voz/en-609c4c4ec98f.mp3",
+   "diez": "voz/en-9bf970cd780c.mp3",
+   "diferentes": "voz/en-d775f58baa96.mp3",
+   "dos": "voz/en-176edde8c495.mp3",
+   "fuera": "voz/en-13e54211c362.mp3",
+   "garza": "voz/en-5dc709b80c83.mp3",
+   "grande": "voz/en-d9415b898c07.mp3",
+   "iguales": "voz/en-34a55bfa2b03.mp3",
+   "lejos": "voz/en-94e2dda8885f.mp3",
+   "mango": "voz/en-ca9786960c2d.mp3",
+   "mariposa": "voz/en-34e98dd33c9a.mp3",
+   "nueve": "voz/en-af7397f700e0.mp3",
+   "ocho": "voz/en-c8e4a53e077b.mp3",
+   "pequeño": "voz/en-c6e089ae786c.mp3",
+   "pájaro": "voz/en-9121725b818a.mp3",
+   "rana": "voz/en-195f42b42a54.mp3",
+   "rectángulo": "voz/en-02ce4aea0814.mp3",
+   "rojo": "voz/en-aa9ddeeedbd1.mp3",
+   "rueda": "voz/en-520d9d8311c4.mp3",
+   "río": "voz/en-44f3a0d76188.mp3",
+   "seis": "voz/en-1877f9c7589f.mp3",
+   "siete": "voz/en-d5ab054b32f5.mp3",
+   "tres": "voz/en-0f53defbaea8.mp3",
+   "triángulo": "voz/en-908ac9635a7c.mp3",
+   "uno": "voz/en-d0476a39d956.mp3",
+   "verde": "voz/en-b30bd9cf1445.mp3",
+   "árbol": "voz/en-7b3b16f6d9ea.mp3"
+  }
+ },
+ "vista": {
+  "tipo": "camino",
+  "etapas": [
+   "El barrio",
+   "El valle del río",
+   "El bosque",
+   "El páramo"
+  ]
+ }
+}

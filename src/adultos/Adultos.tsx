@@ -3,7 +3,7 @@
 // Las secciones siguen con sus huecos hasta las tandas 4 a 7.
 import { EncabezadoColegio, IdentidadColegio } from './Identidad';
 import { dibujo, NOMBRE } from '../marca';
-import { StrictMode, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
+import { lazy, StrictMode, Suspense, useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { navegar, useRuta } from '../navegacion';
 import { Boton, Cascaron, Encabezado, Enlace, Fila, Hueco, Panel, RejillaTarjetas, TarjetaNav, Vacio, type Seccion } from './base';
@@ -29,6 +29,7 @@ import { fuentePlanes } from '../armador/armar';
 import { ArmarJuego } from '../sala/ArmarJuego';
 import { MaterialPagina, Planear, PlanTema, TemaMateriales, TemaPensum } from './Materiales';
 import { Armador, PlaneacionArmada } from '../armador/Armador';
+import { RUTA_FICHAS } from '../armador/fichas/ruta';
 import { Biblioteca } from './Biblioteca';
 import { useCartillaMateriales } from '../materiales/datos';
 import { cargarCatalogo, nombreCartilla } from '../pensum/datos';
@@ -36,6 +37,8 @@ import { cargarGrupos, cargarNinos, olvidarLecturas } from './docente';
 import { iniciarCola, prepararSalida, useAvisoSalida, useCola } from './estrellas';
 import { iniciarColaRegistro, useColaRegistro } from './registro';
 import { minutosDesdeProyeccion } from '../proyectando';
+
+const ArmadorFichas = lazy(() => import('../armador/fichas/ArmadorFichas').then((m) => ({ default: m.ArmadorFichas })));
 
 /** Resultado de leer la sesión que traen los enlaces de los correos (se lee antes de pintar). */
 let enlace: ReturnType<typeof tomarEnlace> = 'nada';
@@ -570,6 +573,7 @@ const DOCENTE: Seccion[] = [
   { ruta: '/docente', etiqueta: 'Hoy', icono: 'inicio', zona: 'hoy' },
   { ruta: '/docente/grupos', etiqueta: 'Grupo', icono: 'grupos', zona: 'grupo' },
   { ruta: '/docente/planear', etiqueta: 'Cartillas', icono: 'materiales', zona: 'cartillas', activaEn: ['/docente/temas'] },
+  { ruta: RUTA_FICHAS, etiqueta: 'Armar ficha', icono: 'imprimir', solo: 'computador' },
   { ruta: '/docente/mi-dia', etiqueta: 'Mi día y buzón', icono: 'buzon', solo: 'computador' },
   { ruta: '/docente/calendario', etiqueta: 'Mi mes', icono: 'calendario', solo: 'computador' },
   { ruta: '/docente/juegos', etiqueta: 'Juegos', icono: 'juegos', solo: 'computador' },
@@ -584,7 +588,7 @@ const DOCENTE: Seccion[] = [
     icono: 'mas',
     zona: 'mas',
     solo: 'celular',
-    activaEn: ['/docente/mi-dia', '/docente/calendario', '/docente/juegos', '/docente/biblioteca', '/docente/informe', '/docente/ayuda', '/docente/cuenta'],
+    activaEn: ['/docente/fichas', '/docente/mi-dia', '/docente/calendario', '/docente/juegos', '/docente/biblioteca', '/docente/informe', '/docente/ayuda', '/docente/cuenta'],
   },
 ];
 
@@ -666,6 +670,12 @@ function PaginaDocente({ seccion, mas, cuenta, sinRed }: { seccion: string; mas:
       return mas[1] ? <MaterialPagina tema={mas[0]} id={mas[1]} /> : mas[0] ? <TemaMateriales tema={mas[0]} /> : <AlInicio ruta="/docente/planear" />;
     case 'juegos':
       return mas[0] === 'armar' ? <ArmarJuego id={mas[1]} /> : <Sala />;
+    case 'fichas':
+      return (
+        <Suspense fallback={<p className="sec" role="status">Cargando armador de fichas…</p>}>
+          <ArmadorFichas />
+        </Suspense>
+      );
     case 'biblioteca':
       return <Biblioteca resto={mas} />;
     case 'calendario':
@@ -748,6 +758,7 @@ function DocenteMas() {
     <>
       <Encabezado titulo="Más" meta={meta} />
       <RejillaTarjetas>
+        <TarjetaNav ruta={RUTA_FICHAS} icono="imprimir" titulo="Armar ficha" detalle="Guías y fichas para imprimir" />
         <TarjetaNav ruta="/docente/mi-dia" ilustracion="mi-dia" icono="buzon" titulo="Mi día y buzón" detalle="Horario, uniformes y mensajes" />
         <TarjetaNav ruta="/docente/biblioteca" ilustracion="biblioteca" icono="documento" titulo="Biblioteca" detalle="Pensum, recursos y estrategias" />
         <TarjetaNav ruta="/docente/juegos" ilustracion="juegos" icono="juegos" titulo="Juegos" detalle="Sala de juegos y juegos armados" />

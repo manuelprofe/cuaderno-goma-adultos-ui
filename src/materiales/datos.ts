@@ -206,8 +206,8 @@ export const RANURAS: readonly { ranura: string; aqui: string; tipo: string; nom
 const cacheTemas = new Map<string, Promise<TemaDoc>>();
 const cacheIndice = new Map<string, Promise<Indice>>();
 
-async function pedir<T>(ruta: string): Promise<T> {
-  const r = await fetch(base() + ruta);
+async function pedir<T>(ruta: string, cartilla: string = actual): Promise<T> {
+  const r = await fetch(rutaCartilla(cartilla) + ruta);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return (await r.json()) as T;
 }
@@ -233,12 +233,13 @@ export function indiceDe(cartilla: string): Promise<Indice | null> {
     .catch(() => null);
 }
 
-export function cargarTema(entrada: EntradaTema): Promise<TemaDoc> {
+export function cargarTema(entrada: EntradaTema, cartilla: string = actual): Promise<TemaDoc> {
   if (!entrada.archivo) return Promise.reject(new Error('Tema sin materiales'));
-  const clave = `${actual}/${entrada.id}`;
+  const idCartilla = esIdCartilla(cartilla) ? cartilla : actual;
+  const clave = `${idCartilla}/${entrada.id}`;
   let p = cacheTemas.get(clave);
   if (!p) {
-    p = pedir<TemaDoc>(entrada.archivo).catch((e) => {
+    p = pedir<TemaDoc>(entrada.archivo, idCartilla).catch((e) => {
       cacheTemas.delete(clave);
       throw e;
     });

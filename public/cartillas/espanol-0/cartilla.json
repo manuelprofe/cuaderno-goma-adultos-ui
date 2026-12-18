@@ -1,0 +1,6691 @@
+{
+ "id": "espanol-0",
+ "titulo": "El cuaderno de Renglón · Transición",
+ "materia": "Español",
+ "grado": "0",
+ "idiomaVoz": "es-CO",
+ "territorios": [
+  {
+   "id": "bosque",
+   "nombre": "Renglón · Página 1",
+   "guia": "renglon",
+   "puerta": {
+    "destino": "la página 2",
+    "x": 2075,
+    "y": 2021,
+    "personaje": "renglon",
+    "escenaCerrada": "puente-cerrado",
+    "escenaAbierta": "puente-abierto"
+   },
+   "misiones": [
+    {
+     "id": "renglon-saludos",
+     "titulo": "El pollito perdido",
+     "plantilla": "cuento",
+     "icono": "iconos/cuento-1.svg",
+     "palabras": [
+      {
+       "es": "hola",
+       "icono": "iconos/1f44b.svg",
+       "frase": "¡Hola! Así saludo al llegar.",
+       "en": "hola"
+      }
+     ],
+     "x": 619,
+     "y": 780,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Te voy a contar un cuento, así que escucha bien, que después te pregunto.",
+       "en": "Te voy a contar un cuento, así que escucha bien, que después te pregunto."
+      }
+     ],
+     "familia": {
+      "tema": "saludar y despedirse",
+      "idea": "Al llegar y al salir de casa, salúdense y despídanse mirándose a los ojos, y si su hijo lo dice primero, celébrelo."
+     },
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/cuento-1.svg",
+        "texto": "Pío, el pollito, sale a pasear al jardín."
+       },
+       {
+        "imagen": "iconos/cuento-2.svg",
+        "texto": "Pío ve una mariposa y la sigue, la sigue... ¡muy lejos!"
+       },
+       {
+        "imagen": "iconos/cuento-3.svg",
+        "texto": "Pío mira a su alrededor: está solo y tiene miedo."
+       },
+       {
+        "imagen": "iconos/cuento-4.svg",
+        "texto": "Pío llama fuerte: ¡pío, pío! Mamá gallina lo escucha."
+       },
+       {
+        "imagen": "iconos/cuento-5.svg",
+        "texto": "Mamá gallina corre, lo encuentra y lo abraza, ¡qué alegría!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién se perdió en el cuento?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "el gato"
+         },
+         {
+          "imagen": "iconos/1f424.svg",
+          "texto": "el pollito"
+         },
+         {
+          "imagen": "iconos/1f415.svg",
+          "texto": "el perro"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Sí! Pío, el pollito."
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué siguió Pío?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "un pez"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "una pelota"
+         },
+         {
+          "imagen": "iconos/1f98b.svg",
+          "texto": "una mariposa"
+         }
+        ],
+        "correcta": 2,
+        "bien": "¡Una mariposa!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/cuento-1.svg",
+         "iconos/cuento-2.svg",
+         "iconos/cuento-5.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Cómo se sintió Pío cuando mamá lo encontró?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f622.svg",
+          "texto": "triste"
+         },
+         {
+          "imagen": "iconos/1f604.svg",
+          "texto": "feliz"
+         },
+         {
+          "imagen": "iconos/1f620.svg",
+          "texto": "enojado"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Feliz! Por eso se abrazaron."
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-saludos-2",
+     "titulo": "Saluda tú",
+     "plantilla": "di-brilla",
+     "icono": "iconos/buenos-dias.svg",
+     "palabras": [
+      {
+       "es": "hola",
+       "icono": "iconos/1f44b.svg",
+       "frase": "¡Hola! Así saludo al llegar.",
+       "en": "hola"
+      },
+      {
+       "es": "adiós",
+       "icono": "iconos/adios.svg",
+       "frase": "¡Adiós! Así me despido al irme.",
+       "aceptar": [
+        "adios",
+        "chao",
+        "chau"
+       ],
+       "en": "adiós"
+      },
+      {
+       "es": "buenos días",
+       "icono": "iconos/buenos-dias.svg",
+       "frase": "Buenos días: así saludo en la mañana.",
+       "aceptar": [
+        "buen día",
+        "buenos dias"
+       ],
+       "en": "buenos días"
+      },
+      {
+       "es": "buenas noches",
+       "icono": "iconos/buenas-noches.svg",
+       "frase": "Buenas noches: así me despido antes de dormir.",
+       "en": "buenas noches"
+      },
+      {
+       "es": "gracias",
+       "icono": "iconos/1f64f.svg",
+       "frase": "Gracias: así digo cuando me ayudan.",
+       "en": "gracias"
+      }
+     ],
+     "x": 768,
+     "y": 740,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Ahora tú lo dices: escucha y dilo con tu voz cuando quieras, ¡cada intento cuenta!",
+       "en": "Ahora tú lo dices: escucha y dilo con tu voz cuando quieras, ¡cada intento cuenta!"
+      }
+     ],
+     "familia": {
+      "tema": "saludar y despedirse",
+      "idea": "Al llegar y al salir de casa, salúdense y despídanse mirándose a los ojos, y si su hijo lo dice primero, celébrelo."
+     },
+     "requiere": "renglon-saludos"
+    },
+    {
+     "id": "renglon-saludos-3",
+     "titulo": "Parejas de saludos",
+     "plantilla": "memoria",
+     "icono": "iconos/1f64f.svg",
+     "palabras": [
+      {
+       "es": "hola",
+       "icono": "iconos/1f44b.svg",
+       "frase": "¡Hola! Así saludo al llegar.",
+       "en": "hola"
+      },
+      {
+       "es": "adiós",
+       "icono": "iconos/adios.svg",
+       "frase": "¡Adiós! Así me despido al irme.",
+       "aceptar": [
+        "adios",
+        "chao",
+        "chau"
+       ],
+       "en": "adiós"
+      },
+      {
+       "es": "buenos días",
+       "icono": "iconos/buenos-dias.svg",
+       "frase": "Buenos días: así saludo en la mañana.",
+       "aceptar": [
+        "buen día",
+        "buenos dias"
+       ],
+       "en": "buenos días"
+      },
+      {
+       "es": "gracias",
+       "icono": "iconos/1f64f.svg",
+       "frase": "Gracias: así digo cuando me ayudan.",
+       "en": "gracias"
+      }
+     ],
+     "x": 917,
+     "y": 774,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Gira dos cartas: busca el dibujo y lo que se dice.",
+       "en": "Gira dos cartas: busca el dibujo y lo que se dice."
+      }
+     ],
+     "familia": {
+      "tema": "saludar y despedirse",
+      "idea": "Al llegar y al salir de casa, salúdense y despídanse mirándose a los ojos, y si su hijo lo dice primero, celébrelo."
+     },
+     "requiere": "renglon-saludos-2",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4
+    },
+    {
+     "id": "renglon-animales",
+     "titulo": "¿Quién hace así?",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f415.svg",
+     "palabras": [
+      {
+       "es": "guau guau",
+       "icono": "iconos/1f415.svg",
+       "frase": "El perro hace guau guau.",
+       "aceptar": [
+        "guau",
+        "wow wow",
+        "wow"
+       ],
+       "en": "guau guau"
+      },
+      {
+       "es": "miau",
+       "icono": "iconos/1f408.svg",
+       "frase": "El gato hace miau.",
+       "aceptar": [
+        "miau miau",
+        "mia"
+       ],
+       "en": "miau"
+      },
+      {
+       "es": "muu",
+       "icono": "iconos/1f404.svg",
+       "frase": "La vaca hace muu.",
+       "aceptar": [
+        "mu",
+        "muuu"
+       ],
+       "en": "muu"
+      },
+      {
+       "es": "cuac cuac",
+       "icono": "iconos/1f986.svg",
+       "frase": "El pato hace cuac cuac.",
+       "aceptar": [
+        "cuac",
+        "cuá cuá",
+        "quack"
+       ],
+       "en": "cuac cuac"
+      },
+      {
+       "es": "pío pío",
+       "icono": "iconos/1f424.svg",
+       "frase": "El pollito hace pío pío.",
+       "aceptar": [
+        "pio pio",
+        "pío"
+       ],
+       "en": "pío pío"
+      },
+      {
+       "es": "quiquiriquí",
+       "icono": "iconos/1f413.svg",
+       "frase": "El gallo hace quiquiriquí.",
+       "aceptar": [
+        "quiquiriqui",
+        "kikiriki"
+       ],
+       "en": "quiquiriquí"
+      }
+     ],
+     "x": 527,
+     "y": 1563,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha el sonido y toca el animal que lo hace.",
+       "en": "Escucha el sonido y toca el animal que lo hace."
+      }
+     ],
+     "familia": {
+      "tema": "los sonidos de los animales",
+      "idea": "Jueguen a adivinar: uno hace el sonido de un animal y el otro dice cuál es, y si tienen un perro o un gato cerca, escúchenlo juntos en silencio."
+     }
+    },
+    {
+     "id": "renglon-animales-2",
+     "titulo": "¿Quién hace ese ruido?",
+     "plantilla": "cuento",
+     "icono": "iconos/ruido-4.svg",
+     "palabras": [
+      {
+       "es": "guau guau",
+       "icono": "iconos/1f415.svg",
+       "frase": "El perro hace guau guau.",
+       "aceptar": [
+        "guau",
+        "wow wow",
+        "wow"
+       ],
+       "en": "guau guau"
+      },
+      {
+       "es": "miau",
+       "icono": "iconos/1f408.svg",
+       "frase": "El gato hace miau.",
+       "aceptar": [
+        "miau miau",
+        "mia"
+       ],
+       "en": "miau"
+      }
+     ],
+     "x": 734,
+     "y": 1591,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Este cuento pasa de noche, por eso escucha bien los sonidos.",
+       "en": "Este cuento pasa de noche, por eso escucha bien los sonidos."
+      }
+     ],
+     "familia": {
+      "tema": "los sonidos de los animales",
+      "idea": "Jueguen a adivinar: uno hace el sonido de un animal y el otro dice cuál es, y si tienen un perro o un gato cerca, escúchenlo juntos en silencio."
+     },
+     "requiere": "renglon-animales",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/ruido-1.svg",
+        "texto": "Es de noche y Lola no puede dormir: algo hace ruido."
+       },
+       {
+        "imagen": "iconos/ruido-2.svg",
+        "texto": "¿Será el perro? No, el perro está dormido."
+       },
+       {
+        "imagen": "iconos/ruido-3.svg",
+        "texto": "¿Será el gato? No, el gato toma leche."
+       },
+       {
+        "imagen": "iconos/ruido-4.svg",
+        "texto": "¡Cri, cri! Era un grillo en la ventana."
+       },
+       {
+        "imagen": "iconos/ruido-5.svg",
+        "texto": "Lola sonríe y le dice: buenas noches, grillo."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién hacía el ruido?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f415.svg",
+          "texto": "el perro"
+         },
+         {
+          "imagen": "iconos/1f997.svg",
+          "texto": "el grillo"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "el gato"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡El grillo! Cri, cri."
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué hacía el gato?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f4a4.svg",
+          "texto": "dormía"
+         },
+         {
+          "imagen": "iconos/1f95b.svg",
+          "texto": "tomaba leche"
+         },
+         {
+          "imagen": "iconos/1f3b6.svg",
+          "texto": "cantaba"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Tomaba leche!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/ruido-1.svg",
+         "iconos/ruido-4.svg",
+         "iconos/ruido-5.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuándo pasó el cuento: de día o de noche?",
+        "opciones": [
+         {
+          "imagen": "iconos/2600.svg",
+          "texto": "de día"
+         },
+         {
+          "imagen": "iconos/1f319.svg",
+          "texto": "de noche"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡De noche! Por eso Lola quería dormir."
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-animales-3",
+     "titulo": "Haz como el animal",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f413.svg",
+     "palabras": [
+      {
+       "es": "guau guau",
+       "icono": "iconos/1f415.svg",
+       "frase": "El perro hace guau guau.",
+       "aceptar": [
+        "guau",
+        "wow wow",
+        "wow"
+       ],
+       "en": "guau guau"
+      },
+      {
+       "es": "miau",
+       "icono": "iconos/1f408.svg",
+       "frase": "El gato hace miau.",
+       "aceptar": [
+        "miau miau",
+        "mia"
+       ],
+       "en": "miau"
+      },
+      {
+       "es": "muu",
+       "icono": "iconos/1f404.svg",
+       "frase": "La vaca hace muu.",
+       "aceptar": [
+        "mu",
+        "muuu"
+       ],
+       "en": "muu"
+      },
+      {
+       "es": "cuac cuac",
+       "icono": "iconos/1f986.svg",
+       "frase": "El pato hace cuac cuac.",
+       "aceptar": [
+        "cuac",
+        "cuá cuá",
+        "quack"
+       ],
+       "en": "cuac cuac"
+      },
+      {
+       "es": "pío pío",
+       "icono": "iconos/1f424.svg",
+       "frase": "El pollito hace pío pío.",
+       "aceptar": [
+        "pio pio",
+        "pío"
+       ],
+       "en": "pío pío"
+      },
+      {
+       "es": "quiquiriquí",
+       "icono": "iconos/1f413.svg",
+       "frase": "El gallo hace quiquiriquí.",
+       "aceptar": [
+        "quiquiriqui",
+        "kikiriki"
+       ],
+       "en": "quiquiriquí"
+      }
+     ],
+     "x": 929,
+     "y": 1620,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha y haz el sonido con tu voz, ¡que cada intento cuenta!",
+       "en": "Escucha y haz el sonido con tu voz, ¡que cada intento cuenta!"
+      }
+     ],
+     "familia": {
+      "tema": "los sonidos de los animales",
+      "idea": "Jueguen a adivinar: uno hace el sonido de un animal y el otro dice cuál es, y si tienen un perro o un gato cerca, escúchenlo juntos en silencio."
+     },
+     "requiere": "renglon-animales-2"
+    },
+    {
+     "id": "renglon-cosas",
+     "titulo": "¿Qué suena?",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f514.svg",
+     "palabras": [
+      {
+       "es": "rin rin",
+       "icono": "iconos/260e.svg",
+       "frase": "El teléfono hace rin rin.",
+       "aceptar": [
+        "ring ring",
+        "rin"
+       ],
+       "en": "rin rin"
+      },
+      {
+       "es": "tic tac",
+       "icono": "iconos/23f0.svg",
+       "frase": "El reloj hace tic tac.",
+       "aceptar": [
+        "tic tac tic tac",
+        "tictac"
+       ],
+       "en": "tic tac"
+      },
+      {
+       "es": "din don",
+       "icono": "iconos/1f514.svg",
+       "frase": "La campana hace din don.",
+       "aceptar": [
+        "ding dong",
+        "din dón"
+       ],
+       "en": "din don"
+      },
+      {
+       "es": "pum pum",
+       "icono": "iconos/1f941.svg",
+       "frase": "El tambor hace pum pum.",
+       "aceptar": [
+        "pum",
+        "bum bum"
+       ],
+       "en": "pum pum"
+      },
+      {
+       "es": "plas plas",
+       "icono": "iconos/1f44f.svg",
+       "frase": "Las manos hacen plas plas.",
+       "aceptar": [
+        "plas",
+        "plaz plaz"
+       ],
+       "en": "plas plas"
+      },
+      {
+       "es": "pi pi",
+       "icono": "iconos/1f697.svg",
+       "frase": "El carro hace pi pi.",
+       "aceptar": [
+        "pipí",
+        "pii pii",
+        "bip bip"
+       ],
+       "en": "pi pi"
+      }
+     ],
+     "x": 780,
+     "y": 989,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha el sonido y toca la cosa que suena así.",
+       "en": "Escucha el sonido y toca la cosa que suena así."
+      }
+     ],
+     "familia": {
+      "tema": "los sonidos de las cosas",
+      "idea": "Siéntense un minuto en silencio y cuenten qué cosas suenan en la casa: el reloj, la olla, un carro en la calle, y luego imítenlas."
+     }
+    },
+    {
+     "id": "renglon-cosas-2",
+     "titulo": "Parejas de sonidos",
+     "plantilla": "memoria",
+     "icono": "iconos/23f0.svg",
+     "palabras": [
+      {
+       "es": "rin rin",
+       "icono": "iconos/260e.svg",
+       "frase": "El teléfono hace rin rin.",
+       "aceptar": [
+        "ring ring",
+        "rin"
+       ],
+       "en": "rin rin"
+      },
+      {
+       "es": "tic tac",
+       "icono": "iconos/23f0.svg",
+       "frase": "El reloj hace tic tac.",
+       "aceptar": [
+        "tic tac tic tac",
+        "tictac"
+       ],
+       "en": "tic tac"
+      },
+      {
+       "es": "din don",
+       "icono": "iconos/1f514.svg",
+       "frase": "La campana hace din don.",
+       "aceptar": [
+        "ding dong",
+        "din dón"
+       ],
+       "en": "din don"
+      },
+      {
+       "es": "pum pum",
+       "icono": "iconos/1f941.svg",
+       "frase": "El tambor hace pum pum.",
+       "aceptar": [
+        "pum",
+        "bum bum"
+       ],
+       "en": "pum pum"
+      }
+     ],
+     "x": 986,
+     "y": 1009,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Gira dos cartas: busca el dibujo y su sonido.",
+       "en": "Gira dos cartas: busca el dibujo y su sonido."
+      }
+     ],
+     "familia": {
+      "tema": "los sonidos de las cosas",
+      "idea": "Siéntense un minuto en silencio y cuenten qué cosas suenan en la casa: el reloj, la olla, un carro en la calle, y luego imítenlas."
+     },
+     "requiere": "renglon-cosas",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4
+    },
+    {
+     "id": "renglon-cosas-3",
+     "titulo": "El reloj dormilón",
+     "plantilla": "cuento",
+     "icono": "iconos/reloj-1.svg",
+     "palabras": [
+      {
+       "es": "tic tac",
+       "icono": "iconos/23f0.svg",
+       "frase": "El reloj hace tic tac.",
+       "aceptar": [
+        "tic tac tic tac",
+        "tictac"
+       ],
+       "en": "tic tac"
+      },
+      {
+       "es": "din don",
+       "icono": "iconos/1f514.svg",
+       "frase": "La campana hace din don.",
+       "aceptar": [
+        "ding dong",
+        "din dón"
+       ],
+       "en": "din don"
+      }
+     ],
+     "x": 1169,
+     "y": 989,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Este cuento tiene un reloj que hace tic, tac, así que escucha bien.",
+       "en": "Este cuento tiene un reloj que hace tic, tac, así que escucha bien."
+      }
+     ],
+     "familia": {
+      "tema": "los sonidos de las cosas",
+      "idea": "Siéntense un minuto en silencio y cuenten qué cosas suenan en la casa: el reloj, la olla, un carro en la calle, y luego imítenlas."
+     },
+     "requiere": "renglon-cosas-2",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/reloj-1.svg",
+        "texto": "Tic, tac, hace el reloj de la abuela Rosa."
+       },
+       {
+        "imagen": "iconos/reloj-2.svg",
+        "texto": "Una mañana el reloj se queda callado: está dormido."
+       },
+       {
+        "imagen": "iconos/reloj-3.svg",
+        "texto": "La abuela no oye el tic, tac y llega tarde al mercado."
+       },
+       {
+        "imagen": "iconos/reloj-4.svg",
+        "texto": "Teo, su nieto, le pone una pila nueva al reloj."
+       },
+       {
+        "imagen": "iconos/reloj-5.svg",
+        "texto": "¡Tic, tac! El reloj despierta y todos aplauden."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién hace tic, tac?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f514.svg",
+          "texto": "la campana"
+         },
+         {
+          "imagen": "iconos/1f570.svg",
+          "texto": "el reloj"
+         },
+         {
+          "imagen": "iconos/1f941.svg",
+          "texto": "el tambor"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡El reloj!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué le puso Teo al reloj?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f50b.svg",
+          "texto": "una pila"
+         },
+         {
+          "imagen": "iconos/1f34e.svg",
+          "texto": "una manzana"
+         },
+         {
+          "imagen": "iconos/1f380.svg",
+          "texto": "un moño"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Una pila nueva!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/reloj-1.svg",
+         "iconos/reloj-2.svg",
+         "iconos/reloj-5.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Por qué llegó tarde la abuela?",
+        "opciones": [
+         {
+          "imagen": "iconos/reloj-2.svg",
+          "texto": "el reloj se durmió"
+         },
+         {
+          "imagen": "iconos/1f327.svg",
+          "texto": "llovía mucho"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Sí! Sin el tic, tac no supo la hora."
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-rondas",
+     "titulo": "¿Qué ronda es?",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f425.svg",
+     "palabras": [
+      {
+       "es": "los pollitos",
+       "icono": "iconos/1f425.svg",
+       "frase": "Los pollitos dicen pío, pío, pío.",
+       "en": "los pollitos"
+      },
+      {
+       "es": "arroz con leche",
+       "icono": "iconos/1f35a.svg",
+       "frase": "Arroz con leche, me quiero casar.",
+       "en": "arroz con leche"
+      },
+      {
+       "es": "el patio de mi casa",
+       "icono": "iconos/1f3e1.svg",
+       "frase": "El patio de mi casa es particular.",
+       "en": "el patio de mi casa"
+      },
+      {
+       "es": "que llueva",
+       "icono": "iconos/2614.svg",
+       "frase": "Que llueva, que llueva, la vieja está en la cueva.",
+       "en": "que llueva"
+      },
+      {
+       "es": "aserrín, aserrán",
+       "icono": "iconos/1fab5.svg",
+       "frase": "Aserrín, aserrán, los maderos de San Juan.",
+       "aceptar": [
+        "aserrín aserrán",
+        "aserrin aserran"
+       ],
+       "en": "aserrín, aserrán"
+      }
+     ],
+     "x": 1651,
+     "y": 1677,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha el nombre de la ronda y toca su dibujo.",
+       "en": "Escucha el nombre de la ronda y toca su dibujo."
+      }
+     ],
+     "familia": {
+      "tema": "rondas y canciones de siempre",
+      "idea": "Canten juntos una ronda que usted cantaba de niño (Los pollitos, Arroz con leche, El patio de mi casa) y hagan los gestos con las manos."
+     }
+    },
+    {
+     "id": "renglon-rondas-2",
+     "titulo": "Canta conmigo",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f3e1.svg",
+     "palabras": [
+      {
+       "es": "los pollitos",
+       "icono": "iconos/1f425.svg",
+       "frase": "Los pollitos dicen pío, pío, pío.",
+       "en": "los pollitos"
+      },
+      {
+       "es": "arroz con leche",
+       "icono": "iconos/1f35a.svg",
+       "frase": "Arroz con leche, me quiero casar.",
+       "en": "arroz con leche"
+      },
+      {
+       "es": "el patio de mi casa",
+       "icono": "iconos/1f3e1.svg",
+       "frase": "El patio de mi casa es particular.",
+       "en": "el patio de mi casa"
+      },
+      {
+       "es": "que llueva",
+       "icono": "iconos/2614.svg",
+       "frase": "Que llueva, que llueva, la vieja está en la cueva.",
+       "en": "que llueva"
+      },
+      {
+       "es": "aserrín, aserrán",
+       "icono": "iconos/1fab5.svg",
+       "frase": "Aserrín, aserrán, los maderos de San Juan.",
+       "aceptar": [
+        "aserrín aserrán",
+        "aserrin aserran"
+       ],
+       "en": "aserrín, aserrán"
+      }
+     ],
+     "x": 1811,
+     "y": 1749,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha el nombre de la ronda y dilo tú, y si te la sabes, ¡cántala!, porque cada intento cuenta.",
+       "en": "Escucha el nombre de la ronda y dilo tú, y si te la sabes, ¡cántala!, porque cada intento cuenta."
+      }
+     ],
+     "familia": {
+      "tema": "rondas y canciones de siempre",
+      "idea": "Canten juntos una ronda que usted cantaba de niño (Los pollitos, Arroz con leche, El patio de mi casa) y hagan los gestos con las manos."
+     },
+     "requiere": "renglon-rondas"
+    },
+    {
+     "id": "renglon-rondas-3",
+     "titulo": "Los pollitos dicen",
+     "plantilla": "cuento",
+     "icono": "iconos/pollitos-1.svg",
+     "palabras": [
+      {
+       "es": "los pollitos",
+       "icono": "iconos/1f425.svg",
+       "frase": "Los pollitos dicen pío, pío, pío.",
+       "en": "los pollitos"
+      }
+     ],
+     "x": 1949,
+     "y": 1663,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Esta es una ronda de siempre, contada como un cuento: escucha.",
+       "en": "Esta es una ronda de siempre, contada como un cuento: escucha."
+      }
+     ],
+     "familia": {
+      "tema": "rondas y canciones de siempre",
+      "idea": "Canten juntos una ronda que usted cantaba de niño (Los pollitos, Arroz con leche, El patio de mi casa) y hagan los gestos con las manos."
+     },
+     "requiere": "renglon-rondas-2",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/pollitos-1.svg",
+        "texto": "Los pollitos dicen: pío, pío, pío."
+       },
+       {
+        "imagen": "iconos/pollitos-2.svg",
+        "texto": "Cuando tienen hambre, cuando tienen frío."
+       },
+       {
+        "imagen": "iconos/pollitos-3.svg",
+        "texto": "La gallina busca el maíz y el trigo."
+       },
+       {
+        "imagen": "iconos/pollitos-4.svg",
+        "texto": "Les da la comida y les presta abrigo."
+       },
+       {
+        "imagen": "iconos/pollitos-5.svg",
+        "texto": "Bajo sus dos alas, se duermen los pollitos."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué busca la gallina?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f33d.svg",
+          "texto": "maíz"
+         },
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "un pez"
+         },
+         {
+          "imagen": "iconos/1f36d.svg",
+          "texto": "un dulce"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Maíz y trigo!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué sentían los pollitos?",
+        "opciones": [
+         {
+          "imagen": "iconos/2600.svg",
+          "texto": "calor"
+         },
+         {
+          "imagen": "iconos/2744.svg",
+          "texto": "frío"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Frío y hambre!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/pollitos-1.svg",
+         "iconos/pollitos-3.svg",
+         "iconos/pollitos-5.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Dónde se duermen los pollitos?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f333.svg",
+          "texto": "en un árbol"
+         },
+         {
+          "imagen": "iconos/1f414.svg",
+          "texto": "bajo las alas de la gallina"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Bajo sus alas, calientitos!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-nombres",
+     "titulo": "¿Quién es?",
+     "plantilla": "escucha-toca",
+     "icono": "personajes/vecino-1.webp",
+     "palabras": [
+      {
+       "es": "Tito",
+       "icono": "personajes/vecino-1.webp",
+       "frase": "Él es Tito.",
+       "en": "Tito"
+      },
+      {
+       "es": "Púa",
+       "icono": "personajes/vecino-2.webp",
+       "frase": "Ella es Púa.",
+       "aceptar": [
+        "pua"
+       ],
+       "en": "Púa"
+      },
+      {
+       "es": "Abu",
+       "icono": "personajes/vecino-3.webp",
+       "frase": "Él es Abu.",
+       "en": "Abu"
+      },
+      {
+       "es": "Nuez",
+       "icono": "personajes/vecino-4.webp",
+       "frase": "Ella es Nuez.",
+       "aceptar": [
+        "nues"
+       ],
+       "en": "Nuez"
+      },
+      {
+       "es": "Caro",
+       "icono": "personajes/vecino-5.webp",
+       "frase": "Ella es Caro.",
+       "en": "Caro"
+      },
+      {
+       "es": "Rayo",
+       "icono": "personajes/vecino-6.webp",
+       "frase": "Él es Rayo.",
+       "en": "Rayo"
+      }
+     ],
+     "x": 1410,
+     "y": 731,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Estos son los vecinos de la página: escucha el nombre y toca a quien se llama así.",
+       "en": "Estos son los vecinos de la página: escucha el nombre y toca a quien se llama así."
+      }
+     ],
+     "familia": {
+      "tema": "mi nombre y el de mis compañeros",
+      "idea": "Pregúntele los nombres de sus compañeros de clase y salúdenlos juntos en voz alta: «¡Hola, Sara!», y luego escriba su nombre en una hoja y que lo decore."
+     }
+    },
+    {
+     "id": "renglon-nombres-2",
+     "titulo": "Cara y nombre",
+     "plantilla": "memoria",
+     "icono": "personajes/vecino-5.webp",
+     "palabras": [
+      {
+       "es": "Tito",
+       "icono": "personajes/vecino-1.webp",
+       "frase": "Él es Tito.",
+       "en": "Tito"
+      },
+      {
+       "es": "Púa",
+       "icono": "personajes/vecino-2.webp",
+       "frase": "Ella es Púa.",
+       "aceptar": [
+        "pua"
+       ],
+       "en": "Púa"
+      },
+      {
+       "es": "Abu",
+       "icono": "personajes/vecino-3.webp",
+       "frase": "Él es Abu.",
+       "en": "Abu"
+      },
+      {
+       "es": "Caro",
+       "icono": "personajes/vecino-5.webp",
+       "frase": "Ella es Caro.",
+       "en": "Caro"
+      }
+     ],
+     "x": 1582,
+     "y": 740,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Gira dos cartas: busca la cara y su nombre.",
+       "en": "Gira dos cartas: busca la cara y su nombre."
+      }
+     ],
+     "familia": {
+      "tema": "mi nombre y el de mis compañeros",
+      "idea": "Pregúntele los nombres de sus compañeros de clase y salúdenlos juntos en voz alta: «¡Hola, Sara!», y luego escriba su nombre en una hoja y que lo decore."
+     },
+     "requiere": "renglon-nombres",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4
+    },
+    {
+     "id": "renglon-nombres-3",
+     "titulo": "Tito busca a Púa",
+     "plantilla": "cuento",
+     "icono": "personajes/vecino-1.webp",
+     "palabras": [
+      {
+       "es": "Tito",
+       "icono": "personajes/vecino-1.webp",
+       "frase": "Él es Tito.",
+       "en": "Tito"
+      },
+      {
+       "es": "Púa",
+       "icono": "personajes/vecino-2.webp",
+       "frase": "Ella es Púa.",
+       "aceptar": [
+        "pua"
+       ],
+       "en": "Púa"
+      }
+     ],
+     "x": 1754,
+     "y": 831,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Este cuento es de dos vecinos de la página, así que escucha sus nombres.",
+       "en": "Este cuento es de dos vecinos de la página, así que escucha sus nombres."
+      }
+     ],
+     "familia": {
+      "tema": "mi nombre y el de mis compañeros",
+      "idea": "Pregúntele los nombres de sus compañeros de clase y salúdenlos juntos en voz alta: «¡Hola, Sara!», y luego escriba su nombre en una hoja y que lo decore."
+     },
+     "requiere": "renglon-nombres-2",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "personajes/vecino-1.webp",
+        "texto": "Tito quiere jugar a la pelota con su amiga Púa."
+       },
+       {
+        "imagen": "iconos/tito-2.svg",
+        "texto": "Toca la puerta: toc, toc, ¿quién es?, ¡soy Tito!"
+       },
+       {
+        "imagen": "personajes/vecino-2.webp",
+        "texto": "Púa sale y dice: ¡Hola, Tito! ¿Jugamos?"
+       },
+       {
+        "imagen": "iconos/tito-4.svg",
+        "texto": "Juegan con la pelota hasta que llega la noche."
+       },
+       {
+        "imagen": "personajes/vecino-1.webp",
+        "texto": "Tito se despide: ¡Adiós, Púa! Mañana jugamos otra vez."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Con quién quería jugar Tito?",
+        "opciones": [
+         {
+          "imagen": "personajes/vecino-3.webp",
+          "texto": "Abu"
+         },
+         {
+          "imagen": "personajes/vecino-2.webp",
+          "texto": "Púa"
+         },
+         {
+          "imagen": "personajes/vecino-4.webp",
+          "texto": "Nuez"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Con Púa!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿A qué jugaron?",
+        "opciones": [
+         {
+          "imagen": "iconos/1fa81.svg",
+          "texto": "cometa"
+         },
+         {
+          "imagen": "iconos/1f9e9.svg",
+          "texto": "rompecabezas"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "pelota"
+         }
+        ],
+        "correcta": 2,
+        "bien": "¡A la pelota!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/tito-2.svg",
+         "personajes/vecino-2.webp",
+         "iconos/tito-4.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dijo Tito al irse?",
+        "opciones": [
+         {
+          "imagen": "iconos/buenos-dias.svg",
+          "texto": "¡Buenos días!"
+         },
+         {
+          "imagen": "iconos/adios.svg",
+          "texto": "¡Adiós!"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Adiós, Púa!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-naturaleza",
+     "titulo": "Escucha la naturaleza",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f438.svg",
+     "palabras": [
+      {
+       "es": "plic plic",
+       "icono": "iconos/1f327.svg",
+       "frase": "La lluvia hace plic plic.",
+       "aceptar": [
+        "plic",
+        "plip plip"
+       ],
+       "en": "plic plic"
+      },
+      {
+       "es": "bzz",
+       "icono": "iconos/1f41d.svg",
+       "frase": "La abeja hace bzz.",
+       "aceptar": [
+        "bzzz",
+        "zzz",
+        "bss"
+       ],
+       "en": "bzz"
+      },
+      {
+       "es": "croac",
+       "icono": "iconos/1f438.svg",
+       "frase": "La rana hace croac.",
+       "aceptar": [
+        "croac croac",
+        "croá"
+       ],
+       "en": "croac"
+      },
+      {
+       "es": "uh uh",
+       "icono": "iconos/1f989.svg",
+       "frase": "El búho hace uh uh.",
+       "aceptar": [
+        "uh",
+        "uu uu"
+       ],
+       "en": "uh uh"
+      },
+      {
+       "es": "fiu fiu",
+       "icono": "iconos/1f32c.svg",
+       "frase": "El viento hace fiu fiu.",
+       "aceptar": [
+        "fiu",
+        "shhh"
+       ],
+       "en": "fiu fiu"
+      }
+     ],
+     "x": 757,
+     "y": 2079,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Cierra los ojos, escucha el sonido y toca el dibujo.",
+       "en": "Cierra los ojos, escucha el sonido y toca el dibujo."
+      }
+     ],
+     "familia": {
+      "tema": "escuchar en silencio",
+      "idea": "Salgan al patio o a la ventana, cierren los ojos un ratico y cuenten lo que oyen: pájaros, lluvia, viento, y luego imiten los sonidos."
+     }
+    },
+    {
+     "id": "renglon-naturaleza-2",
+     "titulo": "Suena como la naturaleza",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f989.svg",
+     "palabras": [
+      {
+       "es": "plic plic",
+       "icono": "iconos/1f327.svg",
+       "frase": "La lluvia hace plic plic.",
+       "aceptar": [
+        "plic",
+        "plip plip"
+       ],
+       "en": "plic plic"
+      },
+      {
+       "es": "bzz",
+       "icono": "iconos/1f41d.svg",
+       "frase": "La abeja hace bzz.",
+       "aceptar": [
+        "bzzz",
+        "zzz",
+        "bss"
+       ],
+       "en": "bzz"
+      },
+      {
+       "es": "croac",
+       "icono": "iconos/1f438.svg",
+       "frase": "La rana hace croac.",
+       "aceptar": [
+        "croac croac",
+        "croá"
+       ],
+       "en": "croac"
+      },
+      {
+       "es": "uh uh",
+       "icono": "iconos/1f989.svg",
+       "frase": "El búho hace uh uh.",
+       "aceptar": [
+        "uh",
+        "uu uu"
+       ],
+       "en": "uh uh"
+      },
+      {
+       "es": "fiu fiu",
+       "icono": "iconos/1f32c.svg",
+       "frase": "El viento hace fiu fiu.",
+       "aceptar": [
+        "fiu",
+        "shhh"
+       ],
+       "en": "fiu fiu"
+      }
+     ],
+     "x": 929,
+     "y": 2059,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha y hazlo con tu voz, ¡cada intento cuenta!",
+       "en": "Escucha y hazlo con tu voz, ¡cada intento cuenta!"
+      }
+     ],
+     "familia": {
+      "tema": "escuchar en silencio",
+      "idea": "Salgan al patio o a la ventana, cierren los ojos un ratico y cuenten lo que oyen: pájaros, lluvia, viento, y luego imiten los sonidos."
+     },
+     "requiere": "renglon-naturaleza"
+    },
+    {
+     "id": "renglon-naturaleza-3",
+     "titulo": "La lluvia llega",
+     "plantilla": "cuento",
+     "icono": "iconos/lluvia-2.svg",
+     "palabras": [
+      {
+       "es": "plic plic",
+       "icono": "iconos/1f327.svg",
+       "frase": "La lluvia hace plic plic.",
+       "aceptar": [
+        "plic",
+        "plip plip"
+       ],
+       "en": "plic plic"
+      },
+      {
+       "es": "croac",
+       "icono": "iconos/1f438.svg",
+       "frase": "La rana hace croac.",
+       "aceptar": [
+        "croac croac",
+        "croá"
+       ],
+       "en": "croac"
+      },
+      {
+       "es": "bzz",
+       "icono": "iconos/1f41d.svg",
+       "frase": "La abeja hace bzz.",
+       "aceptar": [
+        "bzzz",
+        "zzz",
+        "bss"
+       ],
+       "en": "bzz"
+      }
+     ],
+     "x": 929,
+     "y": 2059,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Cierra los ojos un ratico, imagina el cuento y escucha los sonidos.",
+       "en": "Cierra los ojos un ratico, imagina el cuento y escucha los sonidos."
+      }
+     ],
+     "familia": {
+      "tema": "escuchar en silencio",
+      "idea": "Salgan al patio o a la ventana, cierren los ojos un ratico y cuenten lo que oyen: pájaros, lluvia, viento, y luego imiten los sonidos."
+     },
+     "requiere": "renglon-naturaleza-2",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/lluvia-1.svg",
+        "texto": "El cielo se pone gris y, ¡fuuu!, sopla el viento."
+       },
+       {
+        "imagen": "iconos/lluvia-2.svg",
+        "texto": "Plic, plic, plic: empieza a llover."
+       },
+       {
+        "imagen": "iconos/lluvia-3.svg",
+        "texto": "La rana salta feliz: ¡croac, croac!"
+       },
+       {
+        "imagen": "iconos/lluvia-4.svg",
+        "texto": "La abeja se esconde dentro de una flor."
+       },
+       {
+        "imagen": "iconos/lluvia-5.svg",
+        "texto": "Sale el sol y aparece el arcoíris."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué sonido hace la lluvia?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f327.svg",
+          "texto": "plic, plic"
+         },
+         {
+          "imagen": "iconos/1f415.svg",
+          "texto": "guau, guau"
+         },
+         {
+          "imagen": "iconos/1f514.svg",
+          "texto": "din, don"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Plic, plic, plic!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién saltó feliz?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41d.svg",
+          "texto": "la abeja"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "la rana"
+         },
+         {
+          "imagen": "iconos/1f989.svg",
+          "texto": "el búho"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡La rana! Croac, croac."
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/lluvia-1.svg",
+         "iconos/lluvia-2.svg",
+         "iconos/lluvia-5.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué apareció al final?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f319.svg",
+          "texto": "la luna"
+         },
+         {
+          "imagen": "iconos/1f308.svg",
+          "texto": "el arcoíris"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡El arcoíris!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-pozo",
+     "titulo": "El pozo de los sonidos",
+     "plantilla": "memoria",
+     "icono": "mundo/objeto-6.webp",
+     "palabras": [],
+     "palabrasDe": [
+      "renglon-saludos",
+      "renglon-saludos-2",
+      "renglon-animales",
+      "renglon-animales-2",
+      "renglon-cosas",
+      "renglon-cosas-2",
+      "renglon-rondas",
+      "renglon-rondas-2",
+      "renglon-nombres",
+      "renglon-nombres-2",
+      "renglon-naturaleza"
+     ],
+     "requiereAlguna": [
+      "renglon-saludos",
+      "renglon-animales",
+      "renglon-cosas",
+      "renglon-rondas",
+      "renglon-nombres"
+     ],
+     "escenaDormida": "pozo-dormido",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4,
+     "antes": [
+      {
+       "quien": "goma",
+       "es": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas.",
+       "en": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas."
+      }
+     ],
+     "opcional": true,
+     "x": 1257,
+     "y": 1405
+    }
+   ],
+   "personajes": {
+    "goma": {
+     "nombre": "Goma",
+     "imagen": "personajes/goma-saludar.webp",
+     "ancho": 96
+    },
+    "tito": {
+     "nombre": "Tito",
+     "imagen": "personajes/vecino-1.webp",
+     "ancho": 67
+    },
+    "pua": {
+     "nombre": "Púa",
+     "imagen": "personajes/vecino-2.webp",
+     "ancho": 66
+    },
+    "abu": {
+     "nombre": "Abu",
+     "imagen": "personajes/vecino-3.webp",
+     "ancho": 78
+    },
+    "nuez": {
+     "nombre": "Nuez",
+     "imagen": "personajes/vecino-4.webp",
+     "ancho": 67
+    },
+    "caro": {
+     "nombre": "Caro",
+     "imagen": "personajes/vecino-5.webp",
+     "ancho": 72
+    },
+    "rayo": {
+     "nombre": "Rayo",
+     "imagen": "personajes/vecino-6.webp",
+     "ancho": 68
+    },
+    "renglon": {
+     "nombre": "Renglón",
+     "imagen": "personajes/renglon-saludar.webp",
+     "ancho": 96
+    }
+   },
+   "idiomaPorAvance": [
+    "es"
+   ],
+   "mundo": {
+    "ancho": 2293,
+    "inicio": {
+     "x": 1020,
+     "y": 2638
+    },
+    "habitantes": [
+     {
+      "id": "goma",
+      "personaje": "goma",
+      "x": 917,
+      "y": 2595,
+      "escena": "goma"
+     },
+     {
+      "id": "renglon",
+      "personaje": "renglon",
+      "x": 1376,
+      "y": 1304,
+      "escena": "renglon"
+     },
+     {
+      "id": "caro",
+      "personaje": "caro",
+      "x": 321,
+      "y": 889,
+      "escena": "caro-listo",
+      "zona": "renglon-saludos",
+      "encargo": {
+       "pide": {
+        "es": "hola",
+        "icono": "iconos/1f44b.svg",
+        "frase": "¡Hola! Así saludo al llegar.",
+        "en": "hola"
+       },
+       "opciones": [
+        {
+         "es": "adiós",
+         "icono": "iconos/adios.svg",
+         "frase": "¡Adiós! Así me despido al irme.",
+         "aceptar": [
+          "adios",
+          "chao",
+          "chau"
+         ],
+         "en": "adiós"
+        },
+        {
+         "es": "hola",
+         "icono": "iconos/1f44b.svg",
+         "frase": "¡Hola! Así saludo al llegar.",
+         "en": "hola"
+        },
+        {
+         "es": "gracias",
+         "icono": "iconos/1f64f.svg",
+         "frase": "Gracias: así digo cuando me ayudan.",
+         "en": "gracias"
+        }
+       ],
+       "x": 757,
+       "y": 837,
+       "escenaPide": "caro-pide",
+       "escenaOtra": "caro-otra",
+       "escenaGracias": "caro-gracias",
+       "escenaListo": "caro-listo"
+      }
+     },
+     {
+      "id": "tito",
+      "personaje": "tito",
+      "x": 1078,
+      "y": 860,
+      "escena": "tito-listo",
+      "zona": "renglon-animales",
+      "encargo": {
+       "pide": {
+        "es": "guau guau",
+        "icono": "iconos/1f415.svg",
+        "frase": "El perro hace guau guau.",
+        "aceptar": [
+         "guau",
+         "wow wow",
+         "wow"
+        ],
+        "en": "guau guau"
+       },
+       "opciones": [
+        {
+         "es": "miau",
+         "icono": "iconos/1f408.svg",
+         "frase": "El gato hace miau.",
+         "aceptar": [
+          "miau miau",
+          "mia"
+         ],
+         "en": "miau"
+        },
+        {
+         "es": "guau guau",
+         "icono": "iconos/1f415.svg",
+         "frase": "El perro hace guau guau.",
+         "aceptar": [
+          "guau",
+          "wow wow",
+          "wow"
+         ],
+         "en": "guau guau"
+        },
+        {
+         "es": "muu",
+         "icono": "iconos/1f404.svg",
+         "frase": "La vaca hace muu.",
+         "aceptar": [
+          "mu",
+          "muuu"
+         ],
+         "en": "muu"
+        }
+       ],
+       "x": 1318,
+       "y": 946,
+       "escenaPide": "tito-pide",
+       "escenaOtra": "tito-otra",
+       "escenaGracias": "tito-gracias",
+       "escenaListo": "tito-listo"
+      }
+     },
+     {
+      "id": "abu",
+      "personaje": "abu",
+      "x": 1811,
+      "y": 874,
+      "escena": "abu-listo",
+      "zona": "renglon-cosas",
+      "encargo": {
+       "pide": {
+        "es": "tic tac",
+        "icono": "iconos/23f0.svg",
+        "frase": "El reloj hace tic tac.",
+        "aceptar": [
+         "tic tac tic tac",
+         "tictac"
+        ],
+        "en": "tic tac"
+       },
+       "opciones": [
+        {
+         "es": "din don",
+         "icono": "iconos/1f514.svg",
+         "frase": "La campana hace din don.",
+         "aceptar": [
+          "ding dong",
+          "din dón"
+         ],
+         "en": "din don"
+        },
+        {
+         "es": "tic tac",
+         "icono": "iconos/23f0.svg",
+         "frase": "El reloj hace tic tac.",
+         "aceptar": [
+          "tic tac tic tac",
+          "tictac"
+         ],
+         "en": "tic tac"
+        },
+        {
+         "es": "pum pum",
+         "icono": "iconos/1f941.svg",
+         "frase": "El tambor hace pum pum.",
+         "aceptar": [
+          "pum",
+          "bum bum"
+         ],
+         "en": "pum pum"
+        }
+       ],
+       "x": 1605,
+       "y": 774,
+       "escenaPide": "abu-pide",
+       "escenaOtra": "abu-otra",
+       "escenaGracias": "abu-gracias",
+       "escenaListo": "abu-listo"
+      }
+     },
+     {
+      "id": "pua",
+      "personaje": "pua",
+      "x": 1926,
+      "y": 1720,
+      "escena": "pua-listo",
+      "zona": "renglon-rondas",
+      "encargo": {
+       "pide": {
+        "es": "los pollitos",
+        "icono": "iconos/1f425.svg",
+        "frase": "Los pollitos dicen pío, pío, pío.",
+        "en": "los pollitos"
+       },
+       "opciones": [
+        {
+         "es": "arroz con leche",
+         "icono": "iconos/1f35a.svg",
+         "frase": "Arroz con leche, me quiero casar.",
+         "en": "arroz con leche"
+        },
+        {
+         "es": "los pollitos",
+         "icono": "iconos/1f425.svg",
+         "frase": "Los pollitos dicen pío, pío, pío.",
+         "en": "los pollitos"
+        },
+        {
+         "es": "el patio de mi casa",
+         "icono": "iconos/1f3e1.svg",
+         "frase": "El patio de mi casa es particular.",
+         "en": "el patio de mi casa"
+        }
+       ],
+       "x": 1559,
+       "y": 1304,
+       "escenaPide": "pua-pide",
+       "escenaOtra": "pua-otra",
+       "escenaGracias": "pua-gracias",
+       "escenaListo": "pua-listo"
+      }
+     },
+     {
+      "id": "nuez",
+      "personaje": "nuez",
+      "x": 573,
+      "y": 1606,
+      "escena": "nuez-listo",
+      "zona": "renglon-nombres",
+      "encargo": {
+       "pide": {
+        "es": "Rayo",
+        "icono": "personajes/vecino-6.webp",
+        "frase": "Él es Rayo.",
+        "en": "Rayo"
+       },
+       "opciones": [
+        {
+         "es": "Tito",
+         "icono": "personajes/vecino-1.webp",
+         "frase": "Él es Tito.",
+         "en": "Tito"
+        },
+        {
+         "es": "Rayo",
+         "icono": "personajes/vecino-6.webp",
+         "frase": "Él es Rayo.",
+         "en": "Rayo"
+        },
+        {
+         "es": "Caro",
+         "icono": "personajes/vecino-5.webp",
+         "frase": "Ella es Caro.",
+         "en": "Caro"
+        }
+       ],
+       "x": 848,
+       "y": 2007,
+       "escenaPide": "nuez-pide",
+       "escenaOtra": "nuez-otra",
+       "escenaGracias": "nuez-gracias",
+       "escenaListo": "nuez-listo"
+      }
+     },
+     {
+      "id": "rayo",
+      "personaje": "rayo",
+      "x": 1078,
+      "y": 2208,
+      "escena": "rayo"
+     }
+    ],
+    "luciernagas": [],
+    "mapa": "fondos/pagina-1.webp",
+    "alto": 2867,
+    "tiposArbol": [],
+    "arboles": [],
+    "luces": [
+     {
+      "x": 1146,
+      "y": 1433,
+      "radio": 5160
+     }
+    ],
+    "radioLuzMision": 420,
+    "criaturas": [
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 1146,
+      "y": 2724,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.8,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      }
+     },
+     {
+      "imagen": "mundo/animal-2.webp",
+      "ancho": 46,
+      "x": 1284,
+      "y": 2523,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.9,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-2.webp",
+       "pronuncia": "bá-ter-flai"
+      }
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 559,
+      "y": 690,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.0,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "renglon-saludos"
+     },
+     {
+      "imagen": "mundo/animal-2.webp",
+      "ancho": 46,
+      "x": 828,
+      "y": 650,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.1,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-2.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "renglon-saludos-2"
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 857,
+      "y": 684,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.2000000000000002,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "renglon-saludos-3"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 587,
+      "y": 1473,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.4,
+      "palabra": {
+       "en": "abeja",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "renglon-animales"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 674,
+      "y": 1501,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5,
+      "palabra": {
+       "en": "abeja",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "renglon-animales-2"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 989,
+      "y": 1530,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5999999999999999,
+      "palabra": {
+       "en": "abeja",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "renglon-animales-3"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 720,
+      "y": 899,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "rana",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "renglon-cosas"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 1046,
+      "y": 919,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "rana",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "renglon-cosas-2"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 1109,
+      "y": 899,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "rana",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "renglon-cosas-3"
+     },
+     {
+      "imagen": "mundo/animal-6.webp",
+      "ancho": 58,
+      "x": 1711,
+      "y": 1587,
+      "radio": 260,
+      "movimiento": "planea",
+      "rapidez": 0.3,
+      "palabra": {
+       "en": "pájaro",
+       "es": "pájaro",
+       "icono": "mundo/animal-6.webp",
+       "pronuncia": "berd"
+      },
+      "aparece": "renglon-rondas"
+     },
+     {
+      "imagen": "mundo/animal-6.webp",
+      "ancho": 58,
+      "x": 1751,
+      "y": 1659,
+      "radio": 260,
+      "movimiento": "planea",
+      "rapidez": 0.26,
+      "palabra": {
+       "en": "pájaro",
+       "es": "pájaro",
+       "icono": "mundo/animal-6.webp",
+       "pronuncia": "berd"
+      },
+      "aparece": "renglon-rondas-2"
+     },
+     {
+      "imagen": "mundo/animal-4.webp",
+      "ancho": 84,
+      "x": 2009,
+      "y": 1573,
+      "radio": 240,
+      "movimiento": "planea",
+      "rapidez": 0.2,
+      "palabra": {
+       "en": "búho",
+       "es": "búho",
+       "icono": "mundo/animal-4.webp",
+       "pronuncia": "aul"
+      },
+      "aparece": "renglon-rondas-3"
+     },
+     {
+      "imagen": "mundo/animal-4.webp",
+      "ancho": 84,
+      "x": 1350,
+      "y": 641,
+      "radio": 220,
+      "movimiento": "planea",
+      "rapidez": 0.18,
+      "palabra": {
+       "en": "búho",
+       "es": "búho",
+       "icono": "mundo/animal-4.webp",
+       "pronuncia": "aul"
+      },
+      "aparece": "renglon-nombres"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 1642,
+      "y": 650,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5,
+      "palabra": {
+       "en": "abeja",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "renglon-nombres-2"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 1694,
+      "y": 741,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5999999999999999,
+      "palabra": {
+       "en": "abeja",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "renglon-nombres-3"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 817,
+      "y": 1989,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "rana",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "renglon-naturaleza"
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 869,
+      "y": 1969,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.8,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "renglon-naturaleza-3"
+     },
+     {
+      "imagen": "mundo/animal-2.webp",
+      "ancho": 46,
+      "x": 1317,
+      "y": 1315,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.9,
+      "palabra": {
+       "en": "mariposa",
+       "es": "mariposa",
+       "icono": "mundo/animal-2.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "renglon-pozo"
+     }
+    ],
+    "objetos": [
+     {
+      "imagen": "pagina/parque.webp",
+      "ancho": 280,
+      "x": 1811,
+      "y": 1571,
+      "choque": 80,
+      "zona": "renglon-rondas"
+     },
+     {
+      "imagen": "pagina/torre.webp",
+      "ancho": 150,
+      "x": 825,
+      "y": 1978,
+      "choque": 50,
+      "zona": "renglon-naturaleza"
+     },
+     {
+      "imagen": "pagina/pozo.webp",
+      "ancho": 150,
+      "x": 1250,
+      "y": 1333,
+      "choque": 45,
+      "zona": "renglon-pozo"
+     },
+     {
+      "imagen": "pagina/buzon.webp",
+      "ancho": 90,
+      "x": 791,
+      "y": 2494,
+      "choque": 20,
+      "zona": "renglon-naturaleza"
+     },
+     {
+      "imagen": "pagina/puente.webp",
+      "ancho": 200,
+      "x": 2144,
+      "y": 2041,
+      "choque": 0,
+      "zona": "renglon-rondas-3"
+     },
+     {
+      "imagen": "pagina/banca.webp",
+      "ancho": 110,
+      "x": 1192,
+      "y": 2595,
+      "choque": 30,
+      "zona": "renglon-naturaleza-3"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1043,
+      "y": 751,
+      "choque": 0,
+      "aparece": "renglon-saludos-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1032,
+      "y": 1534,
+      "choque": 0,
+      "aparece": "renglon-animales-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1284,
+      "y": 1104,
+      "choque": 0,
+      "aparece": "renglon-cosas-2"
+     },
+     {
+      "imagen": "pagina/banca.webp",
+      "ancho": 100,
+      "x": 1605,
+      "y": 1792,
+      "choque": 0,
+      "aparece": "renglon-rondas-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1697,
+      "y": 946,
+      "choque": 0,
+      "aparece": "renglon-nombres-2"
+     },
+     {
+      "imagen": "pagina/banca.webp",
+      "ancho": 100,
+      "x": 1468,
+      "y": 860,
+      "choque": 0,
+      "aparece": "renglon-nombres-3"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 963,
+      "y": 2179,
+      "choque": 0,
+      "aparece": "renglon-naturaleza-3"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1146,
+      "y": 1276,
+      "choque": 0,
+      "aparece": "renglon-pozo"
+     }
+    ],
+    "colorPenumbra": "rgb(0 0 0 / 0)",
+    "celda": 20,
+    "agua": [],
+    "frente": [],
+    "huellas": [
+     {
+      "x": 774,
+      "y": 800,
+      "icono": "iconos/cuento-1.svg",
+      "mision": "renglon-saludos"
+     },
+     {
+      "x": 762,
+      "y": 743,
+      "icono": "iconos/cuento-1.svg",
+      "mision": "renglon-saludos"
+     },
+     {
+      "x": 762,
+      "y": 743,
+      "icono": "iconos/cuento-1.svg",
+      "mision": "renglon-saludos"
+     },
+     {
+      "x": 1181,
+      "y": 1680,
+      "icono": "iconos/1f415.svg",
+      "mision": "renglon-animales"
+     },
+     {
+      "x": 975,
+      "y": 1608,
+      "icono": "iconos/1f415.svg",
+      "mision": "renglon-animales"
+     },
+     {
+      "x": 780,
+      "y": 1565,
+      "icono": "iconos/1f415.svg",
+      "mision": "renglon-animales"
+     },
+     {
+      "x": 1284,
+      "y": 968,
+      "icono": "iconos/1f514.svg",
+      "mision": "renglon-cosas"
+     },
+     {
+      "x": 1089,
+      "y": 993,
+      "icono": "iconos/1f514.svg",
+      "mision": "renglon-cosas"
+     },
+     {
+      "x": 1089,
+      "y": 993,
+      "icono": "iconos/1f514.svg",
+      "mision": "renglon-cosas"
+     },
+     {
+      "x": 1536,
+      "y": 1276,
+      "icono": "iconos/1f425.svg",
+      "mision": "renglon-rondas"
+     },
+     {
+      "x": 1662,
+      "y": 1419,
+      "icono": "iconos/1f425.svg",
+      "mision": "renglon-rondas"
+     },
+     {
+      "x": 1748,
+      "y": 1548,
+      "icono": "iconos/1f425.svg",
+      "mision": "renglon-rondas"
+     },
+     {
+      "x": 1353,
+      "y": 763,
+      "icono": "personajes/vecino-1.webp",
+      "mision": "renglon-nombres"
+     },
+     {
+      "x": 1502,
+      "y": 755,
+      "icono": "personajes/vecino-1.webp",
+      "mision": "renglon-nombres"
+     },
+     {
+      "x": 1662,
+      "y": 798,
+      "icono": "personajes/vecino-1.webp",
+      "mision": "renglon-nombres"
+     },
+     {
+      "x": 1032,
+      "y": 1935,
+      "icono": "iconos/1f438.svg",
+      "mision": "renglon-naturaleza"
+     },
+     {
+      "x": 900,
+      "y": 2000,
+      "icono": "iconos/1f438.svg",
+      "mision": "renglon-naturaleza"
+     },
+     {
+      "x": 900,
+      "y": 2000,
+      "icono": "iconos/1f438.svg",
+      "mision": "renglon-naturaleza"
+     }
+    ],
+    "caminable": {
+     "celda": 20,
+     "ancho": 115,
+     "alto": 144,
+     "filas": [
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "36,5,34,8,32",
+      "34,9,31,10,31",
+      "33,11,29,12,30",
+      "32,13,27,14,29",
+      "32,13,23,18,29",
+      "31,15,16,25,28",
+      "31,15,12,29,28",
+      "31,15,7,34,28",
+      "24,64,27",
+      "12,78,25",
+      "10,81,24",
+      "9,61,2,20,23",
+      "9,61,3,19,23",
+      "9,49,5,8,3,19,22",
+      "9,45,9,8,4,8,2,9,21",
+      "8,17,16,14,6,11,6,2,6,9,20",
+      "8,7,26,31,15,9,19",
+      "8,7,25,33,14,10,18",
+      "8,7,25,33,15,10,17",
+      "8,7,25,33,16,10,16",
+      "7,8,25,34,16,9,16",
+      "7,7,26,26,1,7,17,8,16",
+      "7,7,27,21,5,7,18,7,16",
+      "7,7,27,14,12,8,17,8,15",
+      "6,8,28,12,14,7,18,7,15",
+      "6,7,30,10,15,7,18,7,15",
+      "6,7,31,8,16,8,17,7,15",
+      "6,8,55,7,17,7,15",
+      "7,7,55,8,16,7,15",
+      "7,7,55,9,15,7,15",
+      "7,7,56,9,14,7,15",
+      "7,7,56,9,15,7,14",
+      "7,7,55,11,14,7,14",
+      "8,7,45,6,3,12,13,7,14",
+      "8,7,43,24,12,7,14",
+      "8,7,43,25,10,8,14",
+      "8,7,42,27,9,7,15",
+      "8,7,42,28,7,8,15",
+      "8,8,41,19,1,9,6,8,15",
+      "9,7,41,18,2,9,6,7,16",
+      "9,7,41,18,3,9,4,8,16",
+      "9,7,17,7,18,17,4,9,3,7,17",
+      "9,7,15,11,16,9,1,7,5,9,1,8,17",
+      "9,7,14,13,17,6,2,7,6,8,1,8,17",
+      "10,7,4,23,23,8,6,16,18",
+      "10,35,21,8,8,15,18",
+      "10,38,18,8,9,13,19",
+      "10,41,14,8,10,14,18",
+      "10,44,11,8,9,16,17",
+      "11,46,7,8,10,16,17",
+      "11,49,3,9,10,16,17",
+      "13,8,8,33,1,8,11,16,17",
+      "30,40,12,16,17",
+      "30,13,4,23,12,16,17",
+      "31,11,8,25,7,16,17",
+      "33,8,12,26,3,16,17",
+      "36,2,18,26,1,14,18",
+      "57,40,18",
+      "56,40,19",
+      "55,40,20",
+      "54,11,4,24,22",
+      "53,10,12,19,21",
+      "52,10,16,18,19",
+      "50,11,20,16,18",
+      "49,11,24,15,1,5,10",
+      "39,5,3,12,28,19,9",
+      "38,20,30,19,8",
+      "37,21,32,18,7",
+      "36,21,35,17,6",
+      "35,22,37,15,6",
+      "35,21,39,14,6",
+      "35,21,39,14,6",
+      "35,21,39,14,6",
+      "35,20,40,14,6",
+      "35,20,41,12,7",
+      "36,18,43,10,8",
+      "35,19,44,8,9",
+      "34,12,1,7,45,6,10",
+      "34,11,2,7,61",
+      "33,8,6,7,61",
+      "33,8,6,7,61",
+      "32,8,7,7,61",
+      "32,8,8,7,60",
+      "31,8,9,7,60",
+      "31,8,9,7,60",
+      "32,8,8,7,60",
+      "32,8,8,7,60",
+      "33,7,8,7,60",
+      "33,8,7,7,60",
+      "34,13,1,7,60",
+      "34,21,60",
+      "35,20,60",
+      "35,20,60",
+      "36,19,60",
+      "36,19,60",
+      "36,19,60",
+      "36,18,61",
+      "36,18,61",
+      "36,18,61",
+      "37,17,61",
+      "37,17,61",
+      "38,16,61",
+      "40,14,61",
+      "42,3,2,7,61",
+      "48,5,62",
+      "48,4,63",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115"
+     ]
+    },
+    "letreros": [
+     {
+      "x": 1078,
+      "y": 2437,
+      "lleva": [
+       {
+        "mision": "renglon-naturaleza",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": -117
+       },
+       {
+        "mision": "renglon-animales",
+        "color": "#f6c744",
+        "nombre": "amarillo",
+        "giro": -117
+       },
+       {
+        "mision": "puente",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": -117
+       }
+      ]
+     },
+     {
+      "x": 1215,
+      "y": 1835,
+      "lleva": [
+       {
+        "mision": "renglon-animales",
+        "color": "#f6c744",
+        "nombre": "amarillo",
+        "giro": -133
+       },
+       {
+        "mision": "puente",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": -30
+       },
+       {
+        "mision": "renglon-naturaleza",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": 162
+       }
+      ]
+     },
+     {
+      "x": 1525,
+      "y": 1233,
+      "lleva": [
+       {
+        "mision": "renglon-pozo",
+        "color": "#5696de",
+        "nombre": "azul",
+        "giro": 150
+       },
+       {
+        "mision": "renglon-rondas",
+        "color": "#6ebe78",
+        "nombre": "verde",
+        "giro": 67
+       },
+       {
+        "mision": "renglon-cosas",
+        "color": "#e25c54",
+        "nombre": "rojo",
+        "giro": -133
+       }
+      ]
+     },
+     {
+      "x": 1433,
+      "y": 860,
+      "lleva": [
+       {
+        "mision": "renglon-cosas",
+        "color": "#e25c54",
+        "nombre": "rojo",
+        "giro": -150
+       },
+       {
+        "mision": "renglon-saludos",
+        "color": "#f08ca0",
+        "nombre": "rosado",
+        "giro": -150
+       },
+       {
+        "mision": "renglon-nombres",
+        "color": "#f5a050",
+        "nombre": "naranja",
+        "giro": -90
+       }
+      ]
+     },
+     {
+      "x": 848,
+      "y": 903,
+      "lleva": [
+       {
+        "mision": "renglon-saludos",
+        "color": "#f08ca0",
+        "nombre": "rosado",
+        "giro": -153
+       }
+      ]
+     }
+    ],
+    "mapaLapiz": "fondos/pagina-1-lapiz.webp",
+    "atajos": [
+     {
+      "zona": "renglon-nombres-3",
+      "bloqueos": [
+       {
+        "x": 1862,
+        "y": 972,
+        "r": 85
+       },
+       {
+        "x": 1909,
+        "y": 1389,
+        "r": 85
+       }
+      ]
+     },
+     {
+      "zona": "renglon-rondas-3",
+      "bloqueos": [
+       {
+        "x": 709,
+        "y": 2261,
+        "r": 85
+       },
+       {
+        "x": 716,
+        "y": 2316,
+        "r": 85
+       }
+      ]
+     },
+     {
+      "zona": "renglon-animales-3",
+      "bloqueos": [
+       {
+        "x": 213,
+        "y": 1039,
+        "r": 85
+       },
+       {
+        "x": 461,
+        "y": 1559,
+        "r": 85
+       }
+      ]
+     }
+    ],
+    "manchas": [
+     {
+      "x": 0,
+      "y": 0,
+      "r": 300,
+      "zona": "renglon-saludos",
+      "retraso": 0.71
+     },
+     {
+      "x": 300,
+      "y": 0,
+      "r": 300,
+      "zona": "renglon-saludos",
+      "retraso": 0.6
+     },
+     {
+      "x": 600,
+      "y": 0,
+      "r": 300,
+      "zona": "renglon-saludos-2",
+      "retraso": 0.54
+     },
+     {
+      "x": 900,
+      "y": 0,
+      "r": 300,
+      "zona": "renglon-saludos-2",
+      "retraso": 0.54
+     },
+     {
+      "x": 1200,
+      "y": 0,
+      "r": 300,
+      "zona": "renglon-nombres",
+      "retraso": 0.54
+     },
+     {
+      "x": 1500,
+      "y": 0,
+      "r": 300,
+      "zona": "renglon-nombres",
+      "retraso": 0.53
+     },
+     {
+      "x": 1800,
+      "y": 0,
+      "r": 300,
+      "zona": "renglon-nombres-2",
+      "retraso": 0.55
+     },
+     {
+      "x": 2100,
+      "y": 0,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.64
+     },
+     {
+      "x": 2400,
+      "y": 0,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.75
+     },
+     {
+      "x": 0,
+      "y": 300,
+      "r": 300,
+      "zona": "renglon-saludos",
+      "retraso": 0.56
+     },
+     {
+      "x": 300,
+      "y": 300,
+      "r": 300,
+      "zona": "renglon-saludos",
+      "retraso": 0.41
+     },
+     {
+      "x": 600,
+      "y": 300,
+      "r": 300,
+      "zona": "renglon-saludos-2",
+      "retraso": 0.34
+     },
+     {
+      "x": 900,
+      "y": 300,
+      "r": 300,
+      "zona": "renglon-saludos-2",
+      "retraso": 0.33
+     },
+     {
+      "x": 1200,
+      "y": 300,
+      "r": 300,
+      "zona": "renglon-nombres",
+      "retraso": 0.34
+     },
+     {
+      "x": 1500,
+      "y": 300,
+      "r": 300,
+      "zona": "renglon-nombres",
+      "retraso": 0.31
+     },
+     {
+      "x": 1800,
+      "y": 300,
+      "r": 300,
+      "zona": "renglon-nombres-2",
+      "retraso": 0.35
+     },
+     {
+      "x": 2100,
+      "y": 300,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.45
+     },
+     {
+      "x": 2400,
+      "y": 300,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.6
+     },
+     {
+      "x": 0,
+      "y": 600,
+      "r": 300,
+      "zona": "renglon-saludos",
+      "retraso": 0.46
+     },
+     {
+      "x": 300,
+      "y": 600,
+      "r": 300,
+      "zona": "renglon-saludos",
+      "retraso": 0.26
+     },
+     {
+      "x": 600,
+      "y": 600,
+      "r": 300,
+      "zona": "renglon-saludos",
+      "retraso": 0.13
+     },
+     {
+      "x": 900,
+      "y": 600,
+      "r": 300,
+      "zona": "renglon-saludos-3",
+      "retraso": 0.12
+     },
+     {
+      "x": 1200,
+      "y": 600,
+      "r": 300,
+      "zona": "renglon-nombres",
+      "retraso": 0.18
+     },
+     {
+      "x": 1500,
+      "y": 600,
+      "r": 300,
+      "zona": "renglon-nombres",
+      "retraso": 0.11
+     },
+     {
+      "x": 1800,
+      "y": 600,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.17
+     },
+     {
+      "x": 2100,
+      "y": 600,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.3
+     },
+     {
+      "x": 2400,
+      "y": 600,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.49
+     },
+     {
+      "x": 0,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-saludos",
+      "retraso": 0.45
+     },
+     {
+      "x": 300,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-saludos",
+      "retraso": 0.09
+     },
+     {
+      "x": 900,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-saludos-3",
+      "retraso": 0.09
+     },
+     {
+      "x": 1200,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-cosas-3",
+      "retraso": 0.07
+     },
+     {
+      "x": 1500,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-nombres-2",
+      "retraso": 0.13
+     },
+     {
+      "x": 1800,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 2100,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.25
+     },
+     {
+      "x": 2400,
+      "y": 900,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.46
+     },
+     {
+      "x": 0,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 300,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-cosas",
+      "retraso": 0.2
+     },
+     {
+      "x": 900,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-cosas-2",
+      "retraso": 0.15
+     },
+     {
+      "x": 1200,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-pozo",
+      "retraso": 0.15
+     },
+     {
+      "x": 1500,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-pozo",
+      "retraso": 0.23
+     },
+     {
+      "x": 1800,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 2100,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 2400,
+      "y": 1200,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.46
+     },
+     {
+      "x": 0,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-animales",
+      "retraso": 0.38
+     },
+     {
+      "x": 300,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 900,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-pozo",
+      "retraso": 0.08
+     },
+     {
+      "x": 1500,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-rondas",
+      "retraso": 0.17
+     },
+     {
+      "x": 1800,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 2100,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-nombres-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 2400,
+      "y": 1500,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.34
+     },
+     {
+      "x": 0,
+      "y": 1800,
+      "r": 300,
+      "zona": "renglon-animales",
+      "retraso": 0.41
+     },
+     {
+      "x": 300,
+      "y": 1800,
+      "r": 300,
+      "zona": "renglon-animales",
+      "retraso": 0.23
+     },
+     {
+      "x": 600,
+      "y": 1800,
+      "r": 300,
+      "zona": "renglon-animales",
+      "retraso": 0.18
+     },
+     {
+      "x": 900,
+      "y": 1800,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.13
+     },
+     {
+      "x": 1200,
+      "y": 1800,
+      "r": 300,
+      "zona": "renglon-animales-3",
+      "retraso": 0.23
+     },
+     {
+      "x": 1500,
+      "y": 1800,
+      "r": 300,
+      "zona": "renglon-rondas",
+      "retraso": 0.14
+     },
+     {
+      "x": 1800,
+      "y": 1800,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.04
+     },
+     {
+      "x": 2100,
+      "y": 1800,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.15
+     },
+     {
+      "x": 2400,
+      "y": 1800,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.34
+     },
+     {
+      "x": 0,
+      "y": 2100,
+      "r": 300,
+      "zona": "renglon-animales",
+      "retraso": 0.54
+     },
+     {
+      "x": 300,
+      "y": 2100,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.33
+     },
+     {
+      "x": 600,
+      "y": 2100,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 900,
+      "y": 2100,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 2100,
+      "r": 300,
+      "zona": "renglon-naturaleza-3",
+      "retraso": 0.2
+     },
+     {
+      "x": 1500,
+      "y": 2100,
+      "r": 300,
+      "zona": "renglon-rondas",
+      "retraso": 0.32
+     },
+     {
+      "x": 1800,
+      "y": 2100,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.25
+     },
+     {
+      "x": 2100,
+      "y": 2100,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.32
+     },
+     {
+      "x": 2400,
+      "y": 2100,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.45
+     },
+     {
+      "x": 0,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.59
+     },
+     {
+      "x": 300,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 900,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-naturaleza-3",
+      "retraso": 0.31
+     },
+     {
+      "x": 1500,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-naturaleza-3",
+      "retraso": 0.48
+     },
+     {
+      "x": 1800,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.47
+     },
+     {
+      "x": 2100,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.51
+     },
+     {
+      "x": 2400,
+      "y": 2400,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.62
+     },
+     {
+      "x": 0,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.7
+     },
+     {
+      "x": 300,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.55
+     },
+     {
+      "x": 600,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.46
+     },
+     {
+      "x": 900,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-rondas-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-naturaleza-3",
+      "retraso": 0.5
+     },
+     {
+      "x": 1500,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-naturaleza-3",
+      "retraso": 0.61
+     },
+     {
+      "x": 1800,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.68
+     },
+     {
+      "x": 2100,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.71
+     },
+     {
+      "x": 2400,
+      "y": 2700,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.8
+     },
+     {
+      "x": 0,
+      "y": 3000,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.85
+     },
+     {
+      "x": 300,
+      "y": 3000,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.73
+     },
+     {
+      "x": 600,
+      "y": 3000,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.67
+     },
+     {
+      "x": 900,
+      "y": 3000,
+      "r": 300,
+      "zona": "renglon-naturaleza",
+      "retraso": 0.67
+     },
+     {
+      "x": 1200,
+      "y": 3000,
+      "r": 300,
+      "zona": "renglon-naturaleza-3",
+      "retraso": 0.7
+     },
+     {
+      "x": 1500,
+      "y": 3000,
+      "r": 300,
+      "zona": "renglon-naturaleza-3",
+      "retraso": 0.79
+     },
+     {
+      "x": 1800,
+      "y": 3000,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.89
+     },
+     {
+      "x": 2100,
+      "y": 3000,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.92
+     },
+     {
+      "x": 2400,
+      "y": 3000,
+      "r": 300,
+      "zona": "renglon-rondas-2",
+      "retraso": 0.99
+     }
+    ],
+    "tramos": [
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        252,
+        860
+       ],
+       [
+        527,
+        837
+       ],
+       [
+        780,
+        831
+       ],
+       [
+        1032,
+        826
+       ],
+       [
+        1284,
+        774
+       ]
+      ]
+     },
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        1284,
+        774
+       ],
+       [
+        1376,
+        946
+       ],
+       [
+        1468,
+        1204
+       ],
+       [
+        1445,
+        1347
+       ],
+       [
+        1422,
+        1491
+       ],
+       [
+        1284,
+        1720
+       ],
+       [
+        1101,
+        1892
+       ],
+       [
+        1009,
+        2122
+       ],
+       [
+        1032,
+        2380
+       ],
+       [
+        1009,
+        2652
+       ]
+      ]
+     },
+     {
+      "nombre": "rosado",
+      "color": "#f08ca0",
+      "puntos": [
+       [
+        780,
+        831
+       ],
+       [
+        768,
+        768
+       ],
+       [
+        757,
+        717
+       ]
+      ]
+     },
+     {
+      "nombre": "rojo",
+      "color": "#e25c54",
+      "puntos": [
+       [
+        1376,
+        946
+       ],
+       [
+        1192,
+        989
+       ],
+       [
+        986,
+        998
+       ]
+      ]
+     },
+     {
+      "nombre": "amarillo",
+      "color": "#f6c744",
+      "puntos": [
+       [
+        1284,
+        1720
+       ],
+       [
+        1078,
+        1640
+       ],
+       [
+        871,
+        1577
+       ],
+       [
+        688,
+        1554
+       ]
+      ]
+     },
+     {
+      "nombre": "naranja",
+      "color": "#f5a050",
+      "puntos": [
+       [
+        1284,
+        774
+       ],
+       [
+        1422,
+        751
+       ],
+       [
+        1582,
+        760
+       ],
+       [
+        1743,
+        837
+       ]
+      ]
+     },
+     {
+      "nombre": "verde",
+      "color": "#6ebe78",
+      "puntos": [
+       [
+        1468,
+        1204
+       ],
+       [
+        1605,
+        1347
+       ],
+       [
+        1720,
+        1491
+       ],
+       [
+        1777,
+        1606
+       ]
+      ]
+     },
+     {
+      "nombre": "morado",
+      "color": "#a078cd",
+      "puntos": [
+       [
+        1101,
+        1892
+       ],
+       [
+        963,
+        1978
+       ],
+       [
+        837,
+        2021
+       ]
+      ]
+     },
+     {
+      "nombre": "morado",
+      "color": "#a078cd",
+      "puntos": [
+       [
+        1284,
+        1720
+       ],
+       [
+        1513,
+        1763
+       ],
+       [
+        1743,
+        1835
+       ],
+       [
+        1949,
+        1950
+       ],
+       [
+        2064,
+        2021
+       ]
+      ]
+     },
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        1445,
+        1347
+       ],
+       [
+        1284,
+        1353
+       ]
+      ]
+     },
+     {
+      "nombre": "celeste",
+      "color": "#78cdeb",
+      "puntos": [
+       [
+        1743,
+        837
+       ],
+       [
+        1915,
+        1032
+       ],
+       [
+        1949,
+        1290
+       ],
+       [
+        1846,
+        1548
+       ]
+      ],
+      "zona": "renglon-nombres-3"
+     },
+     {
+      "nombre": "café",
+      "color": "#b07a4c",
+      "puntos": [
+       [
+        837,
+        2021
+       ],
+       [
+        699,
+        2279
+       ],
+       [
+        803,
+        2500
+       ]
+      ],
+      "zona": "renglon-rondas-3"
+     },
+     {
+      "nombre": "rojo",
+      "color": "#e25c54",
+      "puntos": [
+       [
+        252,
+        860
+       ],
+       [
+        195,
+        1118
+       ],
+       [
+        275,
+        1563
+       ],
+       [
+        688,
+        1554
+       ]
+      ],
+      "zona": "renglon-animales-3"
+     }
+    ]
+   },
+   "escenas": {
+    "intro": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.",
+       "en": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida."
+      },
+      {
+       "quien": "goma",
+       "es": "Esta es la primera página de Renglón, donde jugamos con las palabras, los sonidos y las canciones.",
+       "en": "Esta es la primera página de Renglón, donde jugamos con las palabras, los sonidos y las canciones."
+      },
+      {
+       "quien": "renglon",
+       "es": "¡Hola!, soy Renglón y me encanta escuchar, hablar y cantar.",
+       "en": "¡Hola!, soy Renglón y me encanta escuchar, hablar y cantar."
+      },
+      {
+       "quien": "goma",
+       "es": "La página está a lápiz: cada misión que terminas la llena de color, ¿empezamos?",
+       "en": "La página está a lápiz: cada misión que terminas la llena de color, ¿empezamos?",
+       "opciones": [
+        {
+         "es": "¡Sí, vamos!",
+         "en": "¡Sí, vamos!",
+         "ir": "elegir"
+        },
+        {
+         "es": "¿Cómo me muevo?",
+         "en": "¿Cómo me muevo?",
+         "ir": "ayuda"
+        }
+       ]
+      }
+     ]
+    },
+    "ayuda": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!",
+       "en": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!"
+      },
+      {
+       "quien": "goma",
+       "es": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.",
+       "en": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir."
+      },
+      {
+       "quien": "goma",
+       "es": "Los vecinos de esta página perdieron algo, ¡ayúdalos a encontrarlo!",
+       "en": "Los vecinos de esta página perdieron algo, ¡ayúdalos a encontrarlo!"
+      }
+     ],
+     "luego": "elegir"
+    },
+    "elegir": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¿A dónde vamos primero? Tú decides.",
+       "en": "¿A dónde vamos primero? Tú decides.",
+       "opciones": [
+        {
+         "es": "Los saludos: camino rosado",
+         "en": "Los saludos: camino rosado",
+         "destino": "renglon-saludos",
+         "icono": "iconos/1f44b.svg"
+        },
+        {
+         "es": "Los animales que suenan: camino amarillo",
+         "en": "Los animales que suenan: camino amarillo",
+         "destino": "renglon-animales",
+         "icono": "iconos/1f415.svg"
+        },
+        {
+         "es": "Las cosas que suenan: camino rojo",
+         "en": "Las cosas que suenan: camino rojo",
+         "destino": "renglon-cosas",
+         "icono": "iconos/1f514.svg"
+        }
+       ]
+      }
+     ]
+    },
+    "despues": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?",
+       "en": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?"
+      }
+     ]
+    },
+    "puente-cerrado": {
+     "lineas": [
+      {
+       "quien": "renglon",
+       "es": "¡Hola! ¡Pronto, la página siguiente!",
+       "en": "¡Hola! ¡Pronto, la página siguiente!"
+      },
+      {
+       "quien": "goma",
+       "es": "Cuando termines todas las misiones de esta página, Renglón la voltea y aparece la siguiente.",
+       "en": "Cuando termines todas las misiones de esta página, Renglón la voltea y aparece la siguiente."
+      }
+     ]
+    },
+    "puente-abierto": {
+     "lineas": [
+      {
+       "quien": "renglon",
+       "es": "¡Lo lograste! ¡Escuchaste, hablaste y cantaste muy bien!",
+       "en": "¡Lo lograste! ¡Escuchaste, hablaste y cantaste muy bien!"
+      },
+      {
+       "quien": "goma",
+       "es": "¡La página está llena!, y la página 2 se abre muy pronto, ¡te esperamos!",
+       "en": "¡La página está llena!, y la página 2 se abre muy pronto, ¡te esperamos!"
+      }
+     ]
+    },
+    "dormida": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.",
+       "en": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino."
+      }
+     ]
+    },
+    "pozo-dormido": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "Termina cualquier misión de un camino y el pozo despertará.",
+       "en": "Termina cualquier misión de un camino y el pozo despertará."
+      }
+     ]
+    },
+    "rayo": {
+     "lineas": [
+      {
+       "quien": "rayo",
+       "es": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...",
+       "en": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente..."
+      },
+      {
+       "quien": "rayo",
+       "es": "...y siempre saludo a todos: ¡hola, hola, hola!",
+       "en": "...y siempre saludo a todos: ¡hola, hola, hola!"
+      },
+      {
+       "quien": "rayo",
+       "es": "Termina todas las misiones de la página y Renglón la voltea.",
+       "en": "Termina todas las misiones de la página y Renglón la voltea."
+      }
+     ]
+    },
+    "caro-pide": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "Hooola..., soy Caro; voy despacito, despacito... y se me perdió una palabra muy importante.",
+       "en": "Hooola..., soy Caro; voy despacito, despacito... y se me perdió una palabra muy importante."
+      },
+      {
+       "quien": "caro",
+       "es": "Es la que digo al llegar, cuando saludo, y está más adelante, en este camino, ¿me la traes?",
+       "en": "Es la que digo al llegar, cuando saludo, y está más adelante, en este camino, ¿me la traes?"
+      }
+     ]
+    },
+    "caro-otra": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "Mmm... esa no es, ¡pero no pasa nada!, porque yo también me equivoco; ¿qué digo cuando llego?",
+       "en": "Mmm... esa no es, ¡pero no pasa nada!, porque yo también me equivoco; ¿qué digo cuando llego?"
+      }
+     ]
+    },
+    "caro-gracias": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "¡Esa es! ¡Hola! Ya puedo saludar a todos.",
+       "en": "¡Esa es! ¡Hola! Ya puedo saludar a todos."
+      },
+      {
+       "quien": "caro",
+       "es": "La guardé en tu álbum, ¡gracias por tomarte tu tiempo conmigo!",
+       "en": "La guardé en tu álbum, ¡gracias por tomarte tu tiempo conmigo!"
+      }
+     ]
+    },
+    "caro-listo": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "Hola, hola... ¿me saludas tú también?",
+       "en": "Hola, hola... ¿me saludas tú también?"
+      }
+     ]
+    },
+    "tito-pide": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "¡Hola, hola!, soy Tito: mi perro se escondió y no lo encuentro.",
+       "en": "¡Hola, hola!, soy Tito: mi perro se escondió y no lo encuentro."
+      },
+      {
+       "quien": "tito",
+       "es": "Hace guau guau, así que búscalo por este camino, ¿sí?",
+       "en": "Hace guau guau, así que búscalo por este camino, ¿sí?"
+      }
+     ]
+    },
+    "tito-otra": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "¡Uy, ese no hace guau guau! Escucha otra vez, sin afán.",
+       "en": "¡Uy, ese no hace guau guau! Escucha otra vez, sin afán."
+      }
+     ]
+    },
+    "tito-gracias": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "¡Guau guau! ¡Ahí estaba mi perro! ¡Gracias, amigo!",
+       "en": "¡Guau guau! ¡Ahí estaba mi perro! ¡Gracias, amigo!"
+      },
+      {
+       "quien": "tito",
+       "es": "Lo guardé en tu álbum.",
+       "en": "Lo guardé en tu álbum."
+      }
+     ]
+    },
+    "tito-listo": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "Guau guau... ¿tú sabes cómo hace el gato?",
+       "en": "Guau guau... ¿tú sabes cómo hace el gato?"
+      }
+     ]
+    },
+    "abu-pide": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "Buenas, amigo, soy Abu y llevo cien años escuchando los sonidos de esta página...",
+       "en": "Buenas, amigo, soy Abu y llevo cien años escuchando los sonidos de esta página..."
+      },
+      {
+       "quien": "abu",
+       "es": "...y hoy se me perdió mi reloj, que hace tic tac y está más adelante: escucha con calma.",
+       "en": "...y hoy se me perdió mi reloj, que hace tic tac y está más adelante: escucha con calma."
+      }
+     ]
+    },
+    "abu-otra": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "Mmm, eso suena distinto, pero los sabios también se equivocan: busca el que hace tic tac.",
+       "en": "Mmm, eso suena distinto, pero los sabios también se equivocan: busca el que hace tic tac."
+      }
+     ]
+    },
+    "abu-gracias": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "¡Tic tac, tic tac! Mi reloj otra vez.",
+       "en": "¡Tic tac, tic tac! Mi reloj otra vez."
+      },
+      {
+       "quien": "abu",
+       "es": "Guárdalo en tu álbum, porque escuchar con calma es un tesoro.",
+       "en": "Guárdalo en tu álbum, porque escuchar con calma es un tesoro."
+      }
+     ]
+    },
+    "abu-listo": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "Tic tac, tic tac... ¿oyes qué más suena por aquí?",
+       "en": "Tic tac, tic tac... ¿oyes qué más suena por aquí?"
+      }
+     ]
+    },
+    "pua-pide": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "¡Hola!, soy Púa y me encanta cantar rondas, pero se me olvidó una...",
+       "en": "¡Hola!, soy Púa y me encanta cantar rondas, pero se me olvidó una..."
+      },
+      {
+       "quien": "pua",
+       "es": "Es la de los pollitos que dicen pío, pío, pío, y está por este camino, ¿me la traes?",
+       "en": "Es la de los pollitos que dicen pío, pío, pío, y está por este camino, ¿me la traes?"
+      }
+     ]
+    },
+    "pua-otra": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "Esa es otra ronda, ¡también es bonita! Pero busco la de los pollitos.",
+       "en": "Esa es otra ronda, ¡también es bonita! Pero busco la de los pollitos."
+      }
+     ]
+    },
+    "pua-gracias": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "¡Los pollitos dicen pío, pío, pío! ¡Gracias!",
+       "en": "¡Los pollitos dicen pío, pío, pío! ¡Gracias!"
+      },
+      {
+       "quien": "pua",
+       "es": "La guardé en tu álbum, ¿la cantamos juntos?",
+       "en": "La guardé en tu álbum, ¿la cantamos juntos?"
+      }
+     ]
+    },
+    "pua-listo": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "Pío, pío, pío... ¡qué bonito es cantar!",
+       "en": "Pío, pío, pío... ¡qué bonito es cantar!"
+      }
+     ]
+    },
+    "nuez-pide": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "¡Hola!, soy Nuez y estoy buscando a mi amigo para jugar...",
+       "en": "¡Hola!, soy Nuez y estoy buscando a mi amigo para jugar..."
+      },
+      {
+       "quien": "nuez",
+       "es": "...se llama Rayo y está más adelante, ¿me ayudas a encontrarlo?",
+       "en": "...se llama Rayo y está más adelante, ¿me ayudas a encontrarlo?"
+      }
+     ]
+    },
+    "nuez-otra": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "Ese es otro vecino, ¡qué bueno conocerlo! Pero busco a Rayo.",
+       "en": "Ese es otro vecino, ¡qué bueno conocerlo! Pero busco a Rayo."
+      }
+     ]
+    },
+    "nuez-gracias": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "¡Rayo! ¡Ahí está! Gracias por ayudarme.",
+       "en": "¡Rayo! ¡Ahí está! Gracias por ayudarme."
+      },
+      {
+       "quien": "nuez",
+       "es": "Lo guardé en tu álbum, ¡y ahora todos somos amigos!",
+       "en": "Lo guardé en tu álbum, ¡y ahora todos somos amigos!"
+      }
+     ]
+    },
+    "nuez-listo": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "Yo soy Nuez, ¿y tú cómo te llamas?",
+       "en": "Yo soy Nuez, ¿y tú cómo te llamas?"
+      }
+     ]
+    },
+    "goma": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¿Te equivocaste? ¡No pasa nada! Soy un borrador: borrar no es perder, es mejorar.",
+       "en": "¿Te equivocaste? ¡No pasa nada! Soy un borrador: borrar no es perder, es mejorar."
+      },
+      {
+       "quien": "goma",
+       "es": "Equivocarse es parte de aprender: dilo conmigo.",
+       "en": "Equivocarse es parte de aprender: dilo conmigo.",
+       "opciones": [
+        {
+         "es": "¡Yo puedo!",
+         "en": "¡Yo puedo!"
+        },
+        {
+         "es": "¡Lo intento otra vez!",
+         "en": "¡Lo intento otra vez!"
+        }
+       ]
+      },
+      {
+       "quien": "goma",
+       "es": "¡Así se dice! Sigue explorando.",
+       "en": "¡Así se dice! Sigue explorando."
+      }
+     ]
+    },
+    "renglon": {
+     "lineas": [
+      {
+       "quien": "renglon",
+       "es": "¡Hola! ¡Qué bueno verte! Escucha: esta página está llena de sonidos.",
+       "en": "¡Hola! ¡Qué bueno verte! Escucha: esta página está llena de sonidos."
+      },
+      {
+       "quien": "goma",
+       "es": "Hay misiones por dibujar y vecinos que necesitan ayuda.",
+       "en": "Hay misiones por dibujar y vecinos que necesitan ayuda."
+      }
+     ],
+     "luego": "elegir"
+    },
+    "atajo": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!",
+       "en": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "periodo-2",
+   "nombre": "Renglón · Estante 2",
+   "guia": "renglon",
+   "personajes": {
+    "renglon": {
+     "nombre": "Renglón",
+     "imagen": "personajes/renglon-saludar.webp",
+     "ancho": 96
+    },
+    "goma": {
+     "nombre": "Goma",
+     "imagen": "personajes/goma-saludar.webp",
+     "ancho": 96
+    }
+   },
+   "bienvenida": "¡Llegamos al valle del río!, donde cantan las garzas, crece el maíz y el agua corre clarita, y vamos a jugar con las rimas, las palmas y los primeros sonidos.",
+   "misiones": [
+    {
+     "id": "renglon-p2-rimas",
+     "titulo": "La garza y la rana",
+     "plantilla": "cuento",
+     "icono": "iconos/garza-1.svg",
+     "palabras": [
+      {
+       "es": "la garza",
+       "icono": "iconos/garza.svg",
+       "frase": "La garza blanca camina por el río.",
+       "en": "la garza"
+      },
+      {
+       "es": "la rana",
+       "icono": "iconos/1f438.svg",
+       "frase": "La rana salta cerca del agua.",
+       "en": "la rana"
+      },
+      {
+       "es": "la caneca",
+       "icono": "iconos/1f5d1.svg",
+       "frase": "La basura va en la caneca.",
+       "en": "la caneca"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Este cuento pasa en el río: escucha cómo suenan las palabras al final.",
+       "en": "Este cuento pasa en el río: escucha cómo suenan las palabras al final."
+      }
+     ],
+     "familia": {
+      "tema": "palabras que riman",
+      "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato», y si no la encuentra, díganla juntos y celébrenlo."
+     },
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/garza-1.svg",
+        "texto": "La garza blanca va por el río, caminando despacio, sin frío."
+       },
+       {
+        "imagen": "iconos/garza-2.svg",
+        "texto": "La rana salta a la rama, y la garza la llama."
+       },
+       {
+        "imagen": "iconos/garza-3.svg",
+        "texto": "En el agua flota un vaso de plástico, ¡pobre río, pobre rana!"
+       },
+       {
+        "imagen": "iconos/garza-4.svg",
+        "texto": "La garza lo saca con el pico y lo lleva a la caneca."
+       },
+       {
+        "imagen": "iconos/garza-5.svg",
+        "texto": "El agua queda clarita y la rana canta: ¡gracias, garza blanca!"
+       },
+       {
+        "imagen": "iconos/garza-6.svg",
+        "texto": "Tú también cuidas el río: la basura va en la caneca, ¡gracias, amigo!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué suena igual al final que río?",
+        "opciones": [
+         {
+          "imagen": "iconos/2744.svg",
+          "texto": "frío"
+         },
+         {
+          "imagen": "iconos/1f34c.svg",
+          "texto": "plátano"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "vaca"
+         },
+         {
+          "imagen": "iconos/2600.svg",
+          "texto": "sol"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Río y frío suenan igual al final! Riman."
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué rima con rana?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f96d.svg",
+          "texto": "mango"
+         },
+         {
+          "imagen": "iconos/garza.svg",
+          "texto": "garza"
+         },
+         {
+          "imagen": "iconos/1f34e.svg",
+          "texto": "manzana"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "vaca"
+         }
+        ],
+        "correcta": 2,
+        "bien": "¡Rana y manzana riman!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/garza-1.svg",
+         "iconos/garza-3.svg",
+         "iconos/garza-4.svg",
+         "iconos/garza-5.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Dónde puso la garza el vaso?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f5d1.svg",
+          "texto": "en la caneca"
+         },
+         {
+          "imagen": "iconos/1f30a.svg",
+          "texto": "en el río"
+         },
+         {
+          "imagen": "iconos/1f333.svg",
+          "texto": "en un árbol"
+         },
+         {
+          "imagen": "iconos/1f3e0.svg",
+          "texto": "en una casa"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡En la caneca! Así el río queda limpio."
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-p2-rimas-2",
+     "titulo": "Suenan igual",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/rima-gato-pato.svg",
+     "palabras": [
+      {
+       "es": "gato, pato",
+       "icono": "iconos/rima-gato-pato.svg",
+       "frase": "Gato y pato suenan igual al final: riman.",
+       "en": "gato, pato"
+      },
+      {
+       "es": "rana, campana",
+       "icono": "iconos/rima-rana-campana.svg",
+       "frase": "Rana y campana suenan igual al final: riman.",
+       "en": "rana, campana"
+      },
+      {
+       "es": "sol, caracol",
+       "icono": "iconos/rima-sol-caracol.svg",
+       "frase": "Sol y caracol suenan igual al final: riman.",
+       "en": "sol, caracol"
+      },
+      {
+       "es": "foca, boca",
+       "icono": "iconos/rima-foca-boca.svg",
+       "frase": "Foca y boca suenan igual al final: riman.",
+       "en": "foca, boca"
+      },
+      {
+       "es": "ratón, camión",
+       "icono": "iconos/rima-raton-camion.svg",
+       "frase": "Ratón y camión suenan igual al final: riman.",
+       "en": "ratón, camión"
+      },
+      {
+       "es": "flor, color",
+       "icono": "iconos/rima-flor-color.svg",
+       "frase": "Flor y color suenan igual al final: riman.",
+       "en": "flor, color"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha las dos palabras que riman y toca el dibujo que las tiene a las dos.",
+       "en": "Escucha las dos palabras que riman y toca el dibujo que las tiene a las dos."
+      }
+     ],
+     "familia": {
+      "tema": "palabras que riman",
+      "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato», y si no la encuentra, díganla juntos y celébrenlo."
+     },
+     "requiere": "renglon-p2-rimas"
+    },
+    {
+     "id": "renglon-p2-rimas-3",
+     "titulo": "Parejas que riman",
+     "plantilla": "memoria",
+     "icono": "iconos/rima-ave-llave.svg",
+     "palabras": [
+      {
+       "es": "ave, llave",
+       "icono": "iconos/rima-ave-llave.svg",
+       "frase": "Ave y llave suenan igual al final: riman.",
+       "en": "ave, llave"
+      },
+      {
+       "es": "casa, taza",
+       "icono": "iconos/rima-casa-taza.svg",
+       "frase": "Casa y taza suenan igual al final: riman.",
+       "en": "casa, taza"
+      },
+      {
+       "es": "sapo, mapa",
+       "icono": "iconos/rima-sapo-mapa.svg",
+       "frase": "Sapo y mapa suenan igual al final: riman.",
+       "en": "sapo, mapa"
+      },
+      {
+       "es": "ojo, rojo",
+       "icono": "iconos/rima-ojo-rojo.svg",
+       "frase": "Ojo y rojo suenan igual al final: riman.",
+       "en": "ojo, rojo"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Gira dos cartas: busca el dibujo y las dos palabras que riman.",
+       "en": "Gira dos cartas: busca el dibujo y las dos palabras que riman."
+      }
+     ],
+     "familia": {
+      "tema": "palabras que riman",
+      "idea": "Jueguen a rimar de camino a casa: usted dice «gato» y su hijo busca otra palabra que suene igual al final, como «pato», y si no la encuentra, díganla juntos y celébrenlo."
+     },
+     "requiere": "renglon-p2-rimas-2",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4
+    },
+    {
+     "id": "renglon-p2-adivinanzas",
+     "titulo": "Debajo de un puente",
+     "plantilla": "cuento",
+     "icono": "iconos/retahila-1.svg",
+     "palabras": [
+      {
+       "es": "la vaca",
+       "icono": "iconos/1f404.svg",
+       "frase": "La vaca toma agua clarita.",
+       "en": "la vaca"
+      },
+      {
+       "es": "el pez",
+       "icono": "iconos/1f41f.svg",
+       "frase": "El pez nada en el río.",
+       "en": "el pez"
+      },
+      {
+       "es": "el árbol",
+       "icono": "iconos/1f331.svg",
+       "frase": "Sembramos un árbol para dar sombra.",
+       "en": "el árbol"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Esta es una retahíla: se repite y suena sabroso, así que escucha y repite con tu voz.",
+       "en": "Esta es una retahíla: se repite y suena sabroso, así que escucha y repite con tu voz."
+      }
+     ],
+     "familia": {
+      "tema": "retahílas y adivinanzas",
+      "idea": "Pregunte a la abuela o al abuelo por una retahíla o adivinanza de cuando eran niños y cuéntensela a su hijo; luego inventen una sobre algo del patio, de la huerta o del río."
+     },
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/retahila-1.svg",
+        "texto": "Debajo de un puente, ente, ente, corre el río muy valiente."
+       },
+       {
+        "imagen": "iconos/retahila-2.svg",
+        "texto": "Nada un pez, pez, pez, y salta otra vez."
+       },
+       {
+        "imagen": "iconos/retahila-3.svg",
+        "texto": "Llega la vaca, vaca, vaca, y toma agua clarita y fresca."
+       },
+       {
+        "imagen": "iconos/retahila-4.svg",
+        "texto": "Viene el niño, niño, niño, y siembra un árbol con cariño."
+       },
+       {
+        "imagen": "iconos/retahila-5.svg",
+        "texto": "Crece el maíz, maíz, maíz, y todos en el valle felices."
+       },
+       {
+        "imagen": "iconos/retahila-6.svg",
+        "texto": "Debajo de un puente, ente, ente, ¡cuidemos el agua, que es de toda la gente!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué rima con niño?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/2764.svg",
+          "texto": "cariño"
+         },
+         {
+          "imagen": "iconos/2600.svg",
+          "texto": "sol"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "vaca"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Niño y cariño riman!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué sembró el niño?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f331.svg",
+          "texto": "un árbol"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "una pelota"
+         },
+         {
+          "imagen": "iconos/1f697.svg",
+          "texto": "un carro"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Sembró un árbol, con cariño!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/retahila-2.svg",
+         "iconos/retahila-4.svg",
+         "iconos/retahila-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién tomó agua clarita?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "el gato"
+         },
+         {
+          "imagen": "iconos/1f986.svg",
+          "texto": "el pato"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "la vaca"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "la rana"
+         }
+        ],
+        "correcta": 2,
+        "bien": "¡La vaca! Y el río estaba limpio."
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-p2-adivinanzas-2",
+     "titulo": "Adivina, adivinador",
+     "plantilla": "cuento",
+     "icono": "iconos/adivina-2.svg",
+     "palabras": [
+      {
+       "es": "la garza",
+       "icono": "iconos/garza.svg",
+       "frase": "La garza blanca camina por el río.",
+       "en": "la garza"
+      },
+      {
+       "es": "el mango",
+       "icono": "iconos/1f96d.svg",
+       "frase": "El mango cuelga del árbol.",
+       "en": "el mango"
+      },
+      {
+       "es": "la caneca",
+       "icono": "iconos/1f5d1.svg",
+       "frase": "La basura va en la caneca.",
+       "en": "la caneca"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Hoy hay adivinanzas: escucha las pistas y piensa quién es.",
+       "en": "Hoy hay adivinanzas: escucha las pistas y piensa quién es."
+      }
+     ],
+     "familia": {
+      "tema": "retahílas y adivinanzas",
+      "idea": "Pregunte a la abuela o al abuelo por una retahíla o adivinanza de cuando eran niños y cuéntensela a su hijo; luego inventen una sobre algo del patio, de la huerta o del río."
+     },
+     "requiere": "renglon-p2-adivinanzas",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/adivina-1.svg",
+        "texto": "Lucía va con su abuelo al río y él dice: ¡adivina, adivinador!"
+       },
+       {
+        "imagen": "iconos/adivina-2.svg",
+        "texto": "Blanca como una nube, patas largas y pico fino, pesco en el río, ¿quién soy?"
+       },
+       {
+        "imagen": "iconos/adivina-3.svg",
+        "texto": "¡Es la garza! Lucía la saluda sin hacer ruido, para no asustarla."
+       },
+       {
+        "imagen": "iconos/adivina-4.svg",
+        "texto": "Cuelgo del árbol, soy dulce y tengo un hueso grande, ¿qué soy?"
+       },
+       {
+        "imagen": "iconos/adivina-5.svg",
+        "texto": "¡Es el mango! Lucía se lo come y guarda la semilla para sembrarla."
+       },
+       {
+        "imagen": "iconos/adivina-6.svg",
+        "texto": "Al irse, Lucía ve un vaso en la orilla y lo echa a la caneca."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién es blanca, con patas largas y pico fino?",
+        "opciones": [
+         {
+          "imagen": "iconos/garza.svg",
+          "texto": "la garza"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "la vaca"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "el gato"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "la rana"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡La garza! Qué bien adivinaste."
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Quién cuelga del árbol, es dulce y tiene un hueso grande?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "el pez"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "la pelota"
+         },
+         {
+          "imagen": "iconos/1f697.svg",
+          "texto": "el carro"
+         },
+         {
+          "imagen": "iconos/1f96d.svg",
+          "texto": "el mango"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡El mango! Dulce y jugoso."
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/adivina-1.svg",
+         "iconos/adivina-3.svg",
+         "iconos/adivina-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Con quién fue Lucía al río?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f474.svg",
+          "texto": "con su abuelo"
+         },
+         {
+          "imagen": "iconos/1f415.svg",
+          "texto": "con un perro"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "con un gato"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Con su abuelo!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-p2-palmas",
+     "titulo": "Palmas con las palabras",
+     "plantilla": "silabas",
+     "icono": "iconos/palmas-2.svg",
+     "palabras": [
+      {
+       "es": "el pez",
+       "icono": "iconos/1f41f.svg",
+       "frase": "El pez nada en el río.",
+       "en": "el pez"
+      },
+      {
+       "es": "la rana",
+       "icono": "iconos/1f438.svg",
+       "frase": "La rana salta cerca del agua.",
+       "en": "la rana"
+      },
+      {
+       "es": "el mango",
+       "icono": "iconos/1f96d.svg",
+       "frase": "El mango cuelga del árbol.",
+       "en": "el mango"
+      },
+      {
+       "es": "la garza",
+       "icono": "iconos/garza.svg",
+       "frase": "La garza blanca camina por el río.",
+       "en": "la garza"
+      },
+      {
+       "es": "el plátano",
+       "icono": "iconos/1f34c.svg",
+       "frase": "El plátano crece en la mata.",
+       "en": "el plátano"
+      },
+      {
+       "es": "el caracol",
+       "icono": "iconos/1f40c.svg",
+       "frase": "El caracol sale después de la lluvia.",
+       "en": "el caracol"
+      },
+      {
+       "es": "la tortuga",
+       "icono": "iconos/1f422.svg",
+       "frase": "La tortuga camina despacio.",
+       "en": "la tortuga"
+      },
+      {
+       "es": "la mariposa",
+       "icono": "iconos/1f98b.svg",
+       "frase": "La mariposa vuela entre las flores.",
+       "en": "la mariposa"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha la palabra y toca sus partes en orden, como si dieras una palma por cada una; algunas sílabas sobran, pero no pasa nada.",
+       "en": "Escucha la palabra y toca sus partes en orden, como si dieras una palma por cada una; algunas sílabas sobran, pero no pasa nada."
+      }
+     ],
+     "familia": {
+      "tema": "palmas y sílabas",
+      "idea": "Aplaudan juntos los nombres de la familia: Ma-rí-a son tres palmas y Pe-dro son dos, porque cada nombre de la casa tiene su cantidad de palmas."
+     },
+     "silabas": [
+      {
+       "icono": "iconos/1f41f.svg",
+       "dice": "pez",
+       "partes": [
+        "pez"
+       ],
+       "sobran": [
+        "sol",
+        "mar"
+       ]
+      },
+      {
+       "icono": "iconos/1f438.svg",
+       "dice": "rana",
+       "partes": [
+        "ra",
+        "na"
+       ],
+       "sobran": [
+        "pa",
+        "to"
+       ]
+      },
+      {
+       "icono": "iconos/1f96d.svg",
+       "dice": "mango",
+       "partes": [
+        "man",
+        "go"
+       ],
+       "sobran": [
+        "ma",
+        "ti"
+       ]
+      },
+      {
+       "icono": "iconos/garza.svg",
+       "dice": "garza",
+       "partes": [
+        "gar",
+        "za"
+       ],
+       "sobran": [
+        "pa",
+        "ron"
+       ]
+      },
+      {
+       "icono": "iconos/1f34c.svg",
+       "dice": "plátano",
+       "partes": [
+        "plá",
+        "ta",
+        "no"
+       ],
+       "sobran": [
+        "mi",
+        "lo"
+       ]
+      },
+      {
+       "icono": "iconos/1f40c.svg",
+       "dice": "caracol",
+       "partes": [
+        "ca",
+        "ra",
+        "col"
+       ],
+       "sobran": [
+        "pe",
+        "bo"
+       ]
+      },
+      {
+       "icono": "iconos/1f430.svg",
+       "dice": "conejo",
+       "partes": [
+        "co",
+        "ne",
+        "jo"
+       ],
+       "sobran": [
+        "ro",
+        "li"
+       ]
+      },
+      {
+       "icono": "iconos/1f98b.svg",
+       "dice": "mariposa",
+       "partes": [
+        "ma",
+        "ri",
+        "po",
+        "sa"
+       ],
+       "sobran": [
+        "to",
+        "ne",
+        "lu"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "renglon-p2-palmas-2",
+     "titulo": "Palmas en el puente",
+     "plantilla": "cuento",
+     "icono": "iconos/puente-1.svg",
+     "palabras": [
+      {
+       "es": "el pez",
+       "icono": "iconos/1f41f.svg",
+       "frase": "El pez nada en el río.",
+       "en": "el pez"
+      },
+      {
+       "es": "la rana",
+       "icono": "iconos/1f438.svg",
+       "frase": "La rana salta cerca del agua.",
+       "en": "la rana"
+      },
+      {
+       "es": "la mariposa",
+       "icono": "iconos/1f98b.svg",
+       "frase": "La mariposa vuela entre las flores.",
+       "en": "la mariposa"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Mateo cruza un puente de madera aplaudiendo palabras, así que aplaude con él.",
+       "en": "Mateo cruza un puente de madera aplaudiendo palabras, así que aplaude con él."
+      }
+     ],
+     "familia": {
+      "tema": "palmas y sílabas",
+      "idea": "Aplaudan juntos los nombres de la familia: Ma-rí-a son tres palmas y Pe-dro son dos, porque cada nombre de la casa tiene su cantidad de palmas."
+     },
+     "requiere": "renglon-p2-palmas",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/puente-1.svg",
+        "texto": "Mateo cruza el puente de madera mientras suenan sus pasos, ¡tac, tac, tac!"
+       },
+       {
+        "imagen": "iconos/puente-2.svg",
+        "texto": "Ve un pez y dice: pez, ¡una palma!"
+       },
+       {
+        "imagen": "iconos/puente-3.svg",
+        "texto": "Ve una rana y dice: ra-na, ¡dos palmas!"
+       },
+       {
+        "imagen": "iconos/puente-4.svg",
+        "texto": "Ve una mariposa: ma-ri-po-sa, ¡cuatro palmas!"
+       },
+       {
+        "imagen": "iconos/puente-5.svg",
+        "texto": "Ve un plátano: plá-ta-no, ¡tres palmas!"
+       },
+       {
+        "imagen": "iconos/puente-6.svg",
+        "texto": "Mateo recoge un papel del puente y lo echa a la caneca: ¡puente limpio!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuántas palmas tiene rana?",
+        "opciones": [
+         {
+          "imagen": "iconos/palmas-1.svg",
+          "texto": "una"
+         },
+         {
+          "imagen": "iconos/palmas-2.svg",
+          "texto": "dos"
+         },
+         {
+          "imagen": "iconos/palmas-3.svg",
+          "texto": "tres"
+         },
+         {
+          "imagen": "iconos/palmas-4.svg",
+          "texto": "cuatro"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Ra-na: dos palmas!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuántas palmas tiene mariposa?",
+        "opciones": [
+         {
+          "imagen": "iconos/palmas-1.svg",
+          "texto": "una"
+         },
+         {
+          "imagen": "iconos/palmas-2.svg",
+          "texto": "dos"
+         },
+         {
+          "imagen": "iconos/palmas-3.svg",
+          "texto": "tres"
+         },
+         {
+          "imagen": "iconos/palmas-4.svg",
+          "texto": "cuatro"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡Ma-ri-po-sa: cuatro palmas!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/puente-1.svg",
+         "iconos/puente-3.svg",
+         "iconos/puente-4.svg",
+         "iconos/puente-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuál tiene una sola palma?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "rana"
+         },
+         {
+          "imagen": "iconos/1f98b.svg",
+          "texto": "mariposa"
+         },
+         {
+          "imagen": "iconos/1f34c.svg",
+          "texto": "plátano"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Pez: una sola palma!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-p2-largas",
+     "titulo": "Palabras largas",
+     "plantilla": "silabas",
+     "icono": "iconos/1f418.svg",
+     "palabras": [
+      {
+       "es": "la tortuga",
+       "icono": "iconos/1f422.svg",
+       "frase": "La tortuga camina despacio.",
+       "en": "la tortuga"
+      },
+      {
+       "es": "el plátano",
+       "icono": "iconos/1f34c.svg",
+       "frase": "El plátano crece en la mata.",
+       "en": "el plátano"
+      },
+      {
+       "es": "el caracol",
+       "icono": "iconos/1f40c.svg",
+       "frase": "El caracol sale después de la lluvia.",
+       "en": "el caracol"
+      },
+      {
+       "es": "la iguana",
+       "icono": "iconos/1f98e.svg",
+       "frase": "La iguana toma el sol.",
+       "en": "la iguana"
+      },
+      {
+       "es": "la mariposa",
+       "icono": "iconos/1f98b.svg",
+       "frase": "La mariposa vuela entre las flores.",
+       "en": "la mariposa"
+      },
+      {
+       "es": "el elefante",
+       "icono": "iconos/1f418.svg",
+       "frase": "El elefante es grande y tiene cuatro palmas.",
+       "en": "el elefante"
+      },
+      {
+       "es": "el murciélago",
+       "icono": "iconos/1f987.svg",
+       "frase": "El murciélago sale de noche.",
+       "en": "el murciélago"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Como estas palabras son más largas, toca sus partes en orden y ve cuántas palmas necesitas, y si sobran sílabas, déjalas quietas.",
+       "en": "Como estas palabras son más largas, toca sus partes en orden y ve cuántas palmas necesitas, y si sobran sílabas, déjalas quietas."
+      }
+     ],
+     "familia": {
+      "tema": "palabras largas y cortas",
+      "idea": "En la cocina o en el mercado, busquen una palabra corta (sal, pan) y una larga (ma-ra-cu-yá, ca-la-ba-za) y aplaudan las dos para comparar cuál tiene más palmas."
+     },
+     "silabas": [
+      {
+       "icono": "iconos/1f422.svg",
+       "dice": "tortuga",
+       "partes": [
+        "tor",
+        "tu",
+        "ga"
+       ],
+       "sobran": [
+        "pa",
+        "ro",
+        "mi"
+       ]
+      },
+      {
+       "icono": "iconos/1f34c.svg",
+       "dice": "plátano",
+       "partes": [
+        "plá",
+        "ta",
+        "no"
+       ],
+       "sobran": [
+        "ca",
+        "li",
+        "so"
+       ]
+      },
+      {
+       "icono": "iconos/1f40c.svg",
+       "dice": "caracol",
+       "partes": [
+        "ca",
+        "ra",
+        "col"
+       ],
+       "sobran": [
+        "pe",
+        "to",
+        "mu"
+       ]
+      },
+      {
+       "icono": "iconos/1f98e.svg",
+       "dice": "iguana",
+       "partes": [
+        "i",
+        "gua",
+        "na"
+       ],
+       "sobran": [
+        "lo",
+        "ti",
+        "ba"
+       ]
+      },
+      {
+       "icono": "iconos/1f98b.svg",
+       "dice": "mariposa",
+       "partes": [
+        "ma",
+        "ri",
+        "po",
+        "sa"
+       ],
+       "sobran": [
+        "to",
+        "ne",
+        "lu"
+       ]
+      },
+      {
+       "icono": "iconos/1f418.svg",
+       "dice": "elefante",
+       "partes": [
+        "e",
+        "le",
+        "fan",
+        "te"
+       ],
+       "sobran": [
+        "pa",
+        "ro",
+        "gi"
+       ]
+      },
+      {
+       "icono": "iconos/1f987.svg",
+       "dice": "murciélago",
+       "partes": [
+        "mur",
+        "cié",
+        "la",
+        "go"
+       ],
+       "sobran": [
+        "ta",
+        "ni",
+        "pu"
+       ]
+      },
+      {
+       "icono": "iconos/1f434.svg",
+       "dice": "caballo",
+       "partes": [
+        "ca",
+        "ba",
+        "llo"
+       ],
+       "sobran": [
+        "pe",
+        "to",
+        "mi"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "renglon-p2-largas-2",
+     "titulo": "La fila del río",
+     "plantilla": "cuento",
+     "icono": "iconos/fila-4.svg",
+     "palabras": [
+      {
+       "es": "el pez",
+       "icono": "iconos/1f41f.svg",
+       "frase": "El pez nada en el río.",
+       "en": "el pez"
+      },
+      {
+       "es": "la iguana",
+       "icono": "iconos/1f98e.svg",
+       "frase": "La iguana toma el sol.",
+       "en": "la iguana"
+      },
+      {
+       "es": "la mariposa",
+       "icono": "iconos/1f98b.svg",
+       "frase": "La mariposa vuela entre las flores.",
+       "en": "la mariposa"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Los animales del río hacen una fila; mira quién tiene el nombre más largo.",
+       "en": "Los animales del río hacen una fila; mira quién tiene el nombre más largo."
+      }
+     ],
+     "familia": {
+      "tema": "palabras largas y cortas",
+      "idea": "En la cocina o en el mercado, busquen una palabra corta (sal, pan) y una larga (ma-ra-cu-yá, ca-la-ba-za) y aplaudan las dos para comparar cuál tiene más palmas."
+     },
+     "requiere": "renglon-p2-largas",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/fila-1.svg",
+        "texto": "Los animales del río hacen una fila para la fiesta del agua."
+       },
+       {
+        "imagen": "iconos/fila-2.svg",
+        "texto": "Llegan el pez y la rana: pez es cortita, mientras que ra-na es un poquito más larga."
+       },
+       {
+        "imagen": "iconos/fila-3.svg",
+        "texto": "Llega la iguana: i-gua-na, tres palmas, ¡más larga todavía!"
+       },
+       {
+        "imagen": "iconos/fila-4.svg",
+        "texto": "Llega la mariposa: ma-ri-po-sa, ¡cuatro palmas! Es la palabra más larga de la fila."
+       },
+       {
+        "imagen": "iconos/fila-5.svg",
+        "texto": "Antes de la fiesta, todos recogen papeles y hojas secas de la orilla."
+       },
+       {
+        "imagen": "iconos/fila-6.svg",
+        "texto": "El río queda limpio y los animales bailan: ¡qué fiesta tan bonita!"
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuál palabra es más larga?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/1f438.svg",
+          "texto": "rana"
+         },
+         {
+          "imagen": "iconos/1f98e.svg",
+          "texto": "iguana"
+         },
+         {
+          "imagen": "iconos/1f98b.svg",
+          "texto": "mariposa"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡Mariposa, con cuatro palmas!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Cuál palabra es más cortita?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/1f98e.svg",
+          "texto": "iguana"
+         },
+         {
+          "imagen": "iconos/1f98b.svg",
+          "texto": "mariposa"
+         },
+         {
+          "imagen": "iconos/1f422.svg",
+          "texto": "tortuga"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Pez, con una sola palma!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/fila-1.svg",
+         "iconos/fila-4.svg",
+         "iconos/fila-5.svg",
+         "iconos/fila-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué hicieron los animales para dejar limpio el río?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f4a4.svg",
+          "texto": "dormir"
+         },
+         {
+          "imagen": "iconos/1f9f9.svg",
+          "texto": "recoger la basura"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "jugar a la pelota"
+         },
+         {
+          "imagen": "iconos/1f3b6.svg",
+          "texto": "cantar"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Recogieron la basura de la orilla!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-p2-inicial",
+     "titulo": "¿Con qué empieza?",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f41d.svg",
+     "palabras": [
+      {
+       "es": "abeja",
+       "icono": "iconos/1f41d.svg",
+       "frase": "Abeja empieza con a.",
+       "en": "abeja"
+      },
+      {
+       "es": "escalera",
+       "icono": "iconos/1fa9c.svg",
+       "frase": "Escalera empieza con e.",
+       "en": "escalera"
+      },
+      {
+       "es": "iguana",
+       "icono": "iconos/1f98e.svg",
+       "frase": "Iguana empieza con i.",
+       "en": "iguana"
+      },
+      {
+       "es": "ojo",
+       "icono": "iconos/1f441.svg",
+       "frase": "Ojo empieza con o.",
+       "en": "ojo"
+      },
+      {
+       "es": "uva",
+       "icono": "iconos/1f347.svg",
+       "frase": "Uva empieza con u.",
+       "en": "uva"
+      },
+      {
+       "es": "avión",
+       "icono": "iconos/2708.svg",
+       "frase": "Avión empieza con a.",
+       "en": "avión"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha la palabra, fíjate con qué sonido empieza y luego toca el dibujo.",
+       "en": "Escucha la palabra, fíjate con qué sonido empieza y luego toca el dibujo."
+      }
+     ],
+     "familia": {
+      "tema": "¿con qué sonido empieza?",
+      "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua), pero no digan la letra: digan el sonido, con la boca bien abierta."
+     }
+    },
+    {
+     "id": "renglon-p2-inicial-2",
+     "titulo": "Dilo con la vocal",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f577.svg",
+     "palabras": [
+      {
+       "es": "a de araña",
+       "icono": "iconos/1f577.svg",
+       "frase": "La a suena al principio de araña.",
+       "aceptar": [
+        "a",
+        "araña",
+        "a de la araña"
+       ],
+       "en": "a de araña"
+      },
+      {
+       "es": "e de elefante",
+       "icono": "iconos/1f418.svg",
+       "frase": "La e suena al principio de elefante.",
+       "aceptar": [
+        "e",
+        "elefante",
+        "e de el elefante"
+       ],
+       "en": "e de elefante"
+      },
+      {
+       "es": "i de iglesia",
+       "icono": "iconos/26ea.svg",
+       "frase": "La i suena al principio de iglesia.",
+       "aceptar": [
+        "i",
+        "iglesia",
+        "i de la iglesia"
+       ],
+       "en": "i de iglesia"
+      },
+      {
+       "es": "o de oso",
+       "icono": "iconos/1f43b.svg",
+       "frase": "La o suena al principio de oso.",
+       "aceptar": [
+        "o",
+        "oso",
+        "o de el oso"
+       ],
+       "en": "o de oso"
+      },
+      {
+       "es": "u de uva",
+       "icono": "iconos/1f347.svg",
+       "frase": "La u suena al principio de uva.",
+       "aceptar": [
+        "u",
+        "uva",
+        "u de la uva"
+       ],
+       "en": "u de uva"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha cada vocal con su dibujo y dila tú, con la boca bien abierta: ¡cada intento cuenta!",
+       "en": "Escucha cada vocal con su dibujo y dila tú, con la boca bien abierta: ¡cada intento cuenta!"
+      }
+     ],
+     "familia": {
+      "tema": "¿con qué sonido empieza?",
+      "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua), pero no digan la letra: digan el sonido, con la boca bien abierta."
+     },
+     "requiere": "renglon-p2-inicial"
+    },
+    {
+     "id": "renglon-p2-inicial-3",
+     "titulo": "Oso y la abeja",
+     "plantilla": "cuento",
+     "icono": "iconos/osito-1.svg",
+     "palabras": [
+      {
+       "es": "el oso",
+       "icono": "iconos/1f43b.svg",
+       "frase": "Oso empieza con o.",
+       "en": "el oso"
+      },
+      {
+       "es": "la abeja",
+       "icono": "iconos/1f41d.svg",
+       "frase": "Abeja empieza con a.",
+       "en": "la abeja"
+      },
+      {
+       "es": "la uva",
+       "icono": "iconos/1f347.svg",
+       "frase": "Uva empieza con u.",
+       "en": "la uva"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Oso baja al río y encuentra amigos; escucha con qué sonido empieza cada uno.",
+       "en": "Oso baja al río y encuentra amigos; escucha con qué sonido empieza cada uno."
+      }
+     ],
+     "familia": {
+      "tema": "¿con qué sonido empieza?",
+      "idea": "Jueguen «veo, veo» con sonidos: «veo algo que empieza con aaa» (abuela, agua), pero no digan la letra: digan el sonido, con la boca bien abierta."
+     },
+     "requiere": "renglon-p2-inicial-2",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/osito-1.svg",
+        "texto": "Un oso baja al río con mucha sed, y oso empieza con o."
+       },
+       {
+        "imagen": "iconos/osito-2.svg",
+        "texto": "Una abeja zumba cerca de las flores, y abeja empieza con a."
+       },
+       {
+        "imagen": "iconos/osito-3.svg",
+        "texto": "Una iguana toma el sol sobre una piedra; iguana empieza con i."
+       },
+       {
+        "imagen": "iconos/osito-4.svg",
+        "texto": "Oso se come una uva y deja la orilla limpia; uva empieza con u."
+       },
+       {
+        "imagen": "iconos/osito-5.svg",
+        "texto": "Oso se sienta a mirar el valle: ¡qué bonito es cuidarlo!"
+       },
+       {
+        "imagen": "iconos/osito-6.svg",
+        "texto": "Cuando sale una estrella, oso bosteza y se duerme; estrella empieza con e."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza igual que oso?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f347.svg",
+          "texto": "uva"
+         },
+         {
+          "imagen": "iconos/1f441.svg",
+          "texto": "ojo"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "pelota"
+         },
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         }
+        ],
+        "correcta": 1,
+        "bien": "¡Oso y ojo empiezan con o!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza con a, como abeja?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f43b.svg",
+          "texto": "oso"
+         },
+         {
+          "imagen": "iconos/1f347.svg",
+          "texto": "uva"
+         },
+         {
+          "imagen": "iconos/1f319.svg",
+          "texto": "luna"
+         },
+         {
+          "imagen": "iconos/1f577.svg",
+          "texto": "araña"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡Abeja y araña empiezan con a!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/osito-1.svg",
+         "iconos/osito-3.svg",
+         "iconos/osito-4.svg",
+         "iconos/osito-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza con u, como uva?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f984.svg",
+          "texto": "unicornio"
+         },
+         {
+          "imagen": "iconos/2600.svg",
+          "texto": "sol"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "gato"
+         },
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Uva y unicornio empiezan con u!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "renglon-p2-vocales",
+     "titulo": "Parejas de vocales",
+     "plantilla": "memoria",
+     "icono": "iconos/1f418.svg",
+     "palabras": [
+      {
+       "es": "a de araña",
+       "icono": "iconos/1f577.svg",
+       "frase": "La a suena al principio de araña.",
+       "aceptar": [
+        "a",
+        "araña",
+        "a de la araña"
+       ],
+       "en": "a de araña"
+      },
+      {
+       "es": "e de elefante",
+       "icono": "iconos/1f418.svg",
+       "frase": "La e suena al principio de elefante.",
+       "aceptar": [
+        "e",
+        "elefante",
+        "e de el elefante"
+       ],
+       "en": "e de elefante"
+      },
+      {
+       "es": "i de iglesia",
+       "icono": "iconos/26ea.svg",
+       "frase": "La i suena al principio de iglesia.",
+       "aceptar": [
+        "i",
+        "iglesia",
+        "i de la iglesia"
+       ],
+       "en": "i de iglesia"
+      },
+      {
+       "es": "o de oso",
+       "icono": "iconos/1f43b.svg",
+       "frase": "La o suena al principio de oso.",
+       "aceptar": [
+        "o",
+        "oso",
+        "o de el oso"
+       ],
+       "en": "o de oso"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Gira dos cartas: busca el dibujo y la vocal con que empieza.",
+       "en": "Gira dos cartas: busca el dibujo y la vocal con que empieza."
+      }
+     ],
+     "familia": {
+      "tema": "las vocales como sonidos",
+      "idea": "Digan juntos a, e, i, o, u con la boca bien abierta y busquen en casa algo que empiece con cada una: aguacate, escoba, iguana, olla, uvas."
+     },
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4
+    },
+    {
+     "id": "renglon-p2-vocales-2",
+     "titulo": "Empiezan igual",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/ini-mango-mariposa.svg",
+     "palabras": [
+      {
+       "es": "mango, mariposa",
+       "icono": "iconos/ini-mango-mariposa.svg",
+       "frase": "Mango y mariposa empiezan con el mismo sonido.",
+       "en": "mango, mariposa"
+      },
+      {
+       "es": "pato, pelota",
+       "icono": "iconos/ini-pato-pelota.svg",
+       "frase": "Pato y pelota empiezan con el mismo sonido.",
+       "en": "pato, pelota"
+      },
+      {
+       "es": "sol, sapo",
+       "icono": "iconos/ini-sol-sapo.svg",
+       "frase": "Sol y sapo empiezan con el mismo sonido.",
+       "en": "sol, sapo"
+      },
+      {
+       "es": "gato, gallo",
+       "icono": "iconos/ini-gato-gallo.svg",
+       "frase": "Gato y gallo empiezan con el mismo sonido.",
+       "en": "gato, gallo"
+      },
+      {
+       "es": "casa, caracol",
+       "icono": "iconos/ini-casa-caracol.svg",
+       "frase": "Casa y caracol empiezan con el mismo sonido.",
+       "en": "casa, caracol"
+      },
+      {
+       "es": "luna, lápiz",
+       "icono": "iconos/ini-luna-lapiz.svg",
+       "frase": "Luna y lápiz empiezan con el mismo sonido.",
+       "en": "luna, lápiz"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Escucha las dos palabras y luego toca el dibujo de las dos que empiezan con el mismo sonido.",
+       "en": "Escucha las dos palabras y luego toca el dibujo de las dos que empiezan con el mismo sonido."
+      }
+     ],
+     "familia": {
+      "tema": "las vocales como sonidos",
+      "idea": "Digan juntos a, e, i, o, u con la boca bien abierta y busquen en casa algo que empiece con cada una: aguacate, escoba, iguana, olla, uvas."
+     },
+     "requiere": "renglon-p2-vocales"
+    },
+    {
+     "id": "renglon-p2-vocales-3",
+     "titulo": "Sembramos en el valle",
+     "plantilla": "cuento",
+     "icono": "iconos/vocales-1.svg",
+     "palabras": [
+      {
+       "es": "el aguacate",
+       "icono": "iconos/1f951.svg",
+       "frase": "Aguacate empieza con a.",
+       "en": "el aguacate"
+      },
+      {
+       "es": "la uva",
+       "icono": "iconos/1f347.svg",
+       "frase": "Uva empieza con u.",
+       "en": "la uva"
+      },
+      {
+       "es": "el árbol",
+       "icono": "iconos/1f331.svg",
+       "frase": "Sembramos un árbol para dar sombra.",
+       "en": "el árbol"
+      }
+     ],
+     "x": 0,
+     "y": 0,
+     "antes": [
+      {
+       "quien": "renglon",
+       "es": "Cinco amigos van a sembrar al valle; escucha cómo empieza el nombre de cada uno.",
+       "en": "Cinco amigos van a sembrar al valle; escucha cómo empieza el nombre de cada uno."
+      }
+     ],
+     "familia": {
+      "tema": "las vocales como sonidos",
+      "idea": "Digan juntos a, e, i, o, u con la boca bien abierta y busquen en casa algo que empiece con cada una: aguacate, escoba, iguana, olla, uvas."
+     },
+     "requiere": "renglon-p2-vocales-2",
+     "cuento": {
+      "paginas": [
+       {
+        "imagen": "iconos/vocales-1.svg",
+        "texto": "Ana, Eva, Inés, Olga y Uriel van al valle a sembrar, ¡y cada uno trae una sorpresa!"
+       },
+       {
+        "imagen": "iconos/vocales-2.svg",
+        "texto": "Ana siembra un aguacate; Ana y aguacate empiezan con a."
+       },
+       {
+        "imagen": "iconos/vocales-3.svg",
+        "texto": "Eva sube por una escalera a recoger hojas; Eva y escalera empiezan con e."
+       },
+       {
+        "imagen": "iconos/vocales-4.svg",
+        "texto": "Inés ve una iguana en el árbol y no la molesta; Inés e iguana empiezan con i."
+       },
+       {
+        "imagen": "iconos/vocales-5.svg",
+        "texto": "Olga mira una ola chiquita del río; Olga y ola empiezan con o."
+       },
+       {
+        "imagen": "iconos/vocales-6.svg",
+        "texto": "Uriel trae uvas para el almuerzo; Uriel y uvas empiezan con u."
+       }
+      ],
+      "preguntas": [
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza igual que Ana?",
+        "opciones": [
+         {
+          "imagen": "iconos/2708.svg",
+          "texto": "avión"
+         },
+         {
+          "imagen": "iconos/1f41f.svg",
+          "texto": "pez"
+         },
+         {
+          "imagen": "iconos/1f404.svg",
+          "texto": "vaca"
+         },
+         {
+          "imagen": "iconos/1f408.svg",
+          "texto": "gato"
+         }
+        ],
+        "correcta": 0,
+        "bien": "¡Ana y avión empiezan con a!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza con e, como Eva?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f96d.svg",
+          "texto": "mango"
+         },
+         {
+          "imagen": "iconos/26bd.svg",
+          "texto": "pelota"
+         },
+         {
+          "imagen": "iconos/1fa9c.svg",
+          "texto": "escalera"
+         },
+         {
+          "imagen": "iconos/1f347.svg",
+          "texto": "uva"
+         }
+        ],
+        "correcta": 2,
+        "bien": "¡Eva y escalera empiezan con e!"
+       },
+       {
+        "tipo": "ordenar",
+        "dice": "Toca los dibujos en orden: ¿qué pasó primero, después y al final?",
+        "imagenes": [
+         "iconos/vocales-2.svg",
+         "iconos/vocales-4.svg",
+         "iconos/vocales-5.svg",
+         "iconos/vocales-6.svg"
+        ],
+        "bien": "¡Así pasó el cuento!"
+       },
+       {
+        "tipo": "elegir",
+        "dice": "¿Qué dibujo empieza con o, como Olga?",
+        "opciones": [
+         {
+          "imagen": "iconos/1f347.svg",
+          "texto": "uvas"
+         },
+         {
+          "imagen": "iconos/1f98e.svg",
+          "texto": "iguana"
+         },
+         {
+          "imagen": "iconos/1f951.svg",
+          "texto": "aguacate"
+         },
+         {
+          "imagen": "iconos/1f30a.svg",
+          "texto": "ola"
+         }
+        ],
+        "correcta": 3,
+        "bien": "¡Olga y ola empiezan con o!"
+       }
+      ]
+     }
+    }
+   ],
+   "idiomaPorAvance": [
+    "es"
+   ],
+   "escenas": {},
+   "fondo": "fondos/periodo-2.webp"
+  }
+ ],
+ "idiomaHistoria": "es-US",
+ "heroes": [
+  {
+   "id": "tavi",
+   "nombre": "Coco",
+   "imagen": "personajes/heroe-1.webp",
+   "ancho": 76,
+   "saludo": {
+    "es": "¡Hola! Soy Coco.",
+    "en": "¡Hola! Soy Coco."
+   },
+   "anclas": {
+    "cabeza": {
+     "x": 0.5,
+     "y": 0.16,
+     "escala": 1
+    },
+    "cara": {
+     "x": 0.5,
+     "y": 0.47,
+     "escala": 0.95
+    },
+    "cuello": {
+     "x": 0.5,
+     "y": 0.88,
+     "escala": 0.85
+    },
+    "espalda": {
+     "x": 0.5,
+     "y": 0.6,
+     "escala": 1
+    }
+   },
+   "alto": 92
+  },
+  {
+   "id": "mika",
+   "nombre": "Nube",
+   "imagen": "personajes/heroe-2.webp",
+   "ancho": 96,
+   "saludo": {
+    "es": "¡Hola! Soy Nube.",
+    "en": "¡Hola! Soy Nube."
+   },
+   "anclas": {
+    "cabeza": {
+     "x": 0.58,
+     "y": 0.04,
+     "escala": 0.85
+    },
+    "cara": {
+     "x": 0.56,
+     "y": 0.36,
+     "escala": 0.85
+    },
+    "cuello": {
+     "x": 0.56,
+     "y": 0.84,
+     "escala": 0.8
+    },
+    "espalda": {
+     "x": 0.5,
+     "y": 0.58,
+     "escala": 1
+    }
+   },
+   "alto": 73
+  },
+  {
+   "id": "bruno",
+   "nombre": "Rulo",
+   "imagen": "personajes/heroe-3.webp",
+   "ancho": 64,
+   "saludo": {
+    "es": "¡Hola! Soy Rulo.",
+    "en": "¡Hola! Soy Rulo."
+   },
+   "anclas": {
+    "cabeza": {
+     "x": 0.52,
+     "y": 0.2,
+     "escala": 1
+    },
+    "cara": {
+     "x": 0.52,
+     "y": 0.46,
+     "escala": 0.95
+    },
+    "cuello": {
+     "x": 0.52,
+     "y": 0.74,
+     "escala": 0.9
+    },
+    "espalda": {
+     "x": 0.5,
+     "y": 0.6,
+     "escala": 1
+    }
+   },
+   "alto": 109
+  }
+ ],
+ "estelas": [
+  {
+   "id": "oro",
+   "estrellas": 0,
+   "colores": [
+    "#fff3a6",
+    "#ffd95a"
+   ]
+  },
+  {
+   "id": "menta",
+   "estrellas": 8,
+   "colores": [
+    "#b6fff0",
+    "#19c6b1"
+   ]
+  },
+  {
+   "id": "rosa",
+   "estrellas": 18,
+   "colores": [
+    "#ffd0e6",
+    "#ff5fa2"
+   ]
+  },
+  {
+   "id": "arcoiris",
+   "estrellas": 28,
+   "colores": [
+    "#ff5f6d",
+    "#ffc371",
+    "#fff36b",
+    "#6bffb0",
+    "#6bc5ff",
+    "#c58bff"
+   ]
+  }
+ ],
+ "ayudas": {
+  "memoria-tutorial": {
+   "es": "¡Iguales! Ahora tú.",
+   "en": "¡Iguales! Ahora tú."
+  },
+  "memoria-pista1": {
+   "es": "Escucha bien: cada dibujo tiene su sonido.",
+   "en": "Escucha bien: cada dibujo tiene su sonido."
+  },
+  "memoria-pista2": {
+   "es": "Mira, por aquí.",
+   "en": "Mira, por aquí."
+  },
+  "atrapa-inicio": {
+   "es": "Atrapa el dibujo que te digo.",
+   "en": "Atrapa el dibujo que te digo."
+  },
+  "vestidor-pronto": {
+   "es": "¡Pronto! Sigue llenando la página.",
+   "en": "¡Pronto! Sigue llenando la página."
+  },
+  "entrada-quien": {
+   "es": "¿Quién va a jugar?",
+   "en": "¿Quién va a jugar?"
+  },
+  "entrada-busca": {
+   "es": "Busca tu cara",
+   "en": "Busca tu cara"
+  },
+  "entrada-clave": {
+   "es": "Toca tus tres dibujos",
+   "en": "Toca tus tres dibujos"
+  },
+  "entrada-errado": {
+   "es": "Esas no son, pero prueba otra vez con calma",
+   "en": "Esas no son, pero prueba otra vez con calma"
+  },
+  "entrada-descanso": {
+   "es": "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto",
+   "en": "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto"
+  },
+  "entrada-ayuda": {
+   "es": "Goma necesita un descanso, por eso pídele ayuda a tu profe",
+   "en": "Goma necesita un descanso, por eso pídele ayuda a tu profe"
+  },
+  "entrada-hola": {
+   "es": "¡Hola! Vamos al cuaderno",
+   "en": "¡Hola! Vamos al cuaderno"
+  },
+  "entrada-unir": {
+   "es": "¿Este camino lo recorriste tú?",
+   "en": "¿Este camino lo recorriste tú?"
+  },
+  "entrada-contadas": {
+   "es": "Goma sumó tu avance",
+   "en": "Goma sumó tu avance"
+  },
+  "entrada-sin-red": {
+   "es": "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!",
+   "en": "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!"
+  },
+  "entrada-materia": {
+   "es": "¿Qué quieres aprender hoy?",
+   "en": "¿Qué quieres aprender hoy?"
+  },
+  "cuento-preguntas": {
+   "es": "Ahora cuéntame qué recuerdas del cuento.",
+   "en": "Ahora cuéntame qué recuerdas del cuento."
+  },
+  "cuento-otra-vez": {
+   "es": "Casi; si quieres, toca el libro para ver el cuento otra vez.",
+   "en": "Casi; si quieres, toca el libro para ver el cuento otra vez."
+  }
+ },
+ "imagenes": {
+  "portada": "personajes/renglon-saludar.webp",
+  "fiesta": "personajes/renglon-celebrar.webp"
+ },
+ "accesorios": [
+  {
+   "id": "bufanda",
+   "nombre": {
+    "es": "Bufanda de rayas",
+    "en": "Bufanda de rayas"
+   },
+   "ranura": "cuello",
+   "estrellas": 1,
+   "imagen": "accesorios/bufanda.webp",
+   "punto": [
+    0.5,
+    0.2
+   ],
+   "ancho": 0.6
+  },
+  {
+   "id": "gafas-estrella",
+   "nombre": {
+    "es": "Gafas de estrella",
+    "en": "Gafas de estrella"
+   },
+   "ranura": "cara",
+   "estrellas": 6,
+   "imagen": "accesorios/gafas-estrella.webp",
+   "punto": [
+    0.43,
+    0.5
+   ],
+   "ancho": 0.66
+  },
+  {
+   "id": "antena-luciernaga",
+   "nombre": {
+    "es": "Antena con luciérnaga",
+    "en": "Antena con luciérnaga"
+   },
+   "ranura": "cabeza",
+   "estrellas": 12,
+   "imagen": "accesorios/antena-luciernaga.webp",
+   "punto": [
+    0.37,
+    0.4
+   ],
+   "ancho": 1.05
+  },
+  {
+   "id": "capa-hojas",
+   "nombre": {
+    "es": "Capa de hojas",
+    "en": "Capa de hojas"
+   },
+   "ranura": "espalda",
+   "estrellas": 20,
+   "imagen": "accesorios/capa-hojas.webp",
+   "punto": [
+    0.5,
+    0.2
+   ],
+   "ancho": 1.1
+  },
+  {
+   "id": "corona-flores",
+   "nombre": {
+    "es": "Corona de flores",
+    "en": "Corona de flores"
+   },
+   "ranura": "cabeza",
+   "estrellas": 24,
+   "imagen": "accesorios/corona-flores.webp",
+   "punto": [
+    0.5,
+    0.5
+   ],
+   "ancho": 0.8
+  },
+  {
+   "id": "mochila-cohete",
+   "nombre": {
+    "es": "Mochila cohete",
+    "en": "Mochila cohete"
+   },
+   "ranura": "espalda",
+   "estrellas": 30,
+   "imagen": "accesorios/mochila-cohete.webp",
+   "punto": [
+    0.5,
+    0.45
+   ],
+   "ancho": 1.05
+  }
+ ],
+ "voz": {
+  "es": {
+   "...se llama Rayo y está más adelante, ¿me ayudas a encontrarlo?": "voz/es-86466b0e9ace.mp3",
+   "...y hoy se me perdió mi reloj, que hace tic tac y está más adelante: escucha con calma.": "voz/es-feb38e37c298.mp3",
+   "...y siempre saludo a todos: ¡hola, hola, hola!": "voz/es-d7c1c6b2a2fc.mp3",
+   "Abeja empieza con a.": "voz/es-7e31abc06478.mp3",
+   "Aguacate empieza con a.": "voz/es-7c370de4f309.mp3",
+   "Ahora cuéntame qué recuerdas del cuento.": "voz/es-b6b994c7a912.mp3",
+   "Ahora tú lo dices: escucha y dilo con tu voz cuando quieras, ¡cada intento cuenta!": "voz/es-142074cb4a8f.mp3",
+   "Arroz con leche, me quiero casar.": "voz/es-1ae025156938.mp3",
+   "Aserrín, aserrán, los maderos de San Juan.": "voz/es-8e36b4d15a2b.mp3",
+   "Atrapa el dibujo que te digo.": "voz/es-cd58ed6162fe.mp3",
+   "Ave y llave suenan igual al final: riman.": "voz/es-6b1e0ab7f942.mp3",
+   "Avión empieza con a.": "voz/es-1a40970be404.mp3",
+   "Buenas noches: así me despido antes de dormir.": "voz/es-0881b34dd021.mp3",
+   "Buenas, amigo, soy Abu y llevo cien años escuchando los sonidos de esta página...": "voz/es-f96d4f3f4fe9.mp3",
+   "Buenos días: así saludo en la mañana.": "voz/es-571fa08746d9.mp3",
+   "Busca tu cara": "voz/es-e3a12969482e.mp3",
+   "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.": "voz/es-b3563b1624d4.mp3",
+   "Casa y caracol empiezan con el mismo sonido.": "voz/es-cc51fb6748da.mp3",
+   "Casa y taza suenan igual al final: riman.": "voz/es-9e40cf4b5701.mp3",
+   "Casi; si quieres, toca el libro para ver el cuento otra vez.": "voz/es-7af797146b96.mp3",
+   "Cierra los ojos un ratico, imagina el cuento y escucha los sonidos.": "voz/es-4540e3cca0a0.mp3",
+   "Cierra los ojos, escucha el sonido y toca el dibujo.": "voz/es-bfc6e9436844.mp3",
+   "Cinco amigos van a sembrar al valle; escucha cómo empieza el nombre de cada uno.": "voz/es-962192a43907.mp3",
+   "Como estas palabras son más largas, toca sus partes en orden y ve cuántas palmas necesitas, y si sobran sílabas, déjalas quietas.": "voz/es-73e1d2fc6a64.mp3",
+   "Cuando termines todas las misiones de esta página, Renglón la voltea y aparece la siguiente.": "voz/es-934c37e085e6.mp3",
+   "El búho hace uh uh.": "voz/es-f7a84a953f16.mp3",
+   "El caracol sale después de la lluvia.": "voz/es-a08047bd7084.mp3",
+   "El carro hace pi pi.": "voz/es-ec65d77a52e8.mp3",
+   "El elefante es grande y tiene cuatro palmas.": "voz/es-1822067fcaff.mp3",
+   "El gallo hace quiquiriquí.": "voz/es-fcc4b58ed5b3.mp3",
+   "El gato hace miau.": "voz/es-18d41f40717d.mp3",
+   "El mango cuelga del árbol.": "voz/es-6e5e36a7d061.mp3",
+   "El murciélago sale de noche.": "voz/es-483162da49fe.mp3",
+   "El patio de mi casa es particular.": "voz/es-532c4e24a0a0.mp3",
+   "El pato hace cuac cuac.": "voz/es-1df29cb9913d.mp3",
+   "El perro hace guau guau.": "voz/es-6421d1d6e214.mp3",
+   "El pez nada en el río.": "voz/es-dcde2b8698b1.mp3",
+   "El plátano crece en la mata.": "voz/es-08868c2c13ac.mp3",
+   "El pollito hace pío pío.": "voz/es-200d6a2a5182.mp3",
+   "El reloj hace tic tac.": "voz/es-5aa341b78100.mp3",
+   "El tambor hace pum pum.": "voz/es-a535721da6f1.mp3",
+   "El teléfono hace rin rin.": "voz/es-e424822d86c3.mp3",
+   "El viento hace fiu fiu.": "voz/es-733f6ab8e212.mp3",
+   "Ella es Caro.": "voz/es-795d92e8007e.mp3",
+   "Ella es Nuez.": "voz/es-d64f8f8fbe84.mp3",
+   "Ella es Púa.": "voz/es-de2054f3d9b7.mp3",
+   "Equivocarse es parte de aprender: dilo conmigo.": "voz/es-dfe6960d72ad.mp3",
+   "Es la de los pollitos que dicen pío, pío, pío, y está por este camino, ¿me la traes?": "voz/es-d1e0c2a4e2bb.mp3",
+   "Es la que digo al llegar, cuando saludo, y está más adelante, en este camino, ¿me la traes?": "voz/es-704cedbfc046.mp3",
+   "Esa es otra ronda, ¡también es bonita! Pero busco la de los pollitos.": "voz/es-02cbf2973dfb.mp3",
+   "Esas no son, pero prueba otra vez con calma": "voz/es-0a574edfc355.mp3",
+   "Escalera empieza con e.": "voz/es-be92e5d2c169.mp3",
+   "Escucha bien: cada dibujo tiene su sonido.": "voz/es-2b6a0c44c83f.mp3",
+   "Escucha cada vocal con su dibujo y dila tú, con la boca bien abierta: ¡cada intento cuenta!": "voz/es-a4e1faf50590.mp3",
+   "Escucha el nombre de la ronda y dilo tú, y si te la sabes, ¡cántala!, porque cada intento cuenta.": "voz/es-b1ec3cc6da87.mp3",
+   "Escucha el nombre de la ronda y toca su dibujo.": "voz/es-fd5fd9fdd471.mp3",
+   "Escucha el sonido y toca el animal que lo hace.": "voz/es-b22f919ab94d.mp3",
+   "Escucha el sonido y toca la cosa que suena así.": "voz/es-c758922b7a29.mp3",
+   "Escucha la palabra y toca sus partes en orden, como si dieras una palma por cada una; algunas sílabas sobran, pero no pasa nada.": "voz/es-52c82882f41b.mp3",
+   "Escucha la palabra, fíjate con qué sonido empieza y luego toca el dibujo.": "voz/es-587c9cfa5acf.mp3",
+   "Escucha las dos palabras que riman y toca el dibujo que las tiene a las dos.": "voz/es-489b656a2f55.mp3",
+   "Escucha las dos palabras y luego toca el dibujo de las dos que empiezan con el mismo sonido.": "voz/es-7768eb9e1b2d.mp3",
+   "Escucha y haz el sonido con tu voz, ¡que cada intento cuenta!": "voz/es-ab022d0bfe6a.mp3",
+   "Escucha y hazlo con tu voz, ¡cada intento cuenta!": "voz/es-28a94f1b01ee.mp3",
+   "Ese es otro vecino, ¡qué bueno conocerlo! Pero busco a Rayo.": "voz/es-71a85df0b582.mp3",
+   "Esta es la primera página de Renglón, donde jugamos con las palabras, los sonidos y las canciones.": "voz/es-0713df41b076.mp3",
+   "Esta es una retahíla: se repite y suena sabroso, así que escucha y repite con tu voz.": "voz/es-61d4aee8f4fe.mp3",
+   "Esta es una ronda de siempre, contada como un cuento: escucha.": "voz/es-596a79ef7cb0.mp3",
+   "Este cuento es de dos vecinos de la página, así que escucha sus nombres.": "voz/es-371015ca14fc.mp3",
+   "Este cuento pasa de noche, por eso escucha bien los sonidos.": "voz/es-8f57abcb804a.mp3",
+   "Este cuento pasa en el río: escucha cómo suenan las palabras al final.": "voz/es-e1a02fe35fb1.mp3",
+   "Este cuento tiene un reloj que hace tic, tac, así que escucha bien.": "voz/es-72d3e99b15e1.mp3",
+   "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.": "voz/es-e53cd8b0a9c3.mp3",
+   "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas.": "voz/es-893f67ed543c.mp3",
+   "Estos son los vecinos de la página: escucha el nombre y toca a quien se llama así.": "voz/es-6b54ef764d9d.mp3",
+   "Flor y color suenan igual al final: riman.": "voz/es-fe0bce8ca0cf.mp3",
+   "Foca y boca suenan igual al final: riman.": "voz/es-c6c09a11743e.mp3",
+   "Gato y gallo empiezan con el mismo sonido.": "voz/es-3526f4893ed4.mp3",
+   "Gato y pato suenan igual al final: riman.": "voz/es-c58b6297ccef.mp3",
+   "Gira dos cartas: busca el dibujo y la vocal con que empieza.": "voz/es-1cfb6ce2e579.mp3",
+   "Gira dos cartas: busca el dibujo y las dos palabras que riman.": "voz/es-9c555992acc4.mp3",
+   "Gira dos cartas: busca el dibujo y lo que se dice.": "voz/es-199ca674d0e8.mp3",
+   "Gira dos cartas: busca el dibujo y su sonido.": "voz/es-a07a6a2f77d0.mp3",
+   "Gira dos cartas: busca la cara y su nombre.": "voz/es-30a7ae295290.mp3",
+   "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto": "voz/es-05a91553c4d1.mp3",
+   "Goma necesita un descanso, por eso pídele ayuda a tu profe": "voz/es-2613eb7da4b3.mp3",
+   "Goma sumó tu avance": "voz/es-0b957e48aea3.mp3",
+   "Gracias: así digo cuando me ayudan.": "voz/es-92eda3a016af.mp3",
+   "Guau guau... ¿tú sabes cómo hace el gato?": "voz/es-a84f8fa22574.mp3",
+   "Guárdalo en tu álbum, porque escuchar con calma es un tesoro.": "voz/es-bbacfaecfb68.mp3",
+   "Hace guau guau, así que búscalo por este camino, ¿sí?": "voz/es-cfed499b87d5.mp3",
+   "Hay misiones por dibujar y vecinos que necesitan ayuda.": "voz/es-8f34dcafda25.mp3",
+   "Hola, hola... ¿me saludas tú también?": "voz/es-ff80926b97d9.mp3",
+   "Hooola..., soy Caro; voy despacito, despacito... y se me perdió una palabra muy importante.": "voz/es-02d932cc6aa4.mp3",
+   "Hoy hay adivinanzas: escucha las pistas y piensa quién es.": "voz/es-69e9b614b11d.mp3",
+   "Iguana empieza con i.": "voz/es-f801a4149ecb.mp3",
+   "La a suena al principio de araña.": "voz/es-be0de1caf65b.mp3",
+   "La abeja hace bzz.": "voz/es-d377b737ce63.mp3",
+   "La basura va en la caneca.": "voz/es-1aea1b935d7e.mp3",
+   "La campana hace din don.": "voz/es-dc55d0abffbf.mp3",
+   "La e suena al principio de elefante.": "voz/es-6b702468194d.mp3",
+   "La garza blanca camina por el río.": "voz/es-3943979d71cf.mp3",
+   "La guardé en tu álbum, ¡gracias por tomarte tu tiempo conmigo!": "voz/es-cc7a54ae7283.mp3",
+   "La guardé en tu álbum, ¿la cantamos juntos?": "voz/es-9eb9c7dec060.mp3",
+   "La i suena al principio de iglesia.": "voz/es-4d3b8dcc3c5b.mp3",
+   "La iguana toma el sol.": "voz/es-dee52f564507.mp3",
+   "La lluvia hace plic plic.": "voz/es-bc233e9880aa.mp3",
+   "La mariposa vuela entre las flores.": "voz/es-97c339d7541a.mp3",
+   "La o suena al principio de oso.": "voz/es-8fd39f1f0cc3.mp3",
+   "La página está a lápiz: cada misión que terminas la llena de color, ¿empezamos?": "voz/es-4fd91c8c637a.mp3",
+   "La rana hace croac.": "voz/es-ed41dba54cef.mp3",
+   "La rana salta cerca del agua.": "voz/es-a38ee18c5e64.mp3",
+   "La tortuga camina despacio.": "voz/es-a3802d1b6156.mp3",
+   "La u suena al principio de uva.": "voz/es-726a615db4d7.mp3",
+   "La vaca hace muu.": "voz/es-8e26ab459b5c.mp3",
+   "La vaca toma agua clarita.": "voz/es-407a91376b4f.mp3",
+   "Las manos hacen plas plas.": "voz/es-d3d73001dd94.mp3",
+   "Lo guardé en tu álbum, ¡y ahora todos somos amigos!": "voz/es-89a49e5e7731.mp3",
+   "Lo guardé en tu álbum.": "voz/es-e27ae25ac151.mp3",
+   "Los animales del río hacen una fila; mira quién tiene el nombre más largo.": "voz/es-dd334ca49b6a.mp3",
+   "Los pollitos dicen pío, pío, pío.": "voz/es-8c6825ab0304.mp3",
+   "Los vecinos de esta página perdieron algo, ¡ayúdalos a encontrarlo!": "voz/es-57f85ab7e5eb.mp3",
+   "Luna y lápiz empiezan con el mismo sonido.": "voz/es-35f90a39007f.mp3",
+   "Mango y mariposa empiezan con el mismo sonido.": "voz/es-d4bdcb561529.mp3",
+   "Mateo cruza un puente de madera aplaudiendo palabras, así que aplaude con él.": "voz/es-fedd0d1b1a52.mp3",
+   "Mira, por aquí.": "voz/es-c061d6a02e29.mp3",
+   "Mmm, eso suena distinto, pero los sabios también se equivocan: busca el que hace tic tac.": "voz/es-ba9671a74d35.mp3",
+   "Mmm... esa no es, ¡pero no pasa nada!, porque yo también me equivoco; ¿qué digo cuando llego?": "voz/es-e12ae7675877.mp3",
+   "Ojo empieza con o.": "voz/es-89af985e4012.mp3",
+   "Ojo y rojo suenan igual al final: riman.": "voz/es-a8f98ddc29cb.mp3",
+   "Oso baja al río y encuentra amigos; escucha con qué sonido empieza cada uno.": "voz/es-be8d685dfc2f.mp3",
+   "Oso empieza con o.": "voz/es-c578fc6c5072.mp3",
+   "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!": "voz/es-265acc9f5d3c.mp3",
+   "Pato y pelota empiezan con el mismo sonido.": "voz/es-c52a8081bc8a.mp3",
+   "Pío, pío, pío... ¡qué bonito es cantar!": "voz/es-504587bc914b.mp3",
+   "Que llueva, que llueva, la vieja está en la cueva.": "voz/es-394ab814d6e3.mp3",
+   "Rana y campana suenan igual al final: riman.": "voz/es-5a222623cec1.mp3",
+   "Ratón y camión suenan igual al final: riman.": "voz/es-c113d2125265.mp3",
+   "Sapo y mapa suenan igual al final: riman.": "voz/es-030eca3ec244.mp3",
+   "Sembramos un árbol para dar sombra.": "voz/es-669f7424e3f1.mp3",
+   "Sol y caracol suenan igual al final: riman.": "voz/es-d43767336033.mp3",
+   "Sol y sapo empiezan con el mismo sonido.": "voz/es-604a22ae514b.mp3",
+   "Te voy a contar un cuento, así que escucha bien, que después te pregunto.": "voz/es-6a674df4bc2c.mp3",
+   "Termina cualquier misión de un camino y el pozo despertará.": "voz/es-f9d225b0fa77.mp3",
+   "Termina todas las misiones de la página y Renglón la voltea.": "voz/es-c4b652cfe910.mp3",
+   "Tic tac, tic tac... ¿oyes qué más suena por aquí?": "voz/es-44f6fa3e2a2d.mp3",
+   "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!": "voz/es-a8a939b53922.mp3",
+   "Toca tus tres dibujos": "voz/es-ad4597927e11.mp3",
+   "Uva empieza con u.": "voz/es-aaf53abf9b8a.mp3",
+   "Yo soy Nuez, ¿y tú cómo te llamas?": "voz/es-ab8cf9cef70b.mp3",
+   "¡Adiós! Así me despido al irme.": "voz/es-9e5e0ef4d63b.mp3",
+   "¡Así se dice! Sigue explorando.": "voz/es-a08fd87be825.mp3",
+   "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...": "voz/es-255b497303fb.mp3",
+   "¡Esa es! ¡Hola! Ya puedo saludar a todos.": "voz/es-a53ea1df2eaf.mp3",
+   "¡Guau guau! ¡Ahí estaba mi perro! ¡Gracias, amigo!": "voz/es-8398ee383608.mp3",
+   "¡Hola! Así saludo al llegar.": "voz/es-fb76c4b1d46d.mp3",
+   "¡Hola! Soy Coco.": "voz/es-e04635669173.mp3",
+   "¡Hola! Soy Nube.": "voz/es-dd4e926a9e6f.mp3",
+   "¡Hola! Soy Rulo.": "voz/es-881f27b28bdc.mp3",
+   "¡Hola! Vamos al cuaderno": "voz/es-edc609686157.mp3",
+   "¡Hola! ¡Pronto, la página siguiente!": "voz/es-fa414820f0fd.mp3",
+   "¡Hola! ¡Qué bueno verte! Escucha: esta página está llena de sonidos.": "voz/es-78b2f1f31fd6.mp3",
+   "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.": "voz/es-89f1bfa6e406.mp3",
+   "¡Hola!, soy Nuez y estoy buscando a mi amigo para jugar...": "voz/es-a117a2a60749.mp3",
+   "¡Hola!, soy Púa y me encanta cantar rondas, pero se me olvidó una...": "voz/es-e31ef523cc95.mp3",
+   "¡Hola!, soy Renglón y me encanta escuchar, hablar y cantar.": "voz/es-55255d024b19.mp3",
+   "¡Hola, hola!, soy Tito: mi perro se escondió y no lo encuentro.": "voz/es-0aa0e4e8fd90.mp3",
+   "¡Iguales! Ahora tú.": "voz/es-acbb455e7f35.mp3",
+   "¡La página está llena!, y la página 2 se abre muy pronto, ¡te esperamos!": "voz/es-27974a8cd289.mp3",
+   "¡Lo intento otra vez!": "voz/es-637954448439.mp3",
+   "¡Lo lograste! ¡Escuchaste, hablaste y cantaste muy bien!": "voz/es-74c52e634077.mp3",
+   "¡Los pollitos dicen pío, pío, pío! ¡Gracias!": "voz/es-40fa8109f9b4.mp3",
+   "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!": "voz/es-2ec1e4f7bed9.mp3",
+   "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?": "voz/es-7279eaf27ae3.mp3",
+   "¡Pronto! Sigue llenando la página.": "voz/es-c78de387c55e.mp3",
+   "¡Rayo! ¡Ahí está! Gracias por ayudarme.": "voz/es-afe857d0c242.mp3",
+   "¡Sí, vamos!": "voz/es-e7db1cdd8728.mp3",
+   "¡Tic tac, tic tac! Mi reloj otra vez.": "voz/es-dd7578b760c3.mp3",
+   "¡Uy, ese no hace guau guau! Escucha otra vez, sin afán.": "voz/es-e80763072018.mp3",
+   "¡Yo puedo!": "voz/es-125247a84af3.mp3",
+   "¿A dónde vamos primero? Tú decides.": "voz/es-746c8a65ad54.mp3",
+   "¿Cómo me muevo?": "voz/es-95ee8786bb2f.mp3",
+   "¿Este camino lo recorriste tú?": "voz/es-f4e3fd3c53a0.mp3",
+   "¿Quién va a jugar?": "voz/es-4de3f30f5265.mp3",
+   "¿Qué quieres aprender hoy?": "voz/es-d5757742694e.mp3",
+   "¿Te equivocaste? ¡No pasa nada! Soy un borrador: borrar no es perder, es mejorar.": "voz/es-f0b12aa72dec.mp3",
+   "Él es Abu.": "voz/es-f8bc4427f5fb.mp3",
+   "Él es Rayo.": "voz/es-7f7a75e54a04.mp3",
+   "Él es Tito.": "voz/es-e945a6c2d39f.mp3"
+  },
+  "en": {
+   "Abu": "voz/en-3cee3c794eac.mp3",
+   "Caro": "voz/en-c9dd074ee4bc.mp3",
+   "Las cosas que suenan: camino rojo": "voz/en-3c908f76c4e0.mp3",
+   "Los animales que suenan: camino amarillo": "voz/en-b2e8bfbfc98f.mp3",
+   "Los saludos: camino rosado": "voz/en-d91ff62e9df6.mp3",
+   "Nuez": "voz/en-295015869bca.mp3",
+   "Púa": "voz/en-72b41e3b445a.mp3",
+   "Rayo": "voz/en-c48fa07ad175.mp3",
+   "Tito": "voz/en-767309ac9888.mp3",
+   "a de araña": "voz/en-1e8530385a57.mp3",
+   "abeja": "voz/en-c006dca0ab0f.mp3",
+   "adiós": "voz/en-6f377a5d72ac.mp3",
+   "arroz con leche": "voz/en-af121b90a75b.mp3",
+   "aserrín, aserrán": "voz/en-7a0caecc66d8.mp3",
+   "ave, llave": "voz/en-8e5c4bbc2bb4.mp3",
+   "avión": "voz/en-691f4e3fd733.mp3",
+   "buenas noches": "voz/en-cbfc9d6c1b2e.mp3",
+   "buenos días": "voz/en-7ea63635d154.mp3",
+   "bzz": "voz/en-0bbc68de4943.mp3",
+   "búho": "voz/en-f03ca27f34c0.mp3",
+   "casa, caracol": "voz/en-3b439692d9d0.mp3",
+   "casa, taza": "voz/en-4b0f427271c8.mp3",
+   "croac": "voz/en-180bd34f08d4.mp3",
+   "cuac cuac": "voz/en-1565db99cb01.mp3",
+   "din don": "voz/en-ae2d59f25624.mp3",
+   "e de elefante": "voz/en-8c5a7603d0c2.mp3",
+   "el aguacate": "voz/en-f0e1837e21df.mp3",
+   "el caracol": "voz/en-4c3f0ae1f192.mp3",
+   "el elefante": "voz/en-af5ed0148c05.mp3",
+   "el mango": "voz/en-651b910df2ab.mp3",
+   "el murciélago": "voz/en-21ec1e65d1f2.mp3",
+   "el oso": "voz/en-f292feed6943.mp3",
+   "el patio de mi casa": "voz/en-9184aa66cafc.mp3",
+   "el pez": "voz/en-5948bfc052b5.mp3",
+   "el plátano": "voz/en-5e5da5a8858d.mp3",
+   "el árbol": "voz/en-71276e8c7be1.mp3",
+   "escalera": "voz/en-0919f11e49a0.mp3",
+   "fiu fiu": "voz/en-a2b58932cbb7.mp3",
+   "flor, color": "voz/en-20e4ef54b6ca.mp3",
+   "foca, boca": "voz/en-4c5fb8518099.mp3",
+   "gato, gallo": "voz/en-968cd3924e3b.mp3",
+   "gato, pato": "voz/en-e6c6f4364482.mp3",
+   "gracias": "voz/en-683a324b66c7.mp3",
+   "guau guau": "voz/en-68f4086a3684.mp3",
+   "hola": "voz/en-c34c458a0279.mp3",
+   "i de iglesia": "voz/en-bf4c3d83ad63.mp3",
+   "iguana": "voz/en-ee36e24b2279.mp3",
+   "la abeja": "voz/en-de5c40ffd70e.mp3",
+   "la caneca": "voz/en-417e2523d5fd.mp3",
+   "la garza": "voz/en-9a9c02451943.mp3",
+   "la iguana": "voz/en-d5df64ad56e6.mp3",
+   "la mariposa": "voz/en-78978edcefc5.mp3",
+   "la rana": "voz/en-80dee05ab292.mp3",
+   "la tortuga": "voz/en-6670663925ba.mp3",
+   "la uva": "voz/en-f278ca941533.mp3",
+   "la vaca": "voz/en-d0a34690cd18.mp3",
+   "los pollitos": "voz/en-d06c23304a24.mp3",
+   "luna, lápiz": "voz/en-bd38a991f1e8.mp3",
+   "mango, mariposa": "voz/en-d6b3b284d0db.mp3",
+   "mariposa": "voz/en-34e98dd33c9a.mp3",
+   "miau": "voz/en-dc40c95fd40a.mp3",
+   "muu": "voz/en-916f74e60710.mp3",
+   "o de oso": "voz/en-831a81cd32d7.mp3",
+   "ojo": "voz/en-0a2fa0daa156.mp3",
+   "ojo, rojo": "voz/en-a2a2b682bafb.mp3",
+   "pato, pelota": "voz/en-e65474222c97.mp3",
+   "pi pi": "voz/en-1599b296b3dc.mp3",
+   "plas plas": "voz/en-00f512b8e997.mp3",
+   "plic plic": "voz/en-5734baabbea1.mp3",
+   "pum pum": "voz/en-c09a57eb8b38.mp3",
+   "pájaro": "voz/en-9121725b818a.mp3",
+   "pío pío": "voz/en-79df0ddce12b.mp3",
+   "que llueva": "voz/en-f2f9e4826b31.mp3",
+   "quiquiriquí": "voz/en-ccf1b440c5a4.mp3",
+   "rana": "voz/en-195f42b42a54.mp3",
+   "rana, campana": "voz/en-0a6471aff65d.mp3",
+   "ratón, camión": "voz/en-c029d939f0ad.mp3",
+   "rin rin": "voz/en-629a2a6b5a16.mp3",
+   "sapo, mapa": "voz/en-7fd26202d11a.mp3",
+   "sol, caracol": "voz/en-5c3bf44b3b8f.mp3",
+   "sol, sapo": "voz/en-5c18c2344fef.mp3",
+   "tic tac": "voz/en-49c68d7da0bf.mp3",
+   "u de uva": "voz/en-799cc2ded778.mp3",
+   "uh uh": "voz/en-c4fc3b5395a2.mp3",
+   "uva": "voz/en-baa8ab0564f2.mp3"
+  }
+ },
+ "vista": {
+  "tipo": "biblioteca",
+  "etapas": [
+   "Yo hablo, yo escucho",
+   "Juego con las palabras",
+   "Leo imágenes y cuentos",
+   "Lo escrito dice algo"
+  ]
+ }
+}

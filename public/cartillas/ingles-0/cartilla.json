@@ -1,0 +1,7882 @@
+{
+ "id": "ingles-0",
+ "titulo": "El cuaderno de Postal · Transición",
+ "materia": "Inglés",
+ "grado": "0",
+ "idiomaVoz": "en-US",
+ "territorios": [
+  {
+   "id": "bosque",
+   "nombre": "Postales · Página 1",
+   "guia": "postal",
+   "puerta": {
+    "destino": "la página 2",
+    "x": 2075,
+    "y": 2021,
+    "personaje": "postal",
+    "escenaCerrada": "puente-cerrado",
+    "escenaAbierta": "puente-abierto"
+   },
+   "misiones": [
+    {
+     "id": "postal-hello",
+     "titulo": "Hello!",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f44b.svg",
+     "palabras": [
+      {
+       "en": "hello",
+       "es": "hola",
+       "icono": "iconos/1f44b.svg",
+       "pronuncia": "je-lóu",
+       "frase": "Hello!"
+      },
+      {
+       "en": "goodbye",
+       "es": "adiós",
+       "icono": "iconos/goodbye.svg",
+       "pronuncia": "gud-bái",
+       "aceptar": [
+        "good bye",
+        "bye",
+        "bye bye"
+       ]
+      },
+      {
+       "en": "good morning",
+       "es": "buenos días",
+       "icono": "iconos/good-morning.svg",
+       "pronuncia": "gud mór-ning"
+      },
+      {
+       "en": "good night",
+       "es": "buenas noches",
+       "icono": "iconos/good-night.svg",
+       "pronuncia": "gud náit",
+       "aceptar": [
+        "goodnight"
+       ]
+      }
+     ],
+     "x": 619,
+     "y": 780,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha el saludo y toca el dibujo.",
+       "en": "Listen and tap the picture."
+      }
+     ],
+     "familia": {
+      "tema": "saludar en inglés",
+      "idea": "Al levantarse y al acostarse, salúdense en inglés: good morning y good night; al salir de casa, goodbye."
+     }
+    },
+    {
+     "id": "postal-hello-2",
+     "titulo": "Say hello",
+     "plantilla": "di-brilla",
+     "icono": "iconos/good-morning.svg",
+     "palabras": [
+      {
+       "en": "hello",
+       "es": "hola",
+       "icono": "iconos/1f44b.svg",
+       "pronuncia": "je-lóu",
+       "frase": "Hello!"
+      },
+      {
+       "en": "goodbye",
+       "es": "adiós",
+       "icono": "iconos/goodbye.svg",
+       "pronuncia": "gud-bái",
+       "aceptar": [
+        "good bye",
+        "bye",
+        "bye bye"
+       ]
+      },
+      {
+       "en": "good morning",
+       "es": "buenos días",
+       "icono": "iconos/good-morning.svg",
+       "pronuncia": "gud mór-ning"
+      },
+      {
+       "en": "good night",
+       "es": "buenas noches",
+       "icono": "iconos/good-night.svg",
+       "pronuncia": "gud náit",
+       "aceptar": [
+        "goodnight"
+       ]
+      }
+     ],
+     "x": 768,
+     "y": 740,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha y dilo tú, como Postal, ¡porque cada intento cuenta!",
+       "en": "Listen and say it, like Postal. Every try counts!"
+      }
+     ],
+     "familia": {
+      "tema": "saludar en inglés",
+      "idea": "Al levantarse y al acostarse, salúdense en inglés: good morning y good night; al salir de casa, goodbye."
+     },
+     "requiere": "postal-hello"
+    },
+    {
+     "id": "postal-hello-3",
+     "titulo": "Hello pairs",
+     "plantilla": "memoria",
+     "icono": "iconos/good-night.svg",
+     "palabras": [
+      {
+       "en": "hello",
+       "es": "hola",
+       "icono": "iconos/1f44b.svg",
+       "pronuncia": "je-lóu",
+       "frase": "Hello!"
+      },
+      {
+       "en": "goodbye",
+       "es": "adiós",
+       "icono": "iconos/goodbye.svg",
+       "pronuncia": "gud-bái",
+       "aceptar": [
+        "good bye",
+        "bye",
+        "bye bye"
+       ]
+      },
+      {
+       "en": "good morning",
+       "es": "buenos días",
+       "icono": "iconos/good-morning.svg",
+       "pronuncia": "gud mór-ning"
+      },
+      {
+       "en": "good night",
+       "es": "buenas noches",
+       "icono": "iconos/good-night.svg",
+       "pronuncia": "gud náit",
+       "aceptar": [
+        "goodnight"
+       ]
+      }
+     ],
+     "x": 917,
+     "y": 774,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Gira dos cartas: busca el dibujo y su saludo.",
+       "en": "Flip two cards: find the picture and its greeting."
+      }
+     ],
+     "familia": {
+      "tema": "saludar en inglés",
+      "idea": "Al levantarse y al acostarse, salúdense en inglés: good morning y good night; al salir de casa, goodbye."
+     },
+     "requiere": "postal-hello-2",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4
+    },
+    {
+     "id": "postal-colors",
+     "titulo": "Colors",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f534.svg",
+     "palabras": [
+      {
+       "en": "red",
+       "es": "rojo",
+       "icono": "iconos/1f534.svg",
+       "pronuncia": "red"
+      },
+      {
+       "en": "yellow",
+       "es": "amarillo",
+       "icono": "iconos/1f7e1.svg",
+       "pronuncia": "yé-lou"
+      },
+      {
+       "en": "blue",
+       "es": "azul",
+       "icono": "iconos/1f535.svg",
+       "pronuncia": "blu"
+      }
+     ],
+     "x": 527,
+     "y": 1563,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha el color y tócalo.",
+       "en": "Listen to the color and tap it."
+      }
+     ],
+     "familia": {
+      "tema": "los colores red, yellow y blue",
+      "idea": "Busquen en la casa cosas red, yellow y blue: usted dice el color en inglés y su hijo lo trae."
+     }
+    },
+    {
+     "id": "postal-colors-2",
+     "titulo": "Catch the color",
+     "plantilla": "escucha-atrapa",
+     "icono": "iconos/1f7e1.svg",
+     "palabras": [
+      {
+       "en": "red",
+       "es": "rojo",
+       "icono": "iconos/1f534.svg",
+       "pronuncia": "red"
+      },
+      {
+       "en": "yellow",
+       "es": "amarillo",
+       "icono": "iconos/1f7e1.svg",
+       "pronuncia": "yé-lou"
+      },
+      {
+       "en": "blue",
+       "es": "azul",
+       "icono": "iconos/1f535.svg",
+       "pronuncia": "blu"
+      }
+     ],
+     "x": 734,
+     "y": 1591,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Los colores pasan volando, así que atrapa el que escuchas.",
+       "en": "The colors fly by. Catch the one you hear."
+      }
+     ],
+     "familia": {
+      "tema": "los colores red, yellow y blue",
+      "idea": "Busquen en la casa cosas red, yellow y blue: usted dice el color en inglés y su hijo lo trae."
+     },
+     "requiere": "postal-colors",
+     "atrapa": {
+      "cruceInicio": 6,
+      "cruceFinal": 4.5,
+      "distractores": [
+       2,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "postal-colors-3",
+     "titulo": "Say the color",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f535.svg",
+     "palabras": [
+      {
+       "en": "red",
+       "es": "rojo",
+       "icono": "iconos/1f534.svg",
+       "pronuncia": "red"
+      },
+      {
+       "en": "yellow",
+       "es": "amarillo",
+       "icono": "iconos/1f7e1.svg",
+       "pronuncia": "yé-lou"
+      },
+      {
+       "en": "blue",
+       "es": "azul",
+       "icono": "iconos/1f535.svg",
+       "pronuncia": "blu"
+      }
+     ],
+     "x": 929,
+     "y": 1620,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Mira el color y dilo en inglés, ¡que cada intento cuenta!",
+       "en": "Look at the color and say it. Every try counts!"
+      }
+     ],
+     "familia": {
+      "tema": "los colores red, yellow y blue",
+      "idea": "Busquen en la casa cosas red, yellow y blue: usted dice el color en inglés y su hijo lo trae."
+     },
+     "requiere": "postal-colors-2"
+    },
+    {
+     "id": "postal-numbers",
+     "titulo": "Touch and count",
+     "plantilla": "contar-toca",
+     "icono": "iconos/three.svg",
+     "palabras": [
+      {
+       "en": "one",
+       "es": "uno",
+       "icono": "iconos/one.svg",
+       "pronuncia": "uan",
+       "aceptar": [
+        "1",
+        "won"
+       ]
+      },
+      {
+       "en": "two",
+       "es": "dos",
+       "icono": "iconos/two.svg",
+       "pronuncia": "tu",
+       "aceptar": [
+        "2",
+        "to",
+        "too"
+       ]
+      },
+      {
+       "en": "three",
+       "es": "tres",
+       "icono": "iconos/three.svg",
+       "pronuncia": "zri",
+       "aceptar": [
+        "3",
+        "tree"
+       ]
+      }
+     ],
+     "x": 780,
+     "y": 989,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha cuántos te pido y tócalos mientras Postal cuenta contigo.",
+       "en": "Listen and tap how many. Postal counts with you."
+      }
+     ],
+     "familia": {
+      "tema": "contar one, two, three",
+      "idea": "Al subir escalones o repartir galletas, cuenten juntos en inglés: one, two, three."
+     },
+     "contar": {
+      "numeros": [
+       "one",
+       "two",
+       "three",
+       "four",
+       "five",
+       "six",
+       "seven",
+       "eight",
+       "nine",
+       "ten"
+      ],
+      "rondas": [
+       {
+        "objeto": "iconos/ball.svg",
+        "cantidad": 1,
+        "total": 3,
+        "dice": "Touch one ball"
+       },
+       {
+        "objeto": "iconos/2b50.svg",
+        "cantidad": 2,
+        "total": 4,
+        "dice": "Touch two stars"
+       },
+       {
+        "objeto": "iconos/1f697.svg",
+        "cantidad": 3,
+        "total": 4,
+        "dice": "Touch three cars"
+       },
+       {
+        "objeto": "iconos/1f9f8.svg",
+        "cantidad": 2,
+        "total": 5,
+        "dice": "Touch two teddy bears"
+       }
+      ]
+     }
+    },
+    {
+     "id": "postal-numbers-2",
+     "titulo": "How many?",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/two.svg",
+     "palabras": [
+      {
+       "en": "one",
+       "es": "uno",
+       "icono": "iconos/one.svg",
+       "pronuncia": "uan",
+       "aceptar": [
+        "1",
+        "won"
+       ]
+      },
+      {
+       "en": "two",
+       "es": "dos",
+       "icono": "iconos/two.svg",
+       "pronuncia": "tu",
+       "aceptar": [
+        "2",
+        "to",
+        "too"
+       ]
+      },
+      {
+       "en": "three",
+       "es": "tres",
+       "icono": "iconos/three.svg",
+       "pronuncia": "zri",
+       "aceptar": [
+        "3",
+        "tree"
+       ]
+      }
+     ],
+     "x": 986,
+     "y": 1009,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha el número y toca el dibujo con esas estrellas.",
+       "en": "Listen to the number and tap the picture."
+      }
+     ],
+     "familia": {
+      "tema": "contar one, two, three",
+      "idea": "Al subir escalones o repartir galletas, cuenten juntos en inglés: one, two, three."
+     },
+     "requiere": "postal-numbers"
+    },
+    {
+     "id": "postal-numbers-3",
+     "titulo": "Say the number",
+     "plantilla": "di-brilla",
+     "icono": "iconos/one.svg",
+     "palabras": [
+      {
+       "en": "one",
+       "es": "uno",
+       "icono": "iconos/one.svg",
+       "pronuncia": "uan",
+       "aceptar": [
+        "1",
+        "won"
+       ]
+      },
+      {
+       "en": "two",
+       "es": "dos",
+       "icono": "iconos/two.svg",
+       "pronuncia": "tu",
+       "aceptar": [
+        "2",
+        "to",
+        "too"
+       ]
+      },
+      {
+       "en": "three",
+       "es": "tres",
+       "icono": "iconos/three.svg",
+       "pronuncia": "zri",
+       "aceptar": [
+        "3",
+        "tree"
+       ]
+      }
+     ],
+     "x": 1169,
+     "y": 989,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Cuenta las estrellas y dilo en inglés, ¡pues cada intento cuenta!",
+       "en": "Count the stars and say it. Every try counts!"
+      }
+     ],
+     "familia": {
+      "tema": "contar one, two, three",
+      "idea": "Al subir escalones o repartir galletas, cuenten juntos en inglés: one, two, three."
+     },
+     "requiere": "postal-numbers-2"
+    },
+    {
+     "id": "postal-face",
+     "titulo": "My face",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f443.svg",
+     "palabras": [
+      {
+       "en": "eyes",
+       "es": "ojos",
+       "icono": "iconos/1f440.svg",
+       "pronuncia": "ais"
+      },
+      {
+       "en": "nose",
+       "es": "nariz",
+       "icono": "iconos/1f443.svg",
+       "pronuncia": "nous",
+       "aceptar": [
+        "knows"
+       ]
+      },
+      {
+       "en": "mouth",
+       "es": "boca",
+       "icono": "iconos/1f444.svg",
+       "pronuncia": "mauz"
+      },
+      {
+       "en": "ears",
+       "es": "orejas",
+       "icono": "iconos/1f442.svg",
+       "pronuncia": "irs"
+      },
+      {
+       "en": "head",
+       "es": "cabeza",
+       "icono": "iconos/head.webp",
+       "pronuncia": "jed"
+      }
+     ],
+     "x": 1651,
+     "y": 1677,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha y toca la parte de la cara.",
+       "en": "Listen and tap the part of the face."
+      }
+     ],
+     "familia": {
+      "tema": "mi cara y mi cuerpo",
+      "idea": "Jueguen a Simón dice en inglés: touch your nose, touch your head. Luego su hijo da las órdenes."
+     }
+    },
+    {
+     "id": "postal-face-2",
+     "titulo": "Catch my face",
+     "plantilla": "escucha-atrapa",
+     "icono": "iconos/1f440.svg",
+     "palabras": [
+      {
+       "en": "eyes",
+       "es": "ojos",
+       "icono": "iconos/1f440.svg",
+       "pronuncia": "ais"
+      },
+      {
+       "en": "nose",
+       "es": "nariz",
+       "icono": "iconos/1f443.svg",
+       "pronuncia": "nous",
+       "aceptar": [
+        "knows"
+       ]
+      },
+      {
+       "en": "mouth",
+       "es": "boca",
+       "icono": "iconos/1f444.svg",
+       "pronuncia": "mauz"
+      },
+      {
+       "en": "ears",
+       "es": "orejas",
+       "icono": "iconos/1f442.svg",
+       "pronuncia": "irs"
+      },
+      {
+       "en": "head",
+       "es": "cabeza",
+       "icono": "iconos/head.webp",
+       "pronuncia": "jed"
+      }
+     ],
+     "x": 1811,
+     "y": 1749,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Atrapa la parte de la cara que escuchas.",
+       "en": "Catch the part you hear."
+      }
+     ],
+     "familia": {
+      "tema": "mi cara y mi cuerpo",
+      "idea": "Jueguen a Simón dice en inglés: touch your nose, touch your head. Luego su hijo da las órdenes."
+     },
+     "requiere": "postal-face",
+     "atrapa": {
+      "cruceInicio": 6,
+      "cruceFinal": 4.5,
+      "distractores": [
+       2,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "postal-face-3",
+     "titulo": "Say my face",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f444.svg",
+     "palabras": [
+      {
+       "en": "eyes",
+       "es": "ojos",
+       "icono": "iconos/1f440.svg",
+       "pronuncia": "ais"
+      },
+      {
+       "en": "nose",
+       "es": "nariz",
+       "icono": "iconos/1f443.svg",
+       "pronuncia": "nous",
+       "aceptar": [
+        "knows"
+       ]
+      },
+      {
+       "en": "mouth",
+       "es": "boca",
+       "icono": "iconos/1f444.svg",
+       "pronuncia": "mauz"
+      },
+      {
+       "en": "ears",
+       "es": "orejas",
+       "icono": "iconos/1f442.svg",
+       "pronuncia": "irs"
+      },
+      {
+       "en": "head",
+       "es": "cabeza",
+       "icono": "iconos/head.webp",
+       "pronuncia": "jed"
+      }
+     ],
+     "x": 1949,
+     "y": 1663,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Toca tu cara y dilo en inglés, ¡porque cada intento cuenta!",
+       "en": "Touch your face and say it. Every try counts!"
+      }
+     ],
+     "familia": {
+      "tema": "mi cara y mi cuerpo",
+      "idea": "Jueguen a Simón dice en inglés: touch your nose, touch your head. Luego su hijo da las órdenes."
+     },
+     "requiere": "postal-face-2"
+    },
+    {
+     "id": "postal-toys",
+     "titulo": "My toys",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/ball.svg",
+     "palabras": [
+      {
+       "en": "ball",
+       "es": "pelota",
+       "icono": "iconos/ball.svg",
+       "pronuncia": "bol"
+      },
+      {
+       "en": "teddy bear",
+       "es": "osito de peluche",
+       "icono": "iconos/1f9f8.svg",
+       "pronuncia": "té-di ber",
+       "aceptar": [
+        "teddy"
+       ]
+      },
+      {
+       "en": "bike",
+       "es": "bicicleta",
+       "icono": "iconos/1f6b2.svg",
+       "pronuncia": "báik"
+      },
+      {
+       "en": "car",
+       "es": "carro",
+       "icono": "iconos/1f697.svg",
+       "pronuncia": "car"
+      },
+      {
+       "en": "kite",
+       "es": "cometa",
+       "icono": "iconos/1fa81.svg",
+       "pronuncia": "káit"
+      }
+     ],
+     "x": 1410,
+     "y": 731,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha y toca el juguete.",
+       "en": "Listen and tap the toy."
+      }
+     ],
+     "familia": {
+      "tema": "los juguetes",
+      "idea": "Al recoger los juguetes, nómbrenlos en inglés: ball, car, bike; luego pregúntele cuál es su favorito para responder: My favorite toy is..."
+     }
+    },
+    {
+     "id": "postal-toys-2",
+     "titulo": "Toy pairs",
+     "plantilla": "memoria",
+     "icono": "iconos/1f9f8.svg",
+     "palabras": [
+      {
+       "en": "ball",
+       "es": "pelota",
+       "icono": "iconos/ball.svg",
+       "pronuncia": "bol"
+      },
+      {
+       "en": "teddy bear",
+       "es": "osito de peluche",
+       "icono": "iconos/1f9f8.svg",
+       "pronuncia": "té-di ber",
+       "aceptar": [
+        "teddy"
+       ]
+      },
+      {
+       "en": "bike",
+       "es": "bicicleta",
+       "icono": "iconos/1f6b2.svg",
+       "pronuncia": "báik"
+      },
+      {
+       "en": "car",
+       "es": "carro",
+       "icono": "iconos/1f697.svg",
+       "pronuncia": "car"
+      }
+     ],
+     "x": 1582,
+     "y": 740,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Gira dos cartas: busca el juguete y su nombre.",
+       "en": "Flip two cards: find the toy and its name."
+      }
+     ],
+     "familia": {
+      "tema": "los juguetes",
+      "idea": "Al recoger los juguetes, nómbrenlos en inglés: ball, car, bike; luego pregúntele cuál es su favorito para responder: My favorite toy is..."
+     },
+     "requiere": "postal-toys",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4
+    },
+    {
+     "id": "postal-toys-3",
+     "titulo": "Say my toys",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f6b2.svg",
+     "palabras": [
+      {
+       "en": "ball",
+       "es": "pelota",
+       "icono": "iconos/ball.svg",
+       "pronuncia": "bol"
+      },
+      {
+       "en": "teddy bear",
+       "es": "osito de peluche",
+       "icono": "iconos/1f9f8.svg",
+       "pronuncia": "té-di ber",
+       "aceptar": [
+        "teddy"
+       ]
+      },
+      {
+       "en": "bike",
+       "es": "bicicleta",
+       "icono": "iconos/1f6b2.svg",
+       "pronuncia": "báik"
+      },
+      {
+       "en": "car",
+       "es": "carro",
+       "icono": "iconos/1f697.svg",
+       "pronuncia": "car"
+      },
+      {
+       "en": "kite",
+       "es": "cometa",
+       "icono": "iconos/1fa81.svg",
+       "pronuncia": "káit"
+      }
+     ],
+     "x": 1754,
+     "y": 831,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Mira el juguete y dilo en inglés, ¡que cada intento cuenta!",
+       "en": "Look at the toy and say it. Every try counts!"
+      }
+     ],
+     "familia": {
+      "tema": "los juguetes",
+      "idea": "Al recoger los juguetes, nómbrenlos en inglés: ball, car, bike; luego pregúntele cuál es su favorito para responder: My favorite toy is..."
+     },
+     "requiere": "postal-toys-2"
+    },
+    {
+     "id": "postal-shapes",
+     "titulo": "Shapes",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/triangle.svg",
+     "palabras": [
+      {
+       "en": "circle",
+       "es": "círculo",
+       "icono": "iconos/circle.svg",
+       "pronuncia": "sér-kol"
+      },
+      {
+       "en": "square",
+       "es": "cuadrado",
+       "icono": "iconos/square.svg",
+       "pronuncia": "skuér"
+      },
+      {
+       "en": "triangle",
+       "es": "triángulo",
+       "icono": "iconos/triangle.svg",
+       "pronuncia": "trái-an-gol"
+      },
+      {
+       "en": "big",
+       "es": "grande",
+       "icono": "iconos/big.svg",
+       "pronuncia": "big"
+      },
+      {
+       "en": "small",
+       "es": "pequeño",
+       "icono": "iconos/small.svg",
+       "pronuncia": "smol"
+      }
+     ],
+     "x": 757,
+     "y": 2079,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha y toca la forma o el tamaño.",
+       "en": "Listen and tap the shape or the size."
+      }
+     ],
+     "familia": {
+      "tema": "formas y tamaños",
+      "idea": "Busquen un plato (circle), una ventana (square) y un pedazo de sándwich (triangle) y pregúntense: ¿es big o small?"
+     }
+    },
+    {
+     "id": "postal-shapes-2",
+     "titulo": "Say the shape",
+     "plantilla": "di-brilla",
+     "icono": "iconos/circle.svg",
+     "palabras": [
+      {
+       "en": "circle",
+       "es": "círculo",
+       "icono": "iconos/circle.svg",
+       "pronuncia": "sér-kol"
+      },
+      {
+       "en": "square",
+       "es": "cuadrado",
+       "icono": "iconos/square.svg",
+       "pronuncia": "skuér"
+      },
+      {
+       "en": "triangle",
+       "es": "triángulo",
+       "icono": "iconos/triangle.svg",
+       "pronuncia": "trái-an-gol"
+      },
+      {
+       "en": "big",
+       "es": "grande",
+       "icono": "iconos/big.svg",
+       "pronuncia": "big"
+      },
+      {
+       "en": "small",
+       "es": "pequeño",
+       "icono": "iconos/small.svg",
+       "pronuncia": "smol"
+      }
+     ],
+     "x": 929,
+     "y": 2059,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Mira y dilo en inglés, ¡pues cada intento cuenta!",
+       "en": "Look and say it. Every try counts!"
+      }
+     ],
+     "familia": {
+      "tema": "formas y tamaños",
+      "idea": "Busquen un plato (circle), una ventana (square) y un pedazo de sándwich (triangle) y pregúntense: ¿es big o small?"
+     },
+     "requiere": "postal-shapes"
+    },
+    {
+     "id": "postal-pozo",
+     "titulo": "Memory well",
+     "plantilla": "memoria",
+     "icono": "mundo/objeto-6.webp",
+     "palabras": [],
+     "palabrasDe": [
+      "postal-hello",
+      "postal-hello-2",
+      "postal-colors",
+      "postal-colors-2",
+      "postal-numbers",
+      "postal-numbers-2",
+      "postal-face",
+      "postal-face-2",
+      "postal-toys",
+      "postal-toys-2",
+      "postal-shapes"
+     ],
+     "requiereAlguna": [
+      "postal-hello",
+      "postal-colors",
+      "postal-numbers",
+      "postal-face",
+      "postal-toys"
+     ],
+     "escenaDormida": "pozo-dormido",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4,
+     "antes": [
+      {
+       "quien": "goma",
+       "es": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas.",
+       "en": "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas."
+      }
+     ],
+     "opcional": true,
+     "x": 1257,
+     "y": 1405
+    }
+   ],
+   "personajes": {
+    "goma": {
+     "nombre": "Goma",
+     "imagen": "personajes/goma-saludar.webp",
+     "ancho": 96
+    },
+    "tito": {
+     "nombre": "Tito",
+     "imagen": "personajes/vecino-1.webp",
+     "ancho": 67
+    },
+    "pua": {
+     "nombre": "Púa",
+     "imagen": "personajes/vecino-2.webp",
+     "ancho": 66
+    },
+    "abu": {
+     "nombre": "Abu",
+     "imagen": "personajes/vecino-3.webp",
+     "ancho": 78
+    },
+    "nuez": {
+     "nombre": "Nuez",
+     "imagen": "personajes/vecino-4.webp",
+     "ancho": 67
+    },
+    "caro": {
+     "nombre": "Caro",
+     "imagen": "personajes/vecino-5.webp",
+     "ancho": 72
+    },
+    "rayo": {
+     "nombre": "Rayo",
+     "imagen": "personajes/vecino-6.webp",
+     "ancho": 68
+    },
+    "postal": {
+     "nombre": "Postal",
+     "imagen": "personajes/postal-saludar.webp",
+     "ancho": 96,
+     "idioma": "en"
+    }
+   },
+   "idiomaPorAvance": [
+    "es"
+   ],
+   "mundo": {
+    "ancho": 2293,
+    "inicio": {
+     "x": 1020,
+     "y": 2638
+    },
+    "habitantes": [
+     {
+      "id": "goma",
+      "personaje": "goma",
+      "x": 917,
+      "y": 2595,
+      "escena": "goma"
+     },
+     {
+      "id": "postal",
+      "personaje": "postal",
+      "x": 1376,
+      "y": 1304,
+      "escena": "postal"
+     },
+     {
+      "id": "caro",
+      "personaje": "caro",
+      "x": 321,
+      "y": 889,
+      "escena": "caro-listo",
+      "zona": "postal-hello",
+      "encargo": {
+       "pide": {
+        "en": "good morning",
+        "es": "buenos días",
+        "icono": "iconos/good-morning.svg",
+        "pronuncia": "gud mór-ning"
+       },
+       "opciones": [
+        {
+         "en": "good night",
+         "es": "buenas noches",
+         "icono": "iconos/good-night.svg",
+         "pronuncia": "gud náit",
+         "aceptar": [
+          "goodnight"
+         ]
+        },
+        {
+         "en": "good morning",
+         "es": "buenos días",
+         "icono": "iconos/good-morning.svg",
+         "pronuncia": "gud mór-ning"
+        },
+        {
+         "en": "goodbye",
+         "es": "adiós",
+         "icono": "iconos/goodbye.svg",
+         "pronuncia": "gud-bái",
+         "aceptar": [
+          "good bye",
+          "bye",
+          "bye bye"
+         ]
+        }
+       ],
+       "x": 757,
+       "y": 837,
+       "escenaPide": "caro-pide",
+       "escenaOtra": "caro-otra",
+       "escenaGracias": "caro-gracias",
+       "escenaListo": "caro-listo"
+      }
+     },
+     {
+      "id": "tito",
+      "personaje": "tito",
+      "x": 1078,
+      "y": 860,
+      "escena": "tito-listo",
+      "zona": "postal-colors",
+      "encargo": {
+       "pide": {
+        "en": "red",
+        "es": "rojo",
+        "icono": "iconos/1f534.svg",
+        "pronuncia": "red"
+       },
+       "opciones": [
+        {
+         "en": "blue",
+         "es": "azul",
+         "icono": "iconos/1f535.svg",
+         "pronuncia": "blu"
+        },
+        {
+         "en": "red",
+         "es": "rojo",
+         "icono": "iconos/1f534.svg",
+         "pronuncia": "red"
+        },
+        {
+         "en": "yellow",
+         "es": "amarillo",
+         "icono": "iconos/1f7e1.svg",
+         "pronuncia": "yé-lou"
+        }
+       ],
+       "x": 1318,
+       "y": 946,
+       "escenaPide": "tito-pide",
+       "escenaOtra": "tito-otra",
+       "escenaGracias": "tito-gracias",
+       "escenaListo": "tito-listo"
+      }
+     },
+     {
+      "id": "abu",
+      "personaje": "abu",
+      "x": 1811,
+      "y": 874,
+      "escena": "abu-listo",
+      "zona": "postal-numbers",
+      "encargo": {
+       "pide": {
+        "en": "three",
+        "es": "tres",
+        "icono": "iconos/three.svg",
+        "pronuncia": "zri",
+        "aceptar": [
+         "3",
+         "tree"
+        ]
+       },
+       "opciones": [
+        {
+         "en": "one",
+         "es": "uno",
+         "icono": "iconos/one.svg",
+         "pronuncia": "uan",
+         "aceptar": [
+          "1",
+          "won"
+         ]
+        },
+        {
+         "en": "three",
+         "es": "tres",
+         "icono": "iconos/three.svg",
+         "pronuncia": "zri",
+         "aceptar": [
+          "3",
+          "tree"
+         ]
+        },
+        {
+         "en": "two",
+         "es": "dos",
+         "icono": "iconos/two.svg",
+         "pronuncia": "tu",
+         "aceptar": [
+          "2",
+          "to",
+          "too"
+         ]
+        }
+       ],
+       "x": 1605,
+       "y": 774,
+       "escenaPide": "abu-pide",
+       "escenaOtra": "abu-otra",
+       "escenaGracias": "abu-gracias",
+       "escenaListo": "abu-listo"
+      }
+     },
+     {
+      "id": "pua",
+      "personaje": "pua",
+      "x": 1926,
+      "y": 1720,
+      "escena": "pua-listo",
+      "zona": "postal-face",
+      "encargo": {
+       "pide": {
+        "en": "nose",
+        "es": "nariz",
+        "icono": "iconos/1f443.svg",
+        "pronuncia": "nous",
+        "aceptar": [
+         "knows"
+        ]
+       },
+       "opciones": [
+        {
+         "en": "eyes",
+         "es": "ojos",
+         "icono": "iconos/1f440.svg",
+         "pronuncia": "ais"
+        },
+        {
+         "en": "nose",
+         "es": "nariz",
+         "icono": "iconos/1f443.svg",
+         "pronuncia": "nous",
+         "aceptar": [
+          "knows"
+         ]
+        },
+        {
+         "en": "ears",
+         "es": "orejas",
+         "icono": "iconos/1f442.svg",
+         "pronuncia": "irs"
+        }
+       ],
+       "x": 1559,
+       "y": 1304,
+       "escenaPide": "pua-pide",
+       "escenaOtra": "pua-otra",
+       "escenaGracias": "pua-gracias",
+       "escenaListo": "pua-listo"
+      }
+     },
+     {
+      "id": "nuez",
+      "personaje": "nuez",
+      "x": 573,
+      "y": 1606,
+      "escena": "nuez-listo",
+      "zona": "postal-toys",
+      "encargo": {
+       "pide": {
+        "en": "ball",
+        "es": "pelota",
+        "icono": "iconos/ball.svg",
+        "pronuncia": "bol"
+       },
+       "opciones": [
+        {
+         "en": "car",
+         "es": "carro",
+         "icono": "iconos/1f697.svg",
+         "pronuncia": "car"
+        },
+        {
+         "en": "ball",
+         "es": "pelota",
+         "icono": "iconos/ball.svg",
+         "pronuncia": "bol"
+        },
+        {
+         "en": "bike",
+         "es": "bicicleta",
+         "icono": "iconos/1f6b2.svg",
+         "pronuncia": "báik"
+        }
+       ],
+       "x": 848,
+       "y": 2007,
+       "escenaPide": "nuez-pide",
+       "escenaOtra": "nuez-otra",
+       "escenaGracias": "nuez-gracias",
+       "escenaListo": "nuez-listo"
+      }
+     },
+     {
+      "id": "rayo",
+      "personaje": "rayo",
+      "x": 1078,
+      "y": 2208,
+      "escena": "rayo"
+     }
+    ],
+    "luciernagas": [],
+    "mapa": "fondos/pagina-1.webp",
+    "alto": 2867,
+    "tiposArbol": [],
+    "arboles": [],
+    "luces": [
+     {
+      "x": 1146,
+      "y": 1433,
+      "radio": 5160
+     }
+    ],
+    "radioLuzMision": 420,
+    "criaturas": [
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 1146,
+      "y": 2724,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.8,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      }
+     },
+     {
+      "imagen": "mundo/animal-2.webp",
+      "ancho": 46,
+      "x": 1284,
+      "y": 2523,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.9,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-2.webp",
+       "pronuncia": "bá-ter-flai"
+      }
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 559,
+      "y": 690,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.0,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "postal-hello"
+     },
+     {
+      "imagen": "mundo/animal-2.webp",
+      "ancho": 46,
+      "x": 828,
+      "y": 650,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.1,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-2.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "postal-hello-2"
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 857,
+      "y": 684,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.2000000000000002,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "postal-hello-3"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 587,
+      "y": 1473,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.4,
+      "palabra": {
+       "en": "bee",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "postal-colors"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 674,
+      "y": 1501,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5,
+      "palabra": {
+       "en": "bee",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "postal-colors-2"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 989,
+      "y": 1530,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5999999999999999,
+      "palabra": {
+       "en": "bee",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "postal-colors-3"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 720,
+      "y": 899,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "frog",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "postal-numbers"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 1046,
+      "y": 919,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "frog",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "postal-numbers-2"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 1109,
+      "y": 899,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "frog",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "postal-numbers-3"
+     },
+     {
+      "imagen": "mundo/animal-6.webp",
+      "ancho": 58,
+      "x": 1711,
+      "y": 1587,
+      "radio": 260,
+      "movimiento": "planea",
+      "rapidez": 0.3,
+      "palabra": {
+       "en": "bird",
+       "es": "pájaro",
+       "icono": "mundo/animal-6.webp",
+       "pronuncia": "berd"
+      },
+      "aparece": "postal-face"
+     },
+     {
+      "imagen": "mundo/animal-6.webp",
+      "ancho": 58,
+      "x": 1751,
+      "y": 1659,
+      "radio": 260,
+      "movimiento": "planea",
+      "rapidez": 0.26,
+      "palabra": {
+       "en": "bird",
+       "es": "pájaro",
+       "icono": "mundo/animal-6.webp",
+       "pronuncia": "berd"
+      },
+      "aparece": "postal-face-2"
+     },
+     {
+      "imagen": "mundo/animal-4.webp",
+      "ancho": 84,
+      "x": 2009,
+      "y": 1573,
+      "radio": 240,
+      "movimiento": "planea",
+      "rapidez": 0.2,
+      "palabra": {
+       "en": "owl",
+       "es": "búho",
+       "icono": "mundo/animal-4.webp",
+       "pronuncia": "aul"
+      },
+      "aparece": "postal-face-3"
+     },
+     {
+      "imagen": "mundo/animal-4.webp",
+      "ancho": 84,
+      "x": 1350,
+      "y": 641,
+      "radio": 220,
+      "movimiento": "planea",
+      "rapidez": 0.18,
+      "palabra": {
+       "en": "owl",
+       "es": "búho",
+       "icono": "mundo/animal-4.webp",
+       "pronuncia": "aul"
+      },
+      "aparece": "postal-toys"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 1642,
+      "y": 650,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5,
+      "palabra": {
+       "en": "bee",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "postal-toys-2"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 1694,
+      "y": 741,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5999999999999999,
+      "palabra": {
+       "en": "bee",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "postal-toys-3"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 817,
+      "y": 1989,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "frog",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "postal-shapes"
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 869,
+      "y": 1969,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.8,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "postal-shapes-2"
+     },
+     {
+      "imagen": "mundo/animal-2.webp",
+      "ancho": 46,
+      "x": 1317,
+      "y": 1315,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.9,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-2.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "postal-pozo"
+     }
+    ],
+    "objetos": [
+     {
+      "imagen": "pagina/parque.webp",
+      "ancho": 280,
+      "x": 1811,
+      "y": 1571,
+      "choque": 80,
+      "zona": "postal-face"
+     },
+     {
+      "imagen": "pagina/torre.webp",
+      "ancho": 150,
+      "x": 825,
+      "y": 1978,
+      "choque": 50,
+      "zona": "postal-shapes"
+     },
+     {
+      "imagen": "pagina/pozo.webp",
+      "ancho": 150,
+      "x": 1250,
+      "y": 1333,
+      "choque": 45,
+      "zona": "postal-pozo"
+     },
+     {
+      "imagen": "pagina/buzon.webp",
+      "ancho": 90,
+      "x": 791,
+      "y": 2494,
+      "choque": 20,
+      "zona": "postal-shapes"
+     },
+     {
+      "imagen": "pagina/puente.webp",
+      "ancho": 200,
+      "x": 2144,
+      "y": 2041,
+      "choque": 0,
+      "zona": "postal-face-3"
+     },
+     {
+      "imagen": "pagina/banca.webp",
+      "ancho": 110,
+      "x": 1192,
+      "y": 2595,
+      "choque": 30,
+      "zona": "postal-shapes-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1043,
+      "y": 751,
+      "choque": 0,
+      "aparece": "postal-hello-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1032,
+      "y": 1534,
+      "choque": 0,
+      "aparece": "postal-colors-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1284,
+      "y": 1104,
+      "choque": 0,
+      "aparece": "postal-numbers-2"
+     },
+     {
+      "imagen": "pagina/banca.webp",
+      "ancho": 100,
+      "x": 1605,
+      "y": 1792,
+      "choque": 0,
+      "aparece": "postal-face-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1697,
+      "y": 946,
+      "choque": 0,
+      "aparece": "postal-toys-2"
+     },
+     {
+      "imagen": "pagina/banca.webp",
+      "ancho": 100,
+      "x": 1468,
+      "y": 860,
+      "choque": 0,
+      "aparece": "postal-toys-3"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 963,
+      "y": 2179,
+      "choque": 0,
+      "aparece": "postal-shapes-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1146,
+      "y": 1276,
+      "choque": 0,
+      "aparece": "postal-pozo"
+     }
+    ],
+    "colorPenumbra": "rgb(0 0 0 / 0)",
+    "celda": 20,
+    "agua": [],
+    "frente": [],
+    "huellas": [
+     {
+      "x": 774,
+      "y": 800,
+      "icono": "iconos/1f44b.svg",
+      "mision": "postal-hello"
+     },
+     {
+      "x": 762,
+      "y": 743,
+      "icono": "iconos/1f44b.svg",
+      "mision": "postal-hello"
+     },
+     {
+      "x": 762,
+      "y": 743,
+      "icono": "iconos/1f44b.svg",
+      "mision": "postal-hello"
+     },
+     {
+      "x": 1181,
+      "y": 1680,
+      "icono": "iconos/1f534.svg",
+      "mision": "postal-colors"
+     },
+     {
+      "x": 975,
+      "y": 1608,
+      "icono": "iconos/1f534.svg",
+      "mision": "postal-colors"
+     },
+     {
+      "x": 780,
+      "y": 1565,
+      "icono": "iconos/1f534.svg",
+      "mision": "postal-colors"
+     },
+     {
+      "x": 1284,
+      "y": 968,
+      "icono": "iconos/three.svg",
+      "mision": "postal-numbers"
+     },
+     {
+      "x": 1089,
+      "y": 993,
+      "icono": "iconos/three.svg",
+      "mision": "postal-numbers"
+     },
+     {
+      "x": 1089,
+      "y": 993,
+      "icono": "iconos/three.svg",
+      "mision": "postal-numbers"
+     },
+     {
+      "x": 1536,
+      "y": 1276,
+      "icono": "iconos/1f443.svg",
+      "mision": "postal-face"
+     },
+     {
+      "x": 1662,
+      "y": 1419,
+      "icono": "iconos/1f443.svg",
+      "mision": "postal-face"
+     },
+     {
+      "x": 1748,
+      "y": 1548,
+      "icono": "iconos/1f443.svg",
+      "mision": "postal-face"
+     },
+     {
+      "x": 1353,
+      "y": 763,
+      "icono": "iconos/ball.svg",
+      "mision": "postal-toys"
+     },
+     {
+      "x": 1502,
+      "y": 755,
+      "icono": "iconos/ball.svg",
+      "mision": "postal-toys"
+     },
+     {
+      "x": 1662,
+      "y": 798,
+      "icono": "iconos/ball.svg",
+      "mision": "postal-toys"
+     },
+     {
+      "x": 1032,
+      "y": 1935,
+      "icono": "iconos/triangle.svg",
+      "mision": "postal-shapes"
+     },
+     {
+      "x": 900,
+      "y": 2000,
+      "icono": "iconos/triangle.svg",
+      "mision": "postal-shapes"
+     },
+     {
+      "x": 900,
+      "y": 2000,
+      "icono": "iconos/triangle.svg",
+      "mision": "postal-shapes"
+     }
+    ],
+    "caminable": {
+     "celda": 20,
+     "ancho": 115,
+     "alto": 144,
+     "filas": [
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "36,5,34,8,32",
+      "34,9,31,10,31",
+      "33,11,29,12,30",
+      "32,13,27,14,29",
+      "32,13,23,18,29",
+      "31,15,16,25,28",
+      "31,15,12,29,28",
+      "31,15,7,34,28",
+      "24,64,27",
+      "12,78,25",
+      "10,81,24",
+      "9,61,2,20,23",
+      "9,61,3,19,23",
+      "9,49,5,8,3,19,22",
+      "9,45,9,8,4,8,2,9,21",
+      "8,17,16,14,6,11,6,2,6,9,20",
+      "8,7,26,31,15,9,19",
+      "8,7,25,33,14,10,18",
+      "8,7,25,33,15,10,17",
+      "8,7,25,33,16,10,16",
+      "7,8,25,34,16,9,16",
+      "7,7,26,26,1,7,17,8,16",
+      "7,7,27,21,5,7,18,7,16",
+      "7,7,27,14,12,8,17,8,15",
+      "6,8,28,12,14,7,18,7,15",
+      "6,7,30,10,15,7,18,7,15",
+      "6,7,31,8,16,8,17,7,15",
+      "6,8,55,7,17,7,15",
+      "7,7,55,8,16,7,15",
+      "7,7,55,9,15,7,15",
+      "7,7,56,9,14,7,15",
+      "7,7,56,9,15,7,14",
+      "7,7,55,11,14,7,14",
+      "8,7,45,6,3,12,13,7,14",
+      "8,7,43,24,12,7,14",
+      "8,7,43,25,10,8,14",
+      "8,7,42,27,9,7,15",
+      "8,7,42,28,7,8,15",
+      "8,8,41,19,1,9,6,8,15",
+      "9,7,41,18,2,9,6,7,16",
+      "9,7,41,18,3,9,4,8,16",
+      "9,7,17,7,18,17,4,9,3,7,17",
+      "9,7,15,11,16,9,1,7,5,9,1,8,17",
+      "9,7,14,13,17,6,2,7,6,8,1,8,17",
+      "10,7,4,23,23,8,6,16,18",
+      "10,35,21,8,8,15,18",
+      "10,38,18,8,9,13,19",
+      "10,41,14,8,10,14,18",
+      "10,44,11,8,9,16,17",
+      "11,46,7,8,10,16,17",
+      "11,49,3,9,10,16,17",
+      "13,8,8,33,1,8,11,16,17",
+      "30,40,12,16,17",
+      "30,13,4,23,12,16,17",
+      "31,11,8,25,7,16,17",
+      "33,8,12,26,3,16,17",
+      "36,2,18,26,1,14,18",
+      "57,40,18",
+      "56,40,19",
+      "55,40,20",
+      "54,11,4,24,22",
+      "53,10,12,19,21",
+      "52,10,16,18,19",
+      "50,11,20,16,18",
+      "49,11,24,15,1,5,10",
+      "39,5,3,12,28,19,9",
+      "38,20,30,19,8",
+      "37,21,32,18,7",
+      "36,21,35,17,6",
+      "35,22,37,15,6",
+      "35,21,39,14,6",
+      "35,21,39,14,6",
+      "35,21,39,14,6",
+      "35,20,40,14,6",
+      "35,20,41,12,7",
+      "36,18,43,10,8",
+      "35,19,44,8,9",
+      "34,12,1,7,45,6,10",
+      "34,11,2,7,61",
+      "33,8,6,7,61",
+      "33,8,6,7,61",
+      "32,8,7,7,61",
+      "32,8,8,7,60",
+      "31,8,9,7,60",
+      "31,8,9,7,60",
+      "32,8,8,7,60",
+      "32,8,8,7,60",
+      "33,7,8,7,60",
+      "33,8,7,7,60",
+      "34,13,1,7,60",
+      "34,21,60",
+      "35,20,60",
+      "35,20,60",
+      "36,19,60",
+      "36,19,60",
+      "36,19,60",
+      "36,18,61",
+      "36,18,61",
+      "36,18,61",
+      "37,17,61",
+      "37,17,61",
+      "38,16,61",
+      "40,14,61",
+      "42,3,2,7,61",
+      "48,5,62",
+      "48,4,63",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115"
+     ]
+    },
+    "letreros": [
+     {
+      "x": 1078,
+      "y": 2437,
+      "lleva": [
+       {
+        "mision": "postal-shapes",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": -117
+       },
+       {
+        "mision": "postal-colors",
+        "color": "#f6c744",
+        "nombre": "amarillo",
+        "giro": -117
+       },
+       {
+        "mision": "puente",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": -117
+       }
+      ]
+     },
+     {
+      "x": 1215,
+      "y": 1835,
+      "lleva": [
+       {
+        "mision": "postal-colors",
+        "color": "#f6c744",
+        "nombre": "amarillo",
+        "giro": -133
+       },
+       {
+        "mision": "puente",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": -30
+       },
+       {
+        "mision": "postal-shapes",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": 162
+       }
+      ]
+     },
+     {
+      "x": 1525,
+      "y": 1233,
+      "lleva": [
+       {
+        "mision": "postal-pozo",
+        "color": "#5696de",
+        "nombre": "azul",
+        "giro": 150
+       },
+       {
+        "mision": "postal-face",
+        "color": "#6ebe78",
+        "nombre": "verde",
+        "giro": 67
+       },
+       {
+        "mision": "postal-numbers",
+        "color": "#e25c54",
+        "nombre": "rojo",
+        "giro": -133
+       }
+      ]
+     },
+     {
+      "x": 1433,
+      "y": 860,
+      "lleva": [
+       {
+        "mision": "postal-numbers",
+        "color": "#e25c54",
+        "nombre": "rojo",
+        "giro": -150
+       },
+       {
+        "mision": "postal-hello",
+        "color": "#f08ca0",
+        "nombre": "rosado",
+        "giro": -150
+       },
+       {
+        "mision": "postal-toys",
+        "color": "#f5a050",
+        "nombre": "naranja",
+        "giro": -90
+       }
+      ]
+     },
+     {
+      "x": 848,
+      "y": 903,
+      "lleva": [
+       {
+        "mision": "postal-hello",
+        "color": "#f08ca0",
+        "nombre": "rosado",
+        "giro": -153
+       }
+      ]
+     }
+    ],
+    "mapaLapiz": "fondos/pagina-1-lapiz.webp",
+    "atajos": [
+     {
+      "zona": "postal-toys-3",
+      "bloqueos": [
+       {
+        "x": 1862,
+        "y": 972,
+        "r": 85
+       },
+       {
+        "x": 1909,
+        "y": 1389,
+        "r": 85
+       }
+      ]
+     },
+     {
+      "zona": "postal-face-3",
+      "bloqueos": [
+       {
+        "x": 709,
+        "y": 2261,
+        "r": 85
+       },
+       {
+        "x": 716,
+        "y": 2316,
+        "r": 85
+       }
+      ]
+     },
+     {
+      "zona": "postal-colors-3",
+      "bloqueos": [
+       {
+        "x": 213,
+        "y": 1039,
+        "r": 85
+       },
+       {
+        "x": 461,
+        "y": 1559,
+        "r": 85
+       }
+      ]
+     }
+    ],
+    "manchas": [
+     {
+      "x": 0,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-hello",
+      "retraso": 0.71
+     },
+     {
+      "x": 300,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-hello",
+      "retraso": 0.6
+     },
+     {
+      "x": 600,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-hello-2",
+      "retraso": 0.54
+     },
+     {
+      "x": 900,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-hello-2",
+      "retraso": 0.54
+     },
+     {
+      "x": 1200,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-toys",
+      "retraso": 0.54
+     },
+     {
+      "x": 1500,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-toys",
+      "retraso": 0.53
+     },
+     {
+      "x": 1800,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-toys-2",
+      "retraso": 0.55
+     },
+     {
+      "x": 2100,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.64
+     },
+     {
+      "x": 2400,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.75
+     },
+     {
+      "x": 0,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-hello",
+      "retraso": 0.56
+     },
+     {
+      "x": 300,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-hello",
+      "retraso": 0.41
+     },
+     {
+      "x": 600,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-hello-2",
+      "retraso": 0.34
+     },
+     {
+      "x": 900,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-hello-2",
+      "retraso": 0.33
+     },
+     {
+      "x": 1200,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-toys",
+      "retraso": 0.34
+     },
+     {
+      "x": 1500,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-toys",
+      "retraso": 0.31
+     },
+     {
+      "x": 1800,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-toys-2",
+      "retraso": 0.35
+     },
+     {
+      "x": 2100,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.45
+     },
+     {
+      "x": 2400,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.6
+     },
+     {
+      "x": 0,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-hello",
+      "retraso": 0.46
+     },
+     {
+      "x": 300,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-hello",
+      "retraso": 0.26
+     },
+     {
+      "x": 600,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-hello",
+      "retraso": 0.13
+     },
+     {
+      "x": 900,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-hello-3",
+      "retraso": 0.12
+     },
+     {
+      "x": 1200,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-toys",
+      "retraso": 0.18
+     },
+     {
+      "x": 1500,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-toys",
+      "retraso": 0.11
+     },
+     {
+      "x": 1800,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.17
+     },
+     {
+      "x": 2100,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.3
+     },
+     {
+      "x": 2400,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.49
+     },
+     {
+      "x": 0,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-hello",
+      "retraso": 0.45
+     },
+     {
+      "x": 300,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-colors-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-hello",
+      "retraso": 0.09
+     },
+     {
+      "x": 900,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-hello-3",
+      "retraso": 0.09
+     },
+     {
+      "x": 1200,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-numbers-3",
+      "retraso": 0.07
+     },
+     {
+      "x": 1500,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-toys-2",
+      "retraso": 0.13
+     },
+     {
+      "x": 1800,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 2100,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.25
+     },
+     {
+      "x": 2400,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.46
+     },
+     {
+      "x": 0,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-colors-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 300,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-colors-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-numbers",
+      "retraso": 0.2
+     },
+     {
+      "x": 900,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-numbers-2",
+      "retraso": 0.15
+     },
+     {
+      "x": 1200,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-pozo",
+      "retraso": 0.15
+     },
+     {
+      "x": 1500,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-pozo",
+      "retraso": 0.23
+     },
+     {
+      "x": 1800,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 2100,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 2400,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-face-3",
+      "retraso": 0.46
+     },
+     {
+      "x": 0,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-colors",
+      "retraso": 0.38
+     },
+     {
+      "x": 300,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-colors-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-colors-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 900,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-colors-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-pozo",
+      "retraso": 0.08
+     },
+     {
+      "x": 1500,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-face",
+      "retraso": 0.17
+     },
+     {
+      "x": 1800,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 2100,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-toys-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 2400,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-face-3",
+      "retraso": 0.34
+     },
+     {
+      "x": 0,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-colors",
+      "retraso": 0.41
+     },
+     {
+      "x": 300,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-colors",
+      "retraso": 0.23
+     },
+     {
+      "x": 600,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-colors",
+      "retraso": 0.18
+     },
+     {
+      "x": 900,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-colors-3",
+      "retraso": 0.13
+     },
+     {
+      "x": 1200,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-colors-3",
+      "retraso": 0.23
+     },
+     {
+      "x": 1500,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-face",
+      "retraso": 0.14
+     },
+     {
+      "x": 1800,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-face-2",
+      "retraso": 0.04
+     },
+     {
+      "x": 2100,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-face-3",
+      "retraso": 0.15
+     },
+     {
+      "x": 2400,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-face-3",
+      "retraso": 0.34
+     },
+     {
+      "x": 0,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-colors",
+      "retraso": 0.54
+     },
+     {
+      "x": 300,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-shapes",
+      "retraso": 0.33
+     },
+     {
+      "x": 600,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-face-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 900,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-face-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-shapes-2",
+      "retraso": 0.2
+     },
+     {
+      "x": 1500,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-face",
+      "retraso": 0.32
+     },
+     {
+      "x": 1800,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-face-2",
+      "retraso": 0.25
+     },
+     {
+      "x": 2100,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-face-2",
+      "retraso": 0.32
+     },
+     {
+      "x": 2400,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-face-3",
+      "retraso": 0.45
+     },
+     {
+      "x": 0,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-shapes",
+      "retraso": 0.59
+     },
+     {
+      "x": 300,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-shapes",
+      "retraso": 0.4
+     },
+     {
+      "x": 600,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-face-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 900,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-face-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-shapes-2",
+      "retraso": 0.31
+     },
+     {
+      "x": 1500,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-shapes-2",
+      "retraso": 0.48
+     },
+     {
+      "x": 1800,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-face-2",
+      "retraso": 0.47
+     },
+     {
+      "x": 2100,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-face-2",
+      "retraso": 0.51
+     },
+     {
+      "x": 2400,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-face-3",
+      "retraso": 0.62
+     },
+     {
+      "x": 0,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-shapes",
+      "retraso": 0.7
+     },
+     {
+      "x": 300,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-shapes",
+      "retraso": 0.55
+     },
+     {
+      "x": 600,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-shapes",
+      "retraso": 0.46
+     },
+     {
+      "x": 900,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-face-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 1200,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-shapes-2",
+      "retraso": 0.5
+     },
+     {
+      "x": 1500,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-shapes-2",
+      "retraso": 0.61
+     },
+     {
+      "x": 1800,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-face-2",
+      "retraso": 0.68
+     },
+     {
+      "x": 2100,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-face-2",
+      "retraso": 0.71
+     },
+     {
+      "x": 2400,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-face-2",
+      "retraso": 0.8
+     },
+     {
+      "x": 0,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-shapes",
+      "retraso": 0.85
+     },
+     {
+      "x": 300,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-shapes",
+      "retraso": 0.73
+     },
+     {
+      "x": 600,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-shapes",
+      "retraso": 0.67
+     },
+     {
+      "x": 900,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-shapes",
+      "retraso": 0.67
+     },
+     {
+      "x": 1200,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-shapes-2",
+      "retraso": 0.7
+     },
+     {
+      "x": 1500,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-shapes-2",
+      "retraso": 0.79
+     },
+     {
+      "x": 1800,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-face-2",
+      "retraso": 0.89
+     },
+     {
+      "x": 2100,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-face-2",
+      "retraso": 0.92
+     },
+     {
+      "x": 2400,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-face-2",
+      "retraso": 0.99
+     }
+    ],
+    "tramos": [
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        252,
+        860
+       ],
+       [
+        527,
+        837
+       ],
+       [
+        780,
+        831
+       ],
+       [
+        1032,
+        826
+       ],
+       [
+        1284,
+        774
+       ]
+      ]
+     },
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        1284,
+        774
+       ],
+       [
+        1376,
+        946
+       ],
+       [
+        1468,
+        1204
+       ],
+       [
+        1445,
+        1347
+       ],
+       [
+        1422,
+        1491
+       ],
+       [
+        1284,
+        1720
+       ],
+       [
+        1101,
+        1892
+       ],
+       [
+        1009,
+        2122
+       ],
+       [
+        1032,
+        2380
+       ],
+       [
+        1009,
+        2652
+       ]
+      ]
+     },
+     {
+      "nombre": "rosado",
+      "color": "#f08ca0",
+      "puntos": [
+       [
+        780,
+        831
+       ],
+       [
+        768,
+        768
+       ],
+       [
+        757,
+        717
+       ]
+      ]
+     },
+     {
+      "nombre": "rojo",
+      "color": "#e25c54",
+      "puntos": [
+       [
+        1376,
+        946
+       ],
+       [
+        1192,
+        989
+       ],
+       [
+        986,
+        998
+       ]
+      ]
+     },
+     {
+      "nombre": "amarillo",
+      "color": "#f6c744",
+      "puntos": [
+       [
+        1284,
+        1720
+       ],
+       [
+        1078,
+        1640
+       ],
+       [
+        871,
+        1577
+       ],
+       [
+        688,
+        1554
+       ]
+      ]
+     },
+     {
+      "nombre": "naranja",
+      "color": "#f5a050",
+      "puntos": [
+       [
+        1284,
+        774
+       ],
+       [
+        1422,
+        751
+       ],
+       [
+        1582,
+        760
+       ],
+       [
+        1743,
+        837
+       ]
+      ]
+     },
+     {
+      "nombre": "verde",
+      "color": "#6ebe78",
+      "puntos": [
+       [
+        1468,
+        1204
+       ],
+       [
+        1605,
+        1347
+       ],
+       [
+        1720,
+        1491
+       ],
+       [
+        1777,
+        1606
+       ]
+      ]
+     },
+     {
+      "nombre": "morado",
+      "color": "#a078cd",
+      "puntos": [
+       [
+        1101,
+        1892
+       ],
+       [
+        963,
+        1978
+       ],
+       [
+        837,
+        2021
+       ]
+      ]
+     },
+     {
+      "nombre": "morado",
+      "color": "#a078cd",
+      "puntos": [
+       [
+        1284,
+        1720
+       ],
+       [
+        1513,
+        1763
+       ],
+       [
+        1743,
+        1835
+       ],
+       [
+        1949,
+        1950
+       ],
+       [
+        2064,
+        2021
+       ]
+      ]
+     },
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        1445,
+        1347
+       ],
+       [
+        1284,
+        1353
+       ]
+      ]
+     },
+     {
+      "nombre": "celeste",
+      "color": "#78cdeb",
+      "puntos": [
+       [
+        1743,
+        837
+       ],
+       [
+        1915,
+        1032
+       ],
+       [
+        1949,
+        1290
+       ],
+       [
+        1846,
+        1548
+       ]
+      ],
+      "zona": "postal-toys-3"
+     },
+     {
+      "nombre": "café",
+      "color": "#b07a4c",
+      "puntos": [
+       [
+        837,
+        2021
+       ],
+       [
+        699,
+        2279
+       ],
+       [
+        803,
+        2500
+       ]
+      ],
+      "zona": "postal-face-3"
+     },
+     {
+      "nombre": "rojo",
+      "color": "#e25c54",
+      "puntos": [
+       [
+        252,
+        860
+       ],
+       [
+        195,
+        1118
+       ],
+       [
+        275,
+        1563
+       ],
+       [
+        688,
+        1554
+       ]
+      ],
+      "zona": "postal-colors-3"
+     }
+    ]
+   },
+   "escenas": {
+    "intro": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.",
+       "en": "Hi! I'm Goma. This notebook is magic: what you learn here comes to life."
+      },
+      {
+       "quien": "goma",
+       "es": "Esta es la primera página de Postales, donde aprendemos inglés.",
+       "en": "This is the first page of Postcards. Here we learn English."
+      },
+      {
+       "quien": "postal",
+       "es": "¡Hola, amigo! Soy Postal.",
+       "en": "Hello, friend! I'm Postal."
+      },
+      {
+       "quien": "goma",
+       "es": "Postal habla en inglés y la página está a lápiz, pero cada misión que terminas la llena de color, ¿empezamos?",
+       "en": "Postal speaks English. The page is in pencil: every mission you finish fills it with color. Shall we start?",
+       "opciones": [
+        {
+         "es": "¡Sí, vamos!",
+         "en": "Yes, let's go!",
+         "ir": "elegir"
+        },
+        {
+         "es": "¿Cómo me muevo?",
+         "en": "How do I move?",
+         "ir": "ayuda"
+        }
+       ]
+      }
+     ]
+    },
+    "ayuda": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!",
+       "en": "Touch the screen and you walk to your finger. You can go anywhere!"
+      },
+      {
+       "quien": "goma",
+       "es": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.",
+       "en": "Each place has its own colored path. The signs show you which color to follow."
+      },
+      {
+       "quien": "goma",
+       "es": "Los vecinos de esta página perdieron sus palabras, ¡ayúdalos a encontrarlas!",
+       "en": "The neighbors on this page lost their words. Help them find them!"
+      }
+     ],
+     "luego": "elegir"
+    },
+    "elegir": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¿A dónde vamos primero? Tú decides.",
+       "en": "Where do we go first? You decide.",
+       "opciones": [
+        {
+         "es": "A los saludos: camino rosado",
+         "en": "To the greetings: pink path",
+         "destino": "postal-hello",
+         "icono": "iconos/1f44b.svg"
+        },
+        {
+         "es": "A los colores: camino amarillo",
+         "en": "To the colors: yellow path",
+         "destino": "postal-colors",
+         "icono": "iconos/1f534.svg"
+        },
+        {
+         "es": "A los números: camino rojo",
+         "en": "To the numbers: red path",
+         "destino": "postal-numbers",
+         "icono": "iconos/three.svg"
+        }
+       ]
+      }
+     ]
+    },
+    "despues": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?",
+       "en": "Look! Your mission colored the page and a new friend arrived. Where do we go now?"
+      }
+     ]
+    },
+    "puente-cerrado": {
+     "lineas": [
+      {
+       "quien": "postal",
+       "es": "¡Hola, amigo! ¡Pronto, la página siguiente!",
+       "en": "Hello, friend! Next page, soon!"
+      },
+      {
+       "quien": "goma",
+       "es": "Cuando termines todas las misiones de esta página, Postal la voltea y aparece la siguiente.",
+       "en": "When you finish all the missions on this page, Postal turns it and the next one appears."
+      }
+     ]
+    },
+    "puente-abierto": {
+     "lineas": [
+      {
+       "quien": "postal",
+       "es": "¡Lo lograste! ¡Vamos al valle!",
+       "en": "You did it! Let's go to the valley!"
+      },
+      {
+       "quien": "goma",
+       "es": "¡La página está llena! Postal voltea la hoja y aparece la página 2.",
+       "en": "The page is full! Postal turns the page and page 2 appears."
+      }
+     ]
+    },
+    "dormida": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.",
+       "en": "This drawing is still blank. It gets drawn when you finish the one before it on this path."
+      }
+     ]
+    },
+    "pozo-dormido": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "Termina cualquier misión de un camino y el pozo despertará.",
+       "en": "Finish any mission on a path and the well will wake up."
+      }
+     ]
+    },
+    "rayo": {
+     "lineas": [
+      {
+       "quien": "rayo",
+       "es": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...",
+       "en": "Mail, mail! I'm Rayo. I carry letters to the next page..."
+      },
+      {
+       "quien": "rayo",
+       "es": "...pero siempre llego tarde: el reloj de la página se detuvo.",
+       "en": "...but I'm always late: the clock on this page stopped."
+      },
+      {
+       "quien": "rayo",
+       "es": "Termina todas las misiones de la página y Postal la voltea.",
+       "en": "Finish all the missions on the page and Postal will turn it."
+      }
+     ]
+    },
+    "caro-pide": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "Hooola..., soy Caro; voy despacito, despacito... y me levanté tan tarde que olvidé cómo se saluda en la mañana.",
+       "en": "Hellooo... I'm Caro. I go slowly, slowly... and I woke up so late I forgot how to say hello in the morning."
+      },
+      {
+       "quien": "caro",
+       "es": "La palabra está más adelante, en este camino, así que escucha cuál es y tráemela, ¿sí?",
+       "en": "The word is up ahead on this path. Listen and bring it to me, okay?"
+      }
+     ]
+    },
+    "caro-otra": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "Mmm... esa no es, ¡no pasa nada!, porque yo también me equivoco; escucha otra vez.",
+       "en": "Hmm... that's not it. That's okay! I make mistakes too. Listen again."
+      }
+     ]
+    },
+    "caro-gracias": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "¡Esa es! ¡Good morning! Ya puedo saludar al sol.",
+       "en": "That's it! Good morning! Now I can say hello to the sun."
+      },
+      {
+       "quien": "caro",
+       "es": "La guardé en tu álbum, ¡gracias por tomarte tu tiempo conmigo!",
+       "en": "I put it in your album. Thanks for taking your time with me!"
+      }
+     ]
+    },
+    "caro-listo": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "Good morning, good morning... la digo despacito para que no se me olvide.",
+       "en": "Good morning, good morning... I say it slowly so I don't forget."
+      }
+     ]
+    },
+    "tito-pide": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "¡Hola!, soy Tito; mi sombrero tenía un color muy bonito... ¡y olvidé cómo se llama!",
+       "en": "Hello! I'm Tito. My hat had a beautiful color... and I forgot its name!"
+      },
+      {
+       "quien": "tito",
+       "es": "Como la palabra rodó por este camino, escúchala y tráemela, por favor.",
+       "en": "The word rolled down this path. Listen to it and bring it to me, please."
+      }
+     ]
+    },
+    "tito-otra": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "¡Uy!, ese no es el color de mi sombrero, ¡pero no pasa nada!; escucha otra vez y prueba otro.",
+       "en": "Oops! That's not the color of my hat. That's okay! Listen again and try another one."
+      }
+     ]
+    },
+    "tito-gracias": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "¡Red! ¡Mi sombrero es red! ¡Qué bonito se ve!",
+       "en": "Red! My hat is red! It looks so nice!"
+      },
+      {
+       "quien": "tito",
+       "es": "Ya está en tu álbum, ¡porque escuchaste con mucha atención!",
+       "en": "It's in your album now. You listened very carefully!"
+      }
+     ]
+    },
+    "tito-listo": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "¡Red como mi sombrero! Cuando lo veas, acuérdate de mí.",
+       "en": "Red like my hat! When you see it, think of me."
+      }
+     ]
+    },
+    "abu-pide": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "Buenas, amigo, soy Abu y llevo cien años contando las piedras del camino...",
+       "en": "Good day, friend. I'm Abu. I've counted the stones on this path for a hundred years..."
+      },
+      {
+       "quien": "abu",
+       "es": "...y hoy se me perdió un número que está más adelante; escucha bien cuál es.",
+       "en": "...and today I lost a number. It's up ahead. Listen carefully."
+      }
+     ]
+    },
+    "abu-otra": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "Mmm, ese es otro número, pero los sabios también se equivocan, así que escucha de nuevo, con calma.",
+       "en": "Hmm, that's a different number. Wise ones make mistakes too. Listen again, calmly."
+      }
+     ]
+    },
+    "abu-gracias": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "¡Three! One, two, three... ¡ya puedo seguir contando!",
+       "en": "Three! One, two, three... now I can keep counting!"
+      },
+      {
+       "quien": "abu",
+       "es": "Guárdalo en tu álbum, porque un número nunca sobra.",
+       "en": "Keep it in your album. A number is always useful."
+      }
+     ]
+    },
+    "abu-listo": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "One, two, three... ¿cuentas conmigo?",
+       "en": "One, two, three... will you count with me?"
+      }
+     ]
+    },
+    "pua-pide": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "¡Frutas, frutas frescas!, soy Púa... pero hoy no huelo nada, ¡nada de nada!",
+       "en": "Fruit, fresh fruit! I'm Púa... but today I can't smell a thing, nothing at all!"
+      },
+      {
+       "quien": "pua",
+       "es": "Se me perdió la palabra de lo que uso para oler, ¿me la buscas en este camino?",
+       "en": "I lost the word for what I smell with. Can you find it on this path?"
+      }
+     ]
+    },
+    "pua-otra": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "¡Uy, con eso no huelo! No importa: escucha otra vez y prueba con otra.",
+       "en": "Oops, I can't smell with that! Never mind. Listen again and try another one."
+      }
+     ]
+    },
+    "pua-gracias": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "¡Nose! ¡Esa es! Mmm... ¡qué rico huelen mis frutas!",
+       "en": "Nose! That's it! Mmm... my fruit smells so good!"
+      },
+      {
+       "quien": "pua",
+       "es": "Toma, va para tu álbum, ¡y gracias por ayudarme!",
+       "en": "Here, it goes in your album. And thank you for helping me!"
+      }
+     ]
+    },
+    "pua-listo": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "Con mi nose huelo las frutas, ¿y tú, qué hueles?",
+       "en": "With my nose I smell the fruit. And you, what can you smell?"
+      }
+     ]
+    },
+    "nuez-pide": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "¡Pan calientito!, soy Nuez, la panadera, y quiero jugar en el recreo...",
+       "en": "Warm bread! I'm Nuez, the baker. I want to play at break time..."
+      },
+      {
+       "quien": "nuez",
+       "es": "...pero se me fue rodando la palabra de mi juguete redondo, ¿me la traes?",
+       "en": "...but the word for my round toy rolled away. Can you bring it?"
+      }
+     ]
+    },
+    "nuez-otra": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "Ese es otro juguete, ¡también es bonito! Pero busco el redondo que rebota.",
+       "en": "That's another toy, it's nice too! But I'm looking for the round one that bounces."
+      }
+     ]
+    },
+    "nuez-gracias": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "¡Ball! ¡Mi ball! Ya podemos jugar.",
+       "en": "Ball! My ball! Now we can play."
+      },
+      {
+       "quien": "nuez",
+       "es": "Queda en tu álbum, ¡gracias, amigo!",
+       "en": "It's in your album. Thank you, friend!"
+      }
+     ]
+    },
+    "nuez-listo": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "Ball, ball... ¿jugamos?",
+       "en": "Ball, ball... shall we play?"
+      }
+     ]
+    },
+    "goma": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¿Te equivocaste? ¡No pasa nada! Soy un borrador: borrar no es perder, es mejorar.",
+       "en": "Did you make a mistake? That's okay! I'm an eraser: erasing isn't losing, it's getting better."
+      },
+      {
+       "quien": "goma",
+       "es": "Equivocarse es parte de aprender: dilo conmigo.",
+       "en": "Mistakes help us learn. Say it with me.",
+       "opciones": [
+        {
+         "es": "I can do it!",
+         "en": "I can do it!"
+        },
+        {
+         "es": "I try again!",
+         "en": "I try again!"
+        }
+       ]
+      },
+      {
+       "quien": "goma",
+       "es": "¡Así se dice! Sigue explorando.",
+       "en": "That's right! Keep exploring."
+      }
+     ]
+    },
+    "postal": {
+     "lineas": [
+      {
+       "quien": "postal",
+       "es": "¡Hola, amigo! ¡Qué bueno verte!",
+       "en": "Hello, friend! Good to see you!"
+      },
+      {
+       "quien": "goma",
+       "es": "Hay misiones por dibujar y vecinos que necesitan ayuda.",
+       "en": "There are missions to draw and neighbors who need help."
+      }
+     ],
+     "luego": "elegir"
+    },
+    "atajo": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!",
+       "en": "Look! A new path got colored. Now it's quicker to get there!"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "pagina-2",
+   "nombre": "Postal · Página 2",
+   "guia": "postal",
+   "puerta": {
+    "destino": "la página 3",
+    "x": 1834,
+    "y": 502,
+    "personaje": "postal",
+    "escenaCerrada": "puente-cerrado",
+    "escenaAbierta": "puente-abierto"
+   },
+   "misiones": [
+    {
+     "id": "postal-p2-emociones",
+     "titulo": "How do I feel?",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f600.svg",
+     "palabras": [
+      {
+       "en": "happy",
+       "es": "feliz",
+       "icono": "iconos/1f600.svg",
+       "pronuncia": "já-pi"
+      },
+      {
+       "en": "excited",
+       "es": "emocionado",
+       "icono": "iconos/1f929.svg",
+       "pronuncia": "ek-sái-ted"
+      },
+      {
+       "en": "surprised",
+       "es": "sorprendido",
+       "icono": "iconos/1f62e.svg",
+       "pronuncia": "sur-práisd"
+      },
+      {
+       "en": "sad",
+       "es": "triste",
+       "icono": "iconos/1f622.svg",
+       "pronuncia": "sad"
+      },
+      {
+       "en": "scared",
+       "es": "asustado",
+       "icono": "iconos/1f628.svg",
+       "pronuncia": "skerd"
+      },
+      {
+       "en": "tired",
+       "es": "cansado",
+       "icono": "iconos/1f971.svg",
+       "pronuncia": "taird"
+      }
+     ],
+     "x": 1777,
+     "y": 2500,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha cómo se siente y toca la carita.",
+       "en": "Listen and tap the face."
+      }
+     ],
+     "familia": {
+      "tema": "las emociones: happy, sad, tired...",
+      "idea": "Al llegar a casa pregunte «How are you?» y su hijo responde con la cara y una palabra: «I am happy». Acepte cualquier emoción, todas valen."
+     }
+    },
+    {
+     "id": "postal-p2-emociones-2",
+     "titulo": "Feeling pairs",
+     "plantilla": "memoria",
+     "icono": "iconos/1f622.svg",
+     "palabras": [
+      {
+       "en": "happy",
+       "es": "feliz",
+       "icono": "iconos/1f600.svg",
+       "pronuncia": "já-pi"
+      },
+      {
+       "en": "sad",
+       "es": "triste",
+       "icono": "iconos/1f622.svg",
+       "pronuncia": "sad"
+      },
+      {
+       "en": "scared",
+       "es": "asustado",
+       "icono": "iconos/1f628.svg",
+       "pronuncia": "skerd"
+      },
+      {
+       "en": "tired",
+       "es": "cansado",
+       "icono": "iconos/1f971.svg",
+       "pronuncia": "taird"
+      }
+     ],
+     "x": 1938,
+     "y": 2552,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Gira dos cartas: busca la carita y su palabra.",
+       "en": "Flip two cards: find the face and its word."
+      }
+     ],
+     "familia": {
+      "tema": "las emociones: happy, sad, tired...",
+      "idea": "Al llegar a casa pregunte «How are you?» y su hijo responde con la cara y una palabra: «I am happy». Acepte cualquier emoción, todas valen."
+     },
+     "requiere": "postal-p2-emociones",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4
+    },
+    {
+     "id": "postal-p2-emociones-3",
+     "titulo": "I am...",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f929.svg",
+     "palabras": [
+      {
+       "en": "happy",
+       "es": "feliz",
+       "icono": "iconos/1f600.svg",
+       "pronuncia": "já-pi"
+      },
+      {
+       "en": "excited",
+       "es": "emocionado",
+       "icono": "iconos/1f929.svg",
+       "pronuncia": "ek-sái-ted"
+      },
+      {
+       "en": "surprised",
+       "es": "sorprendido",
+       "icono": "iconos/1f62e.svg",
+       "pronuncia": "sur-práisd"
+      },
+      {
+       "en": "sad",
+       "es": "triste",
+       "icono": "iconos/1f622.svg",
+       "pronuncia": "sad"
+      },
+      {
+       "en": "scared",
+       "es": "asustado",
+       "icono": "iconos/1f628.svg",
+       "pronuncia": "skerd"
+      },
+      {
+       "en": "tired",
+       "es": "cansado",
+       "icono": "iconos/1f971.svg",
+       "pronuncia": "taird"
+      }
+     ],
+     "x": 2091,
+     "y": 2471,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Mira la carita y dilo: I am happy; ¡cada intento cuenta!",
+       "en": "Look at the face and say it: I am happy. Every try counts!"
+      }
+     ],
+     "familia": {
+      "tema": "las emociones: happy, sad, tired...",
+      "idea": "Al llegar a casa pregunte «How are you?» y su hijo responde con la cara y una palabra: «I am happy». Acepte cualquier emoción, todas valen."
+     },
+     "requiere": "postal-p2-emociones-2"
+    },
+    {
+     "id": "postal-p2-colores",
+     "titulo": "More colors",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/1f7e2.svg",
+     "palabras": [
+      {
+       "en": "red",
+       "es": "rojo",
+       "icono": "iconos/1f534.svg",
+       "pronuncia": "red"
+      },
+      {
+       "en": "yellow",
+       "es": "amarillo",
+       "icono": "iconos/1f7e1.svg",
+       "pronuncia": "yé-lou"
+      },
+      {
+       "en": "blue",
+       "es": "azul",
+       "icono": "iconos/1f535.svg",
+       "pronuncia": "blu"
+      },
+      {
+       "en": "green",
+       "es": "verde",
+       "icono": "iconos/1f7e2.svg",
+       "pronuncia": "grin",
+       "aceptar": [
+        "grin"
+       ]
+      },
+      {
+       "en": "orange",
+       "es": "naranja",
+       "icono": "iconos/1f7e0.svg",
+       "pronuncia": "ó-rinch"
+      },
+      {
+       "en": "purple",
+       "es": "morado",
+       "icono": "iconos/1f7e3.svg",
+       "pronuncia": "pér-pol"
+      }
+     ],
+     "x": 1862,
+     "y": 1606,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha el color del mango y tócalo.",
+       "en": "Listen to the color and tap it."
+      }
+     ],
+     "familia": {
+      "tema": "los colores green, orange y purple",
+      "idea": "Busquen en el patio cosas verdes, naranjas y moradas. Usted pregunta «What color is it?» y su hijo responde «It's green»."
+     }
+    },
+    {
+     "id": "postal-p2-colores-2",
+     "titulo": "Catch the colors",
+     "plantilla": "escucha-atrapa",
+     "icono": "iconos/1f7e0.svg",
+     "palabras": [
+      {
+       "en": "red",
+       "es": "rojo",
+       "icono": "iconos/1f534.svg",
+       "pronuncia": "red"
+      },
+      {
+       "en": "yellow",
+       "es": "amarillo",
+       "icono": "iconos/1f7e1.svg",
+       "pronuncia": "yé-lou"
+      },
+      {
+       "en": "blue",
+       "es": "azul",
+       "icono": "iconos/1f535.svg",
+       "pronuncia": "blu"
+      },
+      {
+       "en": "green",
+       "es": "verde",
+       "icono": "iconos/1f7e2.svg",
+       "pronuncia": "grin",
+       "aceptar": [
+        "grin"
+       ]
+      },
+      {
+       "en": "orange",
+       "es": "naranja",
+       "icono": "iconos/1f7e0.svg",
+       "pronuncia": "ó-rinch"
+      },
+      {
+       "en": "purple",
+       "es": "morado",
+       "icono": "iconos/1f7e3.svg",
+       "pronuncia": "pér-pol"
+      }
+     ],
+     "x": 2006,
+     "y": 1735,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Mientras los colores caen del árbol, atrapa el que escuchas.",
+       "en": "The colors fall from the tree. Catch the one you hear."
+      }
+     ],
+     "familia": {
+      "tema": "los colores green, orange y purple",
+      "idea": "Busquen en el patio cosas verdes, naranjas y moradas. Usted pregunta «What color is it?» y su hijo responde «It's green»."
+     },
+     "requiere": "postal-p2-colores",
+     "atrapa": {
+      "cruceInicio": 6,
+      "cruceFinal": 4.5,
+      "distractores": [
+       2,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "postal-p2-colores-3",
+     "titulo": "It's...",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f7e3.svg",
+     "palabras": [
+      {
+       "en": "red",
+       "es": "rojo",
+       "icono": "iconos/1f534.svg",
+       "pronuncia": "red"
+      },
+      {
+       "en": "yellow",
+       "es": "amarillo",
+       "icono": "iconos/1f7e1.svg",
+       "pronuncia": "yé-lou"
+      },
+      {
+       "en": "blue",
+       "es": "azul",
+       "icono": "iconos/1f535.svg",
+       "pronuncia": "blu"
+      },
+      {
+       "en": "green",
+       "es": "verde",
+       "icono": "iconos/1f7e2.svg",
+       "pronuncia": "grin",
+       "aceptar": [
+        "grin"
+       ]
+      },
+      {
+       "en": "orange",
+       "es": "naranja",
+       "icono": "iconos/1f7e0.svg",
+       "pronuncia": "ó-rinch"
+      },
+      {
+       "en": "purple",
+       "es": "morado",
+       "icono": "iconos/1f7e3.svg",
+       "pronuncia": "pér-pol"
+      }
+     ],
+     "x": 2144,
+     "y": 1620,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Mira el color y dilo: It's green; ¡cada intento cuenta!",
+       "en": "Look at the color and say it: It's green. Every try counts!"
+      }
+     ],
+     "familia": {
+      "tema": "los colores green, orange y purple",
+      "idea": "Busquen en el patio cosas verdes, naranjas y moradas. Usted pregunta «What color is it?» y su hijo responde «It's green»."
+     },
+     "requiere": "postal-p2-colores-2"
+    },
+    {
+     "id": "postal-p2-numeros",
+     "titulo": "Count to five",
+     "plantilla": "contar-toca",
+     "icono": "iconos/five.svg",
+     "palabras": [
+      {
+       "en": "three",
+       "es": "tres",
+       "icono": "iconos/three.svg",
+       "pronuncia": "zri",
+       "aceptar": [
+        "3",
+        "tree"
+       ]
+      },
+      {
+       "en": "four",
+       "es": "cuatro",
+       "icono": "iconos/four.svg",
+       "pronuncia": "for",
+       "aceptar": [
+        "4",
+        "for",
+        "fore"
+       ]
+      },
+      {
+       "en": "five",
+       "es": "cinco",
+       "icono": "iconos/five.svg",
+       "pronuncia": "faiv",
+       "aceptar": [
+        "5"
+       ]
+      }
+     ],
+     "x": 1908,
+     "y": 860,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha cuántos te pido y tócalos mientras Postal cuenta contigo.",
+       "en": "Listen and tap how many. Postal counts with you."
+      }
+     ],
+     "familia": {
+      "tema": "contar hasta five",
+      "idea": "Cuenten en inglés los pasos al potrero, las hojas o los dedos: one, two, three, four, five."
+     },
+     "contar": {
+      "numeros": [
+       "one",
+       "two",
+       "three",
+       "four",
+       "five",
+       "six",
+       "seven",
+       "eight",
+       "nine",
+       "ten"
+      ],
+      "rondas": [
+       {
+        "objeto": "iconos/1f96d.svg",
+        "cantidad": 4,
+        "total": 6,
+        "dice": "Touch four mangoes"
+       },
+       {
+        "objeto": "iconos/1f42e.svg",
+        "cantidad": 3,
+        "total": 5,
+        "dice": "Touch three cows"
+       },
+       {
+        "objeto": "iconos/1f33d.svg",
+        "cantidad": 5,
+        "total": 7,
+        "dice": "Touch five corn"
+       },
+       {
+        "objeto": "iconos/2b50.svg",
+        "cantidad": 4,
+        "total": 6,
+        "dice": "Touch four stars"
+       }
+      ]
+     }
+    },
+    {
+     "id": "postal-p2-numeros-2",
+     "titulo": "How many?",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/four.svg",
+     "palabras": [
+      {
+       "en": "one",
+       "es": "uno",
+       "icono": "iconos/one.svg",
+       "pronuncia": "uan",
+       "aceptar": [
+        "1",
+        "won"
+       ]
+      },
+      {
+       "en": "two",
+       "es": "dos",
+       "icono": "iconos/two.svg",
+       "pronuncia": "tu",
+       "aceptar": [
+        "2",
+        "to",
+        "too"
+       ]
+      },
+      {
+       "en": "three",
+       "es": "tres",
+       "icono": "iconos/three.svg",
+       "pronuncia": "zri",
+       "aceptar": [
+        "3",
+        "tree"
+       ]
+      },
+      {
+       "en": "four",
+       "es": "cuatro",
+       "icono": "iconos/four.svg",
+       "pronuncia": "for",
+       "aceptar": [
+        "4",
+        "for",
+        "fore"
+       ]
+      },
+      {
+       "en": "five",
+       "es": "cinco",
+       "icono": "iconos/five.svg",
+       "pronuncia": "faiv",
+       "aceptar": [
+        "5"
+       ]
+      }
+     ],
+     "x": 2052,
+     "y": 975,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha el número y toca las estrellas.",
+       "en": "Listen to the number and tap the stars."
+      }
+     ],
+     "familia": {
+      "tema": "contar hasta five",
+      "idea": "Cuenten en inglés los pasos al potrero, las hojas o los dedos: one, two, three, four, five."
+     },
+     "requiere": "postal-p2-numeros"
+    },
+    {
+     "id": "postal-p2-numeros-3",
+     "titulo": "Say the number",
+     "plantilla": "di-brilla",
+     "icono": "iconos/two.svg",
+     "palabras": [
+      {
+       "en": "one",
+       "es": "uno",
+       "icono": "iconos/one.svg",
+       "pronuncia": "uan",
+       "aceptar": [
+        "1",
+        "won"
+       ]
+      },
+      {
+       "en": "two",
+       "es": "dos",
+       "icono": "iconos/two.svg",
+       "pronuncia": "tu",
+       "aceptar": [
+        "2",
+        "to",
+        "too"
+       ]
+      },
+      {
+       "en": "three",
+       "es": "tres",
+       "icono": "iconos/three.svg",
+       "pronuncia": "zri",
+       "aceptar": [
+        "3",
+        "tree"
+       ]
+      },
+      {
+       "en": "four",
+       "es": "cuatro",
+       "icono": "iconos/four.svg",
+       "pronuncia": "for",
+       "aceptar": [
+        "4",
+        "for",
+        "fore"
+       ]
+      },
+      {
+       "en": "five",
+       "es": "cinco",
+       "icono": "iconos/five.svg",
+       "pronuncia": "faiv",
+       "aceptar": [
+        "5"
+       ]
+      }
+     ],
+     "x": 2178,
+     "y": 860,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Cuenta las estrellas y dilo en inglés, ¡pues cada intento cuenta!",
+       "en": "Count the stars and say it. Every try counts!"
+      }
+     ],
+     "familia": {
+      "tema": "contar hasta five",
+      "idea": "Cuenten en inglés los pasos al potrero, las hojas o los dedos: one, two, three, four, five."
+     },
+     "requiere": "postal-p2-numeros-2"
+    },
+    {
+     "id": "postal-p2-ordenes",
+     "titulo": "Up and down",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/2b06.svg",
+     "palabras": [
+      {
+       "en": "up",
+       "es": "arriba",
+       "icono": "iconos/2b06.svg",
+       "pronuncia": "ap",
+       "aceptar": [
+        "op"
+       ]
+      },
+      {
+       "en": "down",
+       "es": "abajo",
+       "icono": "iconos/2b07.svg",
+       "pronuncia": "daun"
+      },
+      {
+       "en": "stand up",
+       "es": "ponte de pie",
+       "icono": "iconos/1f9cd.svg",
+       "pronuncia": "stand ap",
+       "aceptar": [
+        "standup"
+       ]
+      },
+      {
+       "en": "sit down",
+       "es": "siéntate",
+       "icono": "iconos/1fa91.svg",
+       "pronuncia": "sit daun",
+       "aceptar": [
+        "sitdown"
+       ]
+      },
+      {
+       "en": "look",
+       "es": "mira",
+       "icono": "iconos/1f440.svg",
+       "pronuncia": "luk"
+      },
+      {
+       "en": "listen",
+       "es": "escucha",
+       "icono": "iconos/1f442.svg",
+       "pronuncia": "lí-sen"
+      }
+     ],
+     "x": 252,
+     "y": 912,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha la orden y toca el dibujo.",
+       "en": "Listen to the order and tap the picture."
+      }
+     ],
+     "familia": {
+      "tema": "up, down y las órdenes del salón",
+      "idea": "Jueguen a Simón dice: stand up, sit down, hands up, hands down, look, listen; luego su hijo da las órdenes."
+     }
+    },
+    {
+     "id": "postal-p2-ordenes-2",
+     "titulo": "Catch the orders",
+     "plantilla": "escucha-atrapa",
+     "icono": "iconos/2b07.svg",
+     "palabras": [
+      {
+       "en": "up",
+       "es": "arriba",
+       "icono": "iconos/2b06.svg",
+       "pronuncia": "ap",
+       "aceptar": [
+        "op"
+       ]
+      },
+      {
+       "en": "down",
+       "es": "abajo",
+       "icono": "iconos/2b07.svg",
+       "pronuncia": "daun"
+      },
+      {
+       "en": "stand up",
+       "es": "ponte de pie",
+       "icono": "iconos/1f9cd.svg",
+       "pronuncia": "stand ap",
+       "aceptar": [
+        "standup"
+       ]
+      },
+      {
+       "en": "sit down",
+       "es": "siéntate",
+       "icono": "iconos/1fa91.svg",
+       "pronuncia": "sit daun",
+       "aceptar": [
+        "sitdown"
+       ]
+      },
+      {
+       "en": "look",
+       "es": "mira",
+       "icono": "iconos/1f440.svg",
+       "pronuncia": "luk"
+      },
+      {
+       "en": "listen",
+       "es": "escucha",
+       "icono": "iconos/1f442.svg",
+       "pronuncia": "lí-sen"
+      }
+     ],
+     "x": 401,
+     "y": 1009,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Atrapa la orden que escuchas.",
+       "en": "Catch the order you hear."
+      }
+     ],
+     "familia": {
+      "tema": "up, down y las órdenes del salón",
+      "idea": "Jueguen a Simón dice: stand up, sit down, hands up, hands down, look, listen; luego su hijo da las órdenes."
+     },
+     "requiere": "postal-p2-ordenes",
+     "atrapa": {
+      "cruceInicio": 6,
+      "cruceFinal": 4.5,
+      "distractores": [
+       2,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "postal-p2-ordenes-3",
+     "titulo": "Say the order",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f9cd.svg",
+     "palabras": [
+      {
+       "en": "up",
+       "es": "arriba",
+       "icono": "iconos/2b06.svg",
+       "pronuncia": "ap",
+       "aceptar": [
+        "op"
+       ]
+      },
+      {
+       "en": "down",
+       "es": "abajo",
+       "icono": "iconos/2b07.svg",
+       "pronuncia": "daun"
+      },
+      {
+       "en": "stand up",
+       "es": "ponte de pie",
+       "icono": "iconos/1f9cd.svg",
+       "pronuncia": "stand ap",
+       "aceptar": [
+        "standup"
+       ]
+      },
+      {
+       "en": "sit down",
+       "es": "siéntate",
+       "icono": "iconos/1fa91.svg",
+       "pronuncia": "sit daun",
+       "aceptar": [
+        "sitdown"
+       ]
+      },
+      {
+       "en": "look",
+       "es": "mira",
+       "icono": "iconos/1f440.svg",
+       "pronuncia": "luk"
+      },
+      {
+       "en": "listen",
+       "es": "escucha",
+       "icono": "iconos/1f442.svg",
+       "pronuncia": "lí-sen"
+      }
+     ],
+     "x": 550,
+     "y": 912,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Mira y dilo en inglés, ¡pues cada intento cuenta!",
+       "en": "Look and say it. Every try counts!"
+      }
+     ],
+     "familia": {
+      "tema": "up, down y las órdenes del salón",
+      "idea": "Jueguen a Simón dice: stand up, sit down, hands up, hands down, look, listen; luego su hijo da las órdenes."
+     },
+     "requiere": "postal-p2-ordenes-2"
+    },
+    {
+     "id": "postal-p2-materiales",
+     "titulo": "My materials",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/playdough.svg",
+     "palabras": [
+      {
+       "en": "playdough",
+       "es": "plastilina",
+       "icono": "iconos/playdough.svg",
+       "pronuncia": "plei-dou",
+       "aceptar": [
+        "play dough",
+        "play-doh"
+       ]
+      },
+      {
+       "en": "clay",
+       "es": "arcilla",
+       "icono": "iconos/1f9f1.svg",
+       "pronuncia": "clei"
+      },
+      {
+       "en": "paint",
+       "es": "pintura",
+       "icono": "iconos/1f3a8.svg",
+       "pronuncia": "peint"
+      },
+      {
+       "en": "paper",
+       "es": "papel",
+       "icono": "iconos/1f4c4.svg",
+       "pronuncia": "péi-per"
+      },
+      {
+       "en": "scissors",
+       "es": "tijeras",
+       "icono": "iconos/2702.svg",
+       "pronuncia": "sí-sers"
+      },
+      {
+       "en": "crayon",
+       "es": "crayola",
+       "icono": "iconos/1f58d.svg",
+       "pronuncia": "crei-on",
+       "aceptar": [
+        "crayons"
+       ]
+      }
+     ],
+     "x": 161,
+     "y": 1347,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha y toca el material.",
+       "en": "Listen and tap the material."
+      }
+     ],
+     "familia": {
+      "tema": "materiales: playdough, clay, paint, paper",
+      "idea": "Al jugar con plastilina o pintura, nombre lo que usan: «paint, paper, playdough»; luego recojan y guarden los materiales juntos."
+     }
+    },
+    {
+     "id": "postal-p2-materiales-2",
+     "titulo": "Material pairs",
+     "plantilla": "memoria",
+     "icono": "iconos/1f3a8.svg",
+     "palabras": [
+      {
+       "en": "playdough",
+       "es": "plastilina",
+       "icono": "iconos/playdough.svg",
+       "pronuncia": "plei-dou",
+       "aceptar": [
+        "play dough",
+        "play-doh"
+       ]
+      },
+      {
+       "en": "clay",
+       "es": "arcilla",
+       "icono": "iconos/1f9f1.svg",
+       "pronuncia": "clei"
+      },
+      {
+       "en": "paint",
+       "es": "pintura",
+       "icono": "iconos/1f3a8.svg",
+       "pronuncia": "peint"
+      },
+      {
+       "en": "paper",
+       "es": "papel",
+       "icono": "iconos/1f4c4.svg",
+       "pronuncia": "péi-per"
+      }
+     ],
+     "x": 294,
+     "y": 1439,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Gira dos cartas: busca el material y su nombre.",
+       "en": "Flip two cards: find the material and its name."
+      }
+     ],
+     "familia": {
+      "tema": "materiales: playdough, clay, paint, paper",
+      "idea": "Al jugar con plastilina o pintura, nombre lo que usan: «paint, paper, playdough»; luego recojan y guarden los materiales juntos."
+     },
+     "requiere": "postal-p2-materiales",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4
+    },
+    {
+     "id": "postal-p2-materiales-3",
+     "titulo": "Say the materials",
+     "plantilla": "di-brilla",
+     "icono": "iconos/1f58d.svg",
+     "palabras": [
+      {
+       "en": "playdough",
+       "es": "plastilina",
+       "icono": "iconos/playdough.svg",
+       "pronuncia": "plei-dou",
+       "aceptar": [
+        "play dough",
+        "play-doh"
+       ]
+      },
+      {
+       "en": "clay",
+       "es": "arcilla",
+       "icono": "iconos/1f9f1.svg",
+       "pronuncia": "clei"
+      },
+      {
+       "en": "paint",
+       "es": "pintura",
+       "icono": "iconos/1f3a8.svg",
+       "pronuncia": "peint"
+      },
+      {
+       "en": "paper",
+       "es": "papel",
+       "icono": "iconos/1f4c4.svg",
+       "pronuncia": "péi-per"
+      },
+      {
+       "en": "scissors",
+       "es": "tijeras",
+       "icono": "iconos/2702.svg",
+       "pronuncia": "sí-sers"
+      },
+      {
+       "en": "crayon",
+       "es": "crayola",
+       "icono": "iconos/1f58d.svg",
+       "pronuncia": "crei-on",
+       "aceptar": [
+        "crayons"
+       ]
+      }
+     ],
+     "x": 447,
+     "y": 1325,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Mira el material y dilo en inglés, ¡porque cada intento cuenta!",
+       "en": "Look at the material and say it. Every try counts!"
+      }
+     ],
+     "familia": {
+      "tema": "materiales: playdough, clay, paint, paper",
+      "idea": "Al jugar con plastilina o pintura, nombre lo que usan: «paint, paper, playdough»; luego recojan y guarden los materiales juntos."
+     },
+     "requiere": "postal-p2-materiales-2"
+    },
+    {
+     "id": "postal-p2-rio",
+     "titulo": "The river",
+     "plantilla": "escucha-toca",
+     "icono": "iconos/garza.svg",
+     "palabras": [
+      {
+       "en": "heron",
+       "es": "garza",
+       "icono": "iconos/garza.svg",
+       "pronuncia": "jé-ron"
+      },
+      {
+       "en": "river",
+       "es": "río",
+       "icono": "iconos/1f30a.svg",
+       "pronuncia": "rí-ver"
+      },
+      {
+       "en": "tree",
+       "es": "árbol",
+       "icono": "iconos/1f333.svg",
+       "pronuncia": "tri"
+      },
+      {
+       "en": "flower",
+       "es": "flor",
+       "icono": "iconos/1f33b.svg",
+       "pronuncia": "fláu-er"
+      },
+      {
+       "en": "recycle",
+       "es": "reciclar",
+       "icono": "iconos/267b.svg",
+       "pronuncia": "ri-sái-kol"
+      }
+     ],
+     "x": 825,
+     "y": 2724,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Escucha y toca lo que hay junto al río.",
+       "en": "Listen and tap what is by the river."
+      }
+     ],
+     "familia": {
+      "tema": "el río y sus garzas",
+      "idea": "Hablen del río y las garzas: no botamos basura, reciclamos y sembramos un árbol; luego repasen en inglés: heron, river, tree, flower."
+     }
+    },
+    {
+     "id": "postal-p2-rio-2",
+     "titulo": "Catch and review",
+     "plantilla": "escucha-atrapa",
+     "icono": "iconos/1f30a.svg",
+     "palabras": [
+      {
+       "en": "heron",
+       "es": "garza",
+       "icono": "iconos/garza.svg",
+       "pronuncia": "jé-ron"
+      },
+      {
+       "en": "green",
+       "es": "verde",
+       "icono": "iconos/1f7e2.svg",
+       "pronuncia": "grin",
+       "aceptar": [
+        "grin"
+       ]
+      },
+      {
+       "en": "happy",
+       "es": "feliz",
+       "icono": "iconos/1f600.svg",
+       "pronuncia": "já-pi"
+      },
+      {
+       "en": "four",
+       "es": "cuatro",
+       "icono": "iconos/four.svg",
+       "pronuncia": "for",
+       "aceptar": [
+        "4",
+        "for",
+        "fore"
+       ]
+      },
+      {
+       "en": "red",
+       "es": "rojo",
+       "icono": "iconos/1f534.svg",
+       "pronuncia": "red"
+      },
+      {
+       "en": "river",
+       "es": "río",
+       "icono": "iconos/1f30a.svg",
+       "pronuncia": "rí-ver"
+      }
+     ],
+     "x": 963,
+     "y": 2775,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Atrapa lo que escuchas: palabras nuevas y de antes.",
+       "en": "Catch what you hear: new words and old ones."
+      }
+     ],
+     "familia": {
+      "tema": "el río y sus garzas",
+      "idea": "Hablen del río y las garzas: no botamos basura, reciclamos y sembramos un árbol; luego repasen en inglés: heron, river, tree, flower."
+     },
+     "requiere": "postal-p2-rio",
+     "atrapa": {
+      "cruceInicio": 6,
+      "cruceFinal": 4.5,
+      "distractores": [
+       2,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "postal-p2-rio-3",
+     "titulo": "Say the river",
+     "plantilla": "di-brilla",
+     "icono": "iconos/267b.svg",
+     "palabras": [
+      {
+       "en": "heron",
+       "es": "garza",
+       "icono": "iconos/garza.svg",
+       "pronuncia": "jé-ron"
+      },
+      {
+       "en": "river",
+       "es": "río",
+       "icono": "iconos/1f30a.svg",
+       "pronuncia": "rí-ver"
+      },
+      {
+       "en": "tree",
+       "es": "árbol",
+       "icono": "iconos/1f333.svg",
+       "pronuncia": "tri"
+      },
+      {
+       "en": "flower",
+       "es": "flor",
+       "icono": "iconos/1f33b.svg",
+       "pronuncia": "fláu-er"
+      },
+      {
+       "en": "recycle",
+       "es": "reciclar",
+       "icono": "iconos/267b.svg",
+       "pronuncia": "ri-sái-kol"
+      }
+     ],
+     "x": 1105,
+     "y": 2681,
+     "antes": [
+      {
+       "quien": "postal",
+       "es": "Mira y dilo en inglés, ¡pues cada intento cuenta!",
+       "en": "Look and say it. Every try counts!"
+      }
+     ],
+     "familia": {
+      "tema": "el río y sus garzas",
+      "idea": "Hablen del río y las garzas: no botamos basura, reciclamos y sembramos un árbol; luego repasen en inglés: heron, river, tree, flower."
+     },
+     "requiere": "postal-p2-rio-2"
+    },
+    {
+     "id": "postal-p2-pozo",
+     "titulo": "River well",
+     "plantilla": "memoria",
+     "icono": "mundo/objeto-6.webp",
+     "palabras": [],
+     "palabrasDe": [
+      "postal-p2-emociones",
+      "postal-p2-colores",
+      "postal-p2-numeros",
+      "postal-p2-ordenes",
+      "postal-p2-materiales",
+      "postal-p2-rio"
+     ],
+     "requiereAlguna": [
+      "postal-p2-emociones",
+      "postal-p2-colores",
+      "postal-p2-numeros",
+      "postal-p2-ordenes",
+      "postal-p2-materiales",
+      "postal-p2-rio"
+     ],
+     "escenaDormida": "pozo-dormido",
+     "formas": [
+      "imagen-sonido"
+     ],
+     "parejas": 4,
+     "antes": [
+      {
+       "quien": "goma",
+       "es": "Este es el pozo del río: gira dos cartas y busca las que van juntas.",
+       "en": "Este es el pozo del río: gira dos cartas y busca las que van juntas."
+      }
+     ],
+     "opcional": true,
+     "x": 1633,
+     "y": 2007
+    }
+   ],
+   "personajes": {
+    "goma": {
+     "nombre": "Goma",
+     "imagen": "personajes/goma-saludar.webp",
+     "ancho": 96
+    },
+    "tito": {
+     "nombre": "Tito",
+     "imagen": "personajes/vecino-1.webp",
+     "ancho": 67
+    },
+    "pua": {
+     "nombre": "Púa",
+     "imagen": "personajes/vecino-2.webp",
+     "ancho": 66
+    },
+    "abu": {
+     "nombre": "Abu",
+     "imagen": "personajes/vecino-3.webp",
+     "ancho": 78
+    },
+    "nuez": {
+     "nombre": "Nuez",
+     "imagen": "personajes/vecino-4.webp",
+     "ancho": 67
+    },
+    "caro": {
+     "nombre": "Caro",
+     "imagen": "personajes/vecino-5.webp",
+     "ancho": 72
+    },
+    "rayo": {
+     "nombre": "Rayo",
+     "imagen": "personajes/vecino-6.webp",
+     "ancho": 68
+    },
+    "postal": {
+     "nombre": "Postal",
+     "imagen": "personajes/postal-saludar.webp",
+     "ancho": 96,
+     "idioma": "en"
+    }
+   },
+   "idiomaPorAvance": [
+    "es"
+   ],
+   "mundo": {
+    "ancho": 2293,
+    "inicio": {
+     "x": 1605,
+     "y": 2666
+    },
+    "habitantes": [
+     {
+      "id": "goma",
+      "personaje": "goma",
+      "x": 1708,
+      "y": 2681,
+      "escena": "goma"
+     },
+     {
+      "id": "postal",
+      "personaje": "postal",
+      "x": 1284,
+      "y": 1792,
+      "escena": "postal"
+     },
+     {
+      "id": "caro-p2",
+      "personaje": "caro",
+      "x": 1846,
+      "y": 2380,
+      "escena": "caro-listo",
+      "zona": "postal-hello",
+      "encargo": {
+       "pide": {
+        "en": "tired",
+        "es": "cansado",
+        "icono": "iconos/1f971.svg",
+        "pronuncia": "taird"
+       },
+       "opciones": [
+        {
+         "en": "happy",
+         "es": "feliz",
+         "icono": "iconos/1f600.svg",
+         "pronuncia": "já-pi"
+        },
+        {
+         "en": "tired",
+         "es": "cansado",
+         "icono": "iconos/1f971.svg",
+         "pronuncia": "taird"
+        },
+        {
+         "en": "sad",
+         "es": "triste",
+         "icono": "iconos/1f622.svg",
+         "pronuncia": "sad"
+        }
+       ],
+       "x": 1468,
+       "y": 1792,
+       "escenaPide": "caro-pide",
+       "escenaOtra": "caro-otra",
+       "escenaGracias": "caro-gracias",
+       "escenaListo": "caro-listo"
+      }
+     },
+     {
+      "id": "tito-p2",
+      "personaje": "tito",
+      "x": 1972,
+      "y": 1491,
+      "escena": "tito-listo",
+      "zona": "postal-colors",
+      "encargo": {
+       "pide": {
+        "en": "green",
+        "es": "verde",
+        "icono": "iconos/1f7e2.svg",
+        "pronuncia": "grin",
+        "aceptar": [
+         "grin"
+        ]
+       },
+       "opciones": [
+        {
+         "en": "purple",
+         "es": "morado",
+         "icono": "iconos/1f7e3.svg",
+         "pronuncia": "pér-pol"
+        },
+        {
+         "en": "green",
+         "es": "verde",
+         "icono": "iconos/1f7e2.svg",
+         "pronuncia": "grin",
+         "aceptar": [
+          "grin"
+         ]
+        },
+        {
+         "en": "red",
+         "es": "rojo",
+         "icono": "iconos/1f534.svg",
+         "pronuncia": "red"
+        }
+       ],
+       "x": 1681,
+       "y": 1304,
+       "escenaPide": "tito-pide",
+       "escenaOtra": "tito-otra",
+       "escenaGracias": "tito-gracias",
+       "escenaListo": "tito-listo"
+      }
+     },
+     {
+      "id": "abu-p2",
+      "personaje": "abu",
+      "x": 2075,
+      "y": 1046,
+      "escena": "abu-listo",
+      "zona": "postal-numbers",
+      "encargo": {
+       "pide": {
+        "en": "five",
+        "es": "cinco",
+        "icono": "iconos/five.svg",
+        "pronuncia": "faiv",
+        "aceptar": [
+         "5"
+        ]
+       },
+       "opciones": [
+        {
+         "en": "four",
+         "es": "cuatro",
+         "icono": "iconos/four.svg",
+         "pronuncia": "for",
+         "aceptar": [
+          "4",
+          "for",
+          "fore"
+         ]
+        },
+        {
+         "en": "five",
+         "es": "cinco",
+         "icono": "iconos/five.svg",
+         "pronuncia": "faiv",
+         "aceptar": [
+          "5"
+         ]
+        },
+        {
+         "en": "three",
+         "es": "tres",
+         "icono": "iconos/three.svg",
+         "pronuncia": "zri",
+         "aceptar": [
+          "3",
+          "tree"
+         ]
+        }
+       ],
+       "x": 1261,
+       "y": 877,
+       "escenaPide": "abu-pide",
+       "escenaOtra": "abu-otra",
+       "escenaGracias": "abu-gracias",
+       "escenaListo": "abu-listo"
+      }
+     },
+     {
+      "id": "pua-p2",
+      "personaje": "pua",
+      "x": 344,
+      "y": 1089,
+      "escena": "pua-listo",
+      "zona": "postal-face",
+      "encargo": {
+       "pide": {
+        "en": "clay",
+        "es": "arcilla",
+        "icono": "iconos/1f9f1.svg",
+        "pronuncia": "clei"
+       },
+       "opciones": [
+        {
+         "en": "paint",
+         "es": "pintura",
+         "icono": "iconos/1f3a8.svg",
+         "pronuncia": "peint"
+        },
+        {
+         "en": "clay",
+         "es": "arcilla",
+         "icono": "iconos/1f9f1.svg",
+         "pronuncia": "clei"
+        },
+        {
+         "en": "paper",
+         "es": "papel",
+         "icono": "iconos/1f4c4.svg",
+         "pronuncia": "péi-per"
+        }
+       ],
+       "x": 688,
+       "y": 1714,
+       "escenaPide": "pua-pide",
+       "escenaOtra": "pua-otra",
+       "escenaGracias": "pua-gracias",
+       "escenaListo": "pua-listo"
+      }
+     },
+     {
+      "id": "nuez-p2",
+      "personaje": "nuez",
+      "x": 344,
+      "y": 1491,
+      "escena": "nuez-listo",
+      "zona": "postal-toys",
+      "encargo": {
+       "pide": {
+        "en": "recycle",
+        "es": "reciclar",
+        "icono": "iconos/267b.svg",
+        "pronuncia": "ri-sái-kol"
+       },
+       "opciones": [
+        {
+         "en": "river",
+         "es": "río",
+         "icono": "iconos/1f30a.svg",
+         "pronuncia": "rí-ver"
+        },
+        {
+         "en": "recycle",
+         "es": "reciclar",
+         "icono": "iconos/267b.svg",
+         "pronuncia": "ri-sái-kol"
+        },
+        {
+         "en": "tree",
+         "es": "árbol",
+         "icono": "iconos/1f333.svg",
+         "pronuncia": "tri"
+        }
+       ],
+       "x": 768,
+       "y": 1067,
+       "escenaPide": "nuez-pide",
+       "escenaOtra": "nuez-otra",
+       "escenaGracias": "nuez-gracias",
+       "escenaListo": "nuez-listo"
+      }
+     },
+     {
+      "id": "rayo",
+      "personaje": "rayo",
+      "x": 1078,
+      "y": 2566,
+      "escena": "rayo"
+     }
+    ],
+    "luciernagas": [],
+    "mapa": "fondos/pagina-2.webp",
+    "alto": 2867,
+    "tiposArbol": [],
+    "arboles": [],
+    "luces": [
+     {
+      "x": 1146,
+      "y": 1433,
+      "radio": 5160
+     }
+    ],
+    "radioLuzMision": 420,
+    "criaturas": [
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 1685,
+      "y": 2767,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.8,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      }
+     },
+     {
+      "imagen": "mundo/animal-2.webp",
+      "ancho": 46,
+      "x": 1468,
+      "y": 2595,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.9,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-2.webp",
+       "pronuncia": "bá-ter-flai"
+      }
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 1717,
+      "y": 2410,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.0,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "postal-p2-emociones"
+     },
+     {
+      "imagen": "mundo/animal-2.webp",
+      "ancho": 46,
+      "x": 1998,
+      "y": 2462,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.1,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-2.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "postal-p2-emociones-2"
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 2031,
+      "y": 2381,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.2000000000000002,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "postal-p2-emociones-3"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 1922,
+      "y": 1516,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.4,
+      "palabra": {
+       "en": "bee",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "postal-p2-colores"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 1946,
+      "y": 1645,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5,
+      "palabra": {
+       "en": "bee",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "postal-p2-colores-2"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 2204,
+      "y": 1530,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5999999999999999,
+      "palabra": {
+       "en": "bee",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "postal-p2-colores-3"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 1848,
+      "y": 770,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "frog",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "postal-p2-numeros"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 2112,
+      "y": 885,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "frog",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "postal-p2-numeros-2"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 2118,
+      "y": 770,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "frog",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "postal-p2-numeros-3"
+     },
+     {
+      "imagen": "mundo/animal-6.webp",
+      "ancho": 58,
+      "x": 312,
+      "y": 822,
+      "radio": 260,
+      "movimiento": "planea",
+      "rapidez": 0.3,
+      "palabra": {
+       "en": "bird",
+       "es": "pájaro",
+       "icono": "mundo/animal-6.webp",
+       "pronuncia": "berd"
+      },
+      "aparece": "postal-p2-ordenes"
+     },
+     {
+      "imagen": "mundo/animal-6.webp",
+      "ancho": 58,
+      "x": 341,
+      "y": 919,
+      "radio": 260,
+      "movimiento": "planea",
+      "rapidez": 0.26,
+      "palabra": {
+       "en": "bird",
+       "es": "pájaro",
+       "icono": "mundo/animal-6.webp",
+       "pronuncia": "berd"
+      },
+      "aparece": "postal-p2-ordenes-2"
+     },
+     {
+      "imagen": "mundo/animal-4.webp",
+      "ancho": 84,
+      "x": 610,
+      "y": 822,
+      "radio": 240,
+      "movimiento": "planea",
+      "rapidez": 0.2,
+      "palabra": {
+       "en": "owl",
+       "es": "búho",
+       "icono": "mundo/animal-4.webp",
+       "pronuncia": "aul"
+      },
+      "aparece": "postal-p2-ordenes-3"
+     },
+     {
+      "imagen": "mundo/animal-4.webp",
+      "ancho": 84,
+      "x": 101,
+      "y": 1257,
+      "radio": 220,
+      "movimiento": "planea",
+      "rapidez": 0.18,
+      "palabra": {
+       "en": "owl",
+       "es": "búho",
+       "icono": "mundo/animal-4.webp",
+       "pronuncia": "aul"
+      },
+      "aparece": "postal-p2-materiales"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 354,
+      "y": 1349,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5,
+      "palabra": {
+       "en": "bee",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "postal-p2-materiales-2"
+     },
+     {
+      "imagen": "mundo/animal-3.webp",
+      "ancho": 44,
+      "x": 387,
+      "y": 1235,
+      "radio": 70,
+      "movimiento": "zumba",
+      "rapidez": 1.5999999999999999,
+      "palabra": {
+       "en": "bee",
+       "es": "abeja",
+       "icono": "mundo/animal-3.webp",
+       "pronuncia": "bi"
+      },
+      "aparece": "postal-p2-materiales-3"
+     },
+     {
+      "imagen": "mundo/animal-5.webp",
+      "ancho": 50,
+      "x": 885,
+      "y": 2634,
+      "radio": 0,
+      "movimiento": "salta",
+      "rapidez": 1,
+      "palabra": {
+       "en": "frog",
+       "es": "rana",
+       "icono": "mundo/animal-5.webp",
+       "pronuncia": "frog"
+      },
+      "aparece": "postal-p2-rio"
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 903,
+      "y": 2685,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.8,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "postal-p2-rio-2"
+     },
+     {
+      "imagen": "mundo/animal-2.webp",
+      "ancho": 46,
+      "x": 1165,
+      "y": 2591,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 0.9,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-2.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "postal-p2-rio-3"
+     },
+     {
+      "imagen": "mundo/animal-1.webp",
+      "ancho": 46,
+      "x": 1573,
+      "y": 1917,
+      "radio": 90,
+      "movimiento": "revolotea",
+      "rapidez": 1.0,
+      "palabra": {
+       "en": "butterfly",
+       "es": "mariposa",
+       "icono": "mundo/animal-1.webp",
+       "pronuncia": "bá-ter-flai"
+      },
+      "aparece": "postal-p2-pozo"
+     }
+    ],
+    "objetos": [
+     {
+      "imagen": "pagina/pozo.webp",
+      "ancho": 150,
+      "x": 1617,
+      "y": 1944,
+      "choque": 45,
+      "zona": "postal-p2-pozo"
+     },
+     {
+      "imagen": "pagina/puente.webp",
+      "ancho": 200,
+      "x": 1846,
+      "y": 459,
+      "choque": 0,
+      "zona": "postal-p2-numeros-3"
+     },
+     {
+      "imagen": "pagina/banca.webp",
+      "ancho": 110,
+      "x": 1422,
+      "y": 2537,
+      "choque": 30,
+      "zona": "postal-p2-rio-3"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 2064,
+      "y": 2294,
+      "choque": 0,
+      "aparece": "postal-p2-emociones-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1880,
+      "y": 1835,
+      "choque": 0,
+      "aparece": "postal-p2-colores-2"
+     },
+     {
+      "imagen": "pagina/banca.webp",
+      "ancho": 100,
+      "x": 1926,
+      "y": 1118,
+      "choque": 0,
+      "aparece": "postal-p2-numeros-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 527,
+      "y": 1147,
+      "choque": 0,
+      "aparece": "postal-p2-ordenes-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 459,
+      "y": 1233,
+      "choque": 0,
+      "aparece": "postal-p2-materiales-2"
+     },
+     {
+      "imagen": "pagina/tulipanes.webp",
+      "ancho": 80,
+      "x": 1250,
+      "y": 2752,
+      "choque": 0,
+      "aparece": "postal-p2-rio-2"
+     }
+    ],
+    "colorPenumbra": "rgb(0 0 0 / 0)",
+    "celda": 20,
+    "agua": [],
+    "frente": [],
+    "huellas": [
+     {
+      "x": 1639,
+      "y": 2425,
+      "icono": "iconos/1f600.svg",
+      "mision": "postal-p2-emociones"
+     },
+     {
+      "x": 1794,
+      "y": 2466,
+      "icono": "iconos/1f600.svg",
+      "mision": "postal-p2-emociones"
+     },
+     {
+      "x": 1794,
+      "y": 2466,
+      "icono": "iconos/1f600.svg",
+      "mision": "postal-p2-emociones"
+     },
+     {
+      "x": 1748,
+      "y": 1477,
+      "icono": "iconos/1f7e2.svg",
+      "mision": "postal-p2-colores"
+     },
+     {
+      "x": 1903,
+      "y": 1570,
+      "icono": "iconos/1f7e2.svg",
+      "mision": "postal-p2-colores"
+     },
+     {
+      "x": 1903,
+      "y": 1570,
+      "icono": "iconos/1f7e2.svg",
+      "mision": "postal-p2-colores"
+     },
+     {
+      "x": 1697,
+      "y": 1039,
+      "icono": "iconos/five.svg",
+      "mision": "postal-p2-numeros"
+     },
+     {
+      "x": 1880,
+      "y": 956,
+      "icono": "iconos/five.svg",
+      "mision": "postal-p2-numeros"
+     },
+     {
+      "x": 1880,
+      "y": 956,
+      "icono": "iconos/five.svg",
+      "mision": "postal-p2-numeros"
+     },
+     {
+      "x": 671,
+      "y": 1029,
+      "icono": "iconos/2b06.svg",
+      "mision": "postal-p2-ordenes"
+     },
+     {
+      "x": 499,
+      "y": 975,
+      "icono": "iconos/2b06.svg",
+      "mision": "postal-p2-ordenes"
+     },
+     {
+      "x": 499,
+      "y": 975,
+      "icono": "iconos/2b06.svg",
+      "mision": "postal-p2-ordenes"
+     },
+     {
+      "x": 531,
+      "y": 1412,
+      "icono": "iconos/playdough.svg",
+      "mision": "postal-p2-materiales"
+     },
+     {
+      "x": 367,
+      "y": 1372,
+      "icono": "iconos/playdough.svg",
+      "mision": "postal-p2-materiales"
+     },
+     {
+      "x": 367,
+      "y": 1372,
+      "icono": "iconos/playdough.svg",
+      "mision": "postal-p2-materiales"
+     },
+     {
+      "x": 1399,
+      "y": 2322,
+      "icono": "iconos/garza.svg",
+      "mision": "postal-p2-rio"
+     },
+     {
+      "x": 1232,
+      "y": 2523,
+      "icono": "iconos/garza.svg",
+      "mision": "postal-p2-rio"
+     },
+     {
+      "x": 1066,
+      "y": 2652,
+      "icono": "iconos/garza.svg",
+      "mision": "postal-p2-rio"
+     }
+    ],
+    "caminable": {
+     "celda": 20,
+     "ancho": 115,
+     "alto": 144,
+     "filas": [
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "115",
+      "90,4,21",
+      "88,8,19",
+      "87,9,19",
+      "86,11,18",
+      "86,11,18",
+      "86,12,17",
+      "86,12,17",
+      "86,12,17",
+      "86,11,18",
+      "87,10,18",
+      "88,8,19",
+      "88,7,20",
+      "88,7,20",
+      "88,7,20",
+      "88,7,20",
+      "88,7,20",
+      "88,7,20",
+      "88,7,20",
+      "88,7,20",
+      "88,7,6,3,11",
+      "88,7,3,8,9",
+      "17,5,38,4,24,7,2,10,8",
+      "15,9,29,17,17,7,2,12,7",
+      "14,11,24,25,13,7,1,14,6",
+      "13,13,20,30,11,7,1,14,6",
+      "13,13,18,32,11,22,6",
+      "12,15,15,35,10,23,5",
+      "12,18,11,37,8,24,5",
+      "12,21,7,21,3,15,7,23,6",
+      "12,24,2,16,15,11,4,25,6",
+      "12,39,21,9,1,27,6",
+      "13,34,25,36,7",
+      "13,33,27,21,3,10,8",
+      "14,31,29,17,8,7,9",
+      "15,9,5,14,32,14,26",
+      "17,5,10,10,34,11,28",
+      "32,8,37,9,29",
+      "31,9,37,8,30",
+      "31,8,39,7,30",
+      "30,8,40,7,30",
+      "29,9,40,8,29",
+      "29,8,42,7,29",
+      "29,7,43,7,29",
+      "10,7,11,8,43,8,28",
+      "9,10,9,7,45,7,28",
+      "8,11,9,7,45,7,28",
+      "7,14,7,7,45,8,27",
+      "7,18,3,7,46,7,27",
+      "7,28,45,8,27",
+      "7,28,45,7,28",
+      "7,28,45,7,28",
+      "7,27,46,9,26",
+      "7,27,46,11,24",
+      "8,11,1,14,45,14,22",
+      "9,10,5,10,45,15,21",
+      "10,7,10,7,45,17,19",
+      "27,7,45,18,18",
+      "27,8,44,25,11",
+      "28,7,43,8,1,18,10",
+      "28,7,43,7,4,17,9",
+      "28,8,42,7,6,16,8",
+      "29,7,41,8,7,15,8",
+      "29,8,40,8,8,15,7",
+      "29,8,39,8,9,15,7",
+      "30,7,38,9,9,15,7",
+      "30,8,37,8,10,15,7",
+      "31,8,35,8,11,14,8",
+      "31,10,33,8,12,13,8",
+      "31,11,31,8,13,12,9",
+      "32,11,6,6,17,9,14,11,9",
+      "33,27,12,8,16,8,11",
+      "34,31,6,8,20,3,13",
+      "36,31,4,8,36",
+      "37,31,2,8,37",
+      "38,31,1,8,2,2,33",
+      "39,38,1,6,31",
+      "41,9,4,22,1,8,30",
+      "59,27,29",
+      "63,23,29",
+      "64,22,29",
+      "65,21,29",
+      "65,21,29",
+      "66,20,29",
+      "67,18,30",
+      "67,8,3,6,31",
+      "68,7,40",
+      "68,8,39",
+      "69,7,39",
+      "69,8,38",
+      "69,8,38",
+      "70,7,38",
+      "70,8,37",
+      "69,9,37",
+      "68,11,36",
+      "67,12,36",
+      "67,12,36",
+      "66,14,35",
+      "65,15,35",
+      "65,16,34",
+      "64,22,8,6,15",
+      "63,9,2,15,3,9,14",
+      "62,9,3,29,12",
+      "61,9,5,28,12",
+      "60,10,5,29,11",
+      "59,10,6,29,11",
+      "58,10,7,29,11",
+      "57,10,8,7,3,19,11",
+      "56,10,10,7,5,16,11",
+      "55,10,11,7,7,14,11",
+      "54,10,12,7,7,14,11",
+      "45,5,2,11,13,7,8,12,12",
+      "43,19,14,7,8,11,13",
+      "42,19,15,8,8,9,14",
+      "41,19,17,7,10,5,16",
+      "41,18,18,7,31",
+      "41,16,20,6,32",
+      "41,14,23,4,33",
+      "41,14,60",
+      "41,13,61",
+      "41,13,61",
+      "42,12,61",
+      "42,11,62",
+      "43,9,63",
+      "45,5,65",
+      "115"
+     ]
+    },
+    "letreros": [
+     {
+      "x": 1582,
+      "y": 2523,
+      "lleva": [
+       {
+        "mision": "postal-p2-emociones",
+        "color": "#f6c744",
+        "nombre": "amarillo",
+        "giro": -6
+       },
+       {
+        "mision": "postal-p2-rio",
+        "color": "#a078cd",
+        "nombre": "morado",
+        "giro": -130
+       },
+       {
+        "mision": "postal-p2-colores",
+        "color": "#f5a050",
+        "nombre": "naranja",
+        "giro": -130
+       }
+      ]
+     },
+     {
+      "x": 1433,
+      "y": 2050,
+      "lleva": [
+       {
+        "mision": "postal-p2-pozo",
+        "color": "#5696de",
+        "nombre": "azul",
+        "giro": -11
+       },
+       {
+        "mision": "postal-p2-materiales",
+        "color": "#f08ca0",
+        "nombre": "rosado",
+        "giro": -135
+       },
+       {
+        "mision": "postal-p2-colores",
+        "color": "#f5a050",
+        "nombre": "naranja",
+        "giro": -85
+       }
+      ]
+     },
+     {
+      "x": 1646,
+      "y": 1204,
+      "lleva": [
+       {
+        "mision": "postal-p2-numeros",
+        "color": "#e25c54",
+        "nombre": "rojo",
+        "giro": -56
+       },
+       {
+        "mision": "puente",
+        "color": "#78cdeb",
+        "nombre": "celeste",
+        "giro": -76
+       },
+       {
+        "mision": "postal-p2-ordenes",
+        "color": "#6ebe78",
+        "nombre": "verde",
+        "giro": -133
+       }
+      ]
+     },
+     {
+      "x": 711,
+      "y": 1147,
+      "lleva": [
+       {
+        "mision": "postal-p2-ordenes",
+        "color": "#6ebe78",
+        "nombre": "verde",
+        "giro": -135
+       },
+       {
+        "mision": "postal-p2-materiales",
+        "color": "#f08ca0",
+        "nombre": "rosado",
+        "giro": 135
+       }
+      ]
+     }
+    ],
+    "mapaLapiz": "fondos/pagina-2-lapiz.webp",
+    "atajos": [],
+    "manchas": [
+     {
+      "x": 0,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-p2-ordenes",
+      "retraso": 0.68
+     },
+     {
+      "x": 300,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-p2-ordenes",
+      "retraso": 0.65
+     },
+     {
+      "x": 600,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.65
+     },
+     {
+      "x": 900,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.7
+     },
+     {
+      "x": 1200,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-p2-numeros",
+      "retraso": 0.8
+     },
+     {
+      "x": 1500,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-p2-numeros",
+      "retraso": 0.68
+     },
+     {
+      "x": 1800,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-p2-numeros",
+      "retraso": 0.62
+     },
+     {
+      "x": 2100,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-p2-numeros-3",
+      "retraso": 0.62
+     },
+     {
+      "x": 2400,
+      "y": 0,
+      "r": 300,
+      "zona": "postal-p2-numeros-3",
+      "retraso": 0.63
+     },
+     {
+      "x": 0,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-p2-ordenes",
+      "retraso": 0.47
+     },
+     {
+      "x": 300,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-p2-ordenes",
+      "retraso": 0.44
+     },
+     {
+      "x": 600,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.44
+     },
+     {
+      "x": 900,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.5
+     },
+     {
+      "x": 1200,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.64
+     },
+     {
+      "x": 1500,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-p2-numeros",
+      "retraso": 0.49
+     },
+     {
+      "x": 1800,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-p2-numeros",
+      "retraso": 0.41
+     },
+     {
+      "x": 2100,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-p2-numeros-3",
+      "retraso": 0.4
+     },
+     {
+      "x": 2400,
+      "y": 300,
+      "r": 300,
+      "zona": "postal-p2-numeros-3",
+      "retraso": 0.43
+     },
+     {
+      "x": 0,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-p2-ordenes",
+      "retraso": 0.29
+     },
+     {
+      "x": 300,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-p2-ordenes",
+      "retraso": 0.23
+     },
+     {
+      "x": 600,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.23
+     },
+     {
+      "x": 900,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.33
+     },
+     {
+      "x": 1200,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.52
+     },
+     {
+      "x": 1500,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-p2-numeros",
+      "retraso": 0.35
+     },
+     {
+      "x": 1800,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-p2-numeros",
+      "retraso": 0.2
+     },
+     {
+      "x": 2100,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-p2-numeros-3",
+      "retraso": 0.19
+     },
+     {
+      "x": 2400,
+      "y": 600,
+      "r": 300,
+      "zona": "postal-p2-numeros-3",
+      "retraso": 0.24
+     },
+     {
+      "x": 0,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-p2-ordenes",
+      "retraso": 0.18
+     },
+     {
+      "x": 300,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-p2-ordenes",
+      "retraso": 0.04
+     },
+     {
+      "x": 600,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.04
+     },
+     {
+      "x": 900,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.25
+     },
+     {
+      "x": 1200,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.46
+     },
+     {
+      "x": 1500,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-p2-numeros",
+      "retraso": 0.29
+     },
+     {
+      "x": 1800,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-p2-numeros",
+      "retraso": 0.08
+     },
+     {
+      "x": 2100,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-p2-numeros-3",
+      "retraso": 0.06
+     },
+     {
+      "x": 2400,
+      "y": 900,
+      "r": 300,
+      "zona": "postal-p2-numeros-3",
+      "retraso": 0.16
+     },
+     {
+      "x": 0,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-p2-materiales",
+      "retraso": 0.16
+     },
+     {
+      "x": 300,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-p2-materiales-3",
+      "retraso": 0.14
+     },
+     {
+      "x": 600,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-p2-materiales-3",
+      "retraso": 0.14
+     },
+     {
+      "x": 900,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.32
+     },
+     {
+      "x": 1200,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-p2-ordenes-3",
+      "retraso": 0.51
+     },
+     {
+      "x": 1500,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-p2-numeros",
+      "retraso": 0.38
+     },
+     {
+      "x": 1800,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-p2-numeros-2",
+      "retraso": 0.24
+     },
+     {
+      "x": 2100,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-p2-numeros-2",
+      "retraso": 0.16
+     },
+     {
+      "x": 2400,
+      "y": 1200,
+      "r": 300,
+      "zona": "postal-p2-numeros-3",
+      "retraso": 0.29
+     },
+     {
+      "x": 0,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-p2-materiales",
+      "retraso": 0.16
+     },
+     {
+      "x": 300,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-p2-materiales-2",
+      "retraso": 0.04
+     },
+     {
+      "x": 600,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-p2-materiales-3",
+      "retraso": 0.17
+     },
+     {
+      "x": 900,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-p2-materiales-3",
+      "retraso": 0.35
+     },
+     {
+      "x": 1200,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-p2-pozo",
+      "retraso": 0.48
+     },
+     {
+      "x": 1500,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-p2-colores",
+      "retraso": 0.27
+     },
+     {
+      "x": 1800,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-p2-colores",
+      "retraso": 0.09
+     },
+     {
+      "x": 2100,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-p2-colores-3",
+      "retraso": 0.09
+     },
+     {
+      "x": 2400,
+      "y": 1500,
+      "r": 300,
+      "zona": "postal-p2-colores-3",
+      "retraso": 0.2
+     },
+     {
+      "x": 0,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-p2-materiales-2",
+      "retraso": 0.33
+     },
+     {
+      "x": 300,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-p2-materiales-2",
+      "retraso": 0.26
+     },
+     {
+      "x": 600,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-p2-materiales-2",
+      "retraso": 0.34
+     },
+     {
+      "x": 900,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-p2-materiales-3",
+      "retraso": 0.47
+     },
+     {
+      "x": 1200,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-p2-pozo",
+      "retraso": 0.34
+     },
+     {
+      "x": 1500,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-p2-pozo",
+      "retraso": 0.18
+     },
+     {
+      "x": 1800,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-p2-colores",
+      "retraso": 0.15
+     },
+     {
+      "x": 2100,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-p2-colores-2",
+      "retraso": 0.08
+     },
+     {
+      "x": 2400,
+      "y": 1800,
+      "r": 300,
+      "zona": "postal-p2-colores-3",
+      "retraso": 0.22
+     },
+     {
+      "x": 0,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-p2-materiales-2",
+      "retraso": 0.52
+     },
+     {
+      "x": 300,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-p2-materiales-2",
+      "retraso": 0.47
+     },
+     {
+      "x": 600,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-p2-rio",
+      "retraso": 0.47
+     },
+     {
+      "x": 900,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-p2-rio-3",
+      "retraso": 0.44
+     },
+     {
+      "x": 1200,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-p2-pozo",
+      "retraso": 0.32
+     },
+     {
+      "x": 1500,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-p2-pozo",
+      "retraso": 0.12
+     },
+     {
+      "x": 1800,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-p2-pozo",
+      "retraso": 0.14
+     },
+     {
+      "x": 2100,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-p2-emociones-3",
+      "retraso": 0.27
+     },
+     {
+      "x": 2400,
+      "y": 2100,
+      "r": 300,
+      "zona": "postal-p2-emociones-3",
+      "retraso": 0.34
+     },
+     {
+      "x": 0,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-p2-rio",
+      "retraso": 0.63
+     },
+     {
+      "x": 300,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-p2-rio",
+      "retraso": 0.44
+     },
+     {
+      "x": 600,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-p2-rio",
+      "retraso": 0.28
+     },
+     {
+      "x": 900,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-p2-rio",
+      "retraso": 0.24
+     },
+     {
+      "x": 1200,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-p2-rio-3",
+      "retraso": 0.21
+     },
+     {
+      "x": 1500,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-p2-emociones",
+      "retraso": 0.21
+     },
+     {
+      "x": 1800,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-p2-emociones",
+      "retraso": 0.07
+     },
+     {
+      "x": 2100,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-p2-emociones-3",
+      "retraso": 0.05
+     },
+     {
+      "x": 2400,
+      "y": 2400,
+      "r": 300,
+      "zona": "postal-p2-emociones-3",
+      "retraso": 0.23
+     },
+     {
+      "x": 0,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-p2-rio",
+      "retraso": 0.59
+     },
+     {
+      "x": 300,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-p2-rio",
+      "retraso": 0.38
+     },
+     {
+      "x": 600,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-p2-rio",
+      "retraso": 0.16
+     },
+     {
+      "x": 900,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-p2-rio",
+      "retraso": 0.06
+     },
+     {
+      "x": 1200,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-p2-rio-3",
+      "retraso": 0.07
+     },
+     {
+      "x": 1500,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-p2-emociones",
+      "retraso": 0.24
+     },
+     {
+      "x": 1800,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-p2-emociones",
+      "retraso": 0.14
+     },
+     {
+      "x": 2100,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-p2-emociones-2",
+      "retraso": 0.16
+     },
+     {
+      "x": 2400,
+      "y": 2700,
+      "r": 300,
+      "zona": "postal-p2-emociones-3",
+      "retraso": 0.27
+     },
+     {
+      "x": 0,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-p2-rio",
+      "retraso": 0.62
+     },
+     {
+      "x": 300,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-p2-rio",
+      "retraso": 0.42
+     },
+     {
+      "x": 600,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-p2-rio",
+      "retraso": 0.25
+     },
+     {
+      "x": 900,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-p2-rio-2",
+      "retraso": 0.17
+     },
+     {
+      "x": 1200,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-p2-rio-2",
+      "retraso": 0.23
+     },
+     {
+      "x": 1500,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-p2-rio-3",
+      "retraso": 0.36
+     },
+     {
+      "x": 1800,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-p2-emociones-2",
+      "retraso": 0.33
+     },
+     {
+      "x": 2100,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-p2-emociones-2",
+      "retraso": 0.34
+     },
+     {
+      "x": 2400,
+      "y": 3000,
+      "r": 300,
+      "zona": "postal-p2-emociones-3",
+      "retraso": 0.44
+     }
+    ],
+    "tramos": [
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        1605,
+        2652
+       ],
+       [
+        1559,
+        2408
+       ],
+       [
+        1479,
+        2208
+       ],
+       [
+        1399,
+        2007
+       ],
+       [
+        1284,
+        1878
+       ]
+      ]
+     },
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        1284,
+        1878
+       ],
+       [
+        1066,
+        1835
+       ],
+       [
+        848,
+        1849
+       ]
+      ]
+     },
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        848,
+        1849
+       ],
+       [
+        688,
+        1720
+       ],
+       [
+        608,
+        1491
+       ],
+       [
+        642,
+        1233
+       ],
+       [
+        757,
+        1061
+       ],
+       [
+        917,
+        946
+       ],
+       [
+        1055,
+        903
+       ]
+      ]
+     },
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        1055,
+        903
+       ],
+       [
+        1250,
+        874
+       ],
+       [
+        1456,
+        912
+       ]
+      ]
+     },
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        1456,
+        912
+       ],
+       [
+        1605,
+        1089
+       ],
+       [
+        1685,
+        1319
+       ],
+       [
+        1662,
+        1434
+       ],
+       [
+        1628,
+        1606
+       ],
+       [
+        1490,
+        1835
+       ],
+       [
+        1399,
+        2007
+       ]
+      ]
+     },
+     {
+      "nombre": "amarillo",
+      "color": "#f6c744",
+      "puntos": [
+       [
+        1559,
+        2408
+       ],
+       [
+        1720,
+        2443
+       ],
+       [
+        1869,
+        2489
+       ]
+      ]
+     },
+     {
+      "nombre": "naranja",
+      "color": "#f5a050",
+      "puntos": [
+       [
+        1662,
+        1434
+       ],
+       [
+        1834,
+        1520
+       ],
+       [
+        1972,
+        1620
+       ]
+      ]
+     },
+     {
+      "nombre": "rojo",
+      "color": "#e25c54",
+      "puntos": [
+       [
+        1605,
+        1089
+       ],
+       [
+        1789,
+        989
+       ],
+       [
+        1972,
+        923
+       ]
+      ]
+     },
+     {
+      "nombre": "verde",
+      "color": "#6ebe78",
+      "puntos": [
+       [
+        757,
+        1061
+       ],
+       [
+        585,
+        998
+       ],
+       [
+        413,
+        952
+       ]
+      ]
+     },
+     {
+      "nombre": "rosado",
+      "color": "#f08ca0",
+      "puntos": [
+       [
+        615,
+        1434
+       ],
+       [
+        447,
+        1390
+       ],
+       [
+        287,
+        1353
+       ]
+      ]
+     },
+     {
+      "nombre": "morado",
+      "color": "#a078cd",
+      "puntos": [
+       [
+        1479,
+        2208
+       ],
+       [
+        1318,
+        2437
+       ],
+       [
+        1146,
+        2609
+       ],
+       [
+        986,
+        2695
+       ]
+      ]
+     },
+     {
+      "nombre": "azul",
+      "color": "#5696de",
+      "puntos": [
+       [
+        1399,
+        2007
+       ],
+       [
+        1582,
+        1984
+       ]
+      ]
+     },
+     {
+      "nombre": "celeste",
+      "color": "#78cdeb",
+      "puntos": [
+       [
+        1789,
+        989
+       ],
+       [
+        1834,
+        745
+       ],
+       [
+        1834,
+        530
+       ]
+      ]
+     }
+    ]
+   },
+   "escenas": {
+    "intro": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.",
+       "en": "Hi! I'm Goma. This notebook is magic: what you learn here comes to life."
+      },
+      {
+       "quien": "goma",
+       "es": "Esta es la primera página de Postales, donde aprendemos inglés.",
+       "en": "This is the first page of Postcards. Here we learn English."
+      },
+      {
+       "quien": "postal",
+       "es": "¡Hola, amigo! Soy Postal.",
+       "en": "Hello, friend! I'm Postal."
+      },
+      {
+       "quien": "goma",
+       "es": "Postal habla en inglés y la página está a lápiz, pero cada misión que terminas la llena de color, ¿empezamos?",
+       "en": "Postal speaks English. The page is in pencil: every mission you finish fills it with color. Shall we start?",
+       "opciones": [
+        {
+         "es": "¡Sí, vamos!",
+         "en": "Yes, let's go!",
+         "ir": "elegir"
+        },
+        {
+         "es": "¿Cómo me muevo?",
+         "en": "How do I move?",
+         "ir": "ayuda"
+        }
+       ]
+      }
+     ]
+    },
+    "ayuda": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!",
+       "en": "Touch the screen and you walk to your finger. You can go anywhere!"
+      },
+      {
+       "quien": "goma",
+       "es": "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.",
+       "en": "Each place has its own colored path. The signs show you which color to follow."
+      },
+      {
+       "quien": "goma",
+       "es": "Los vecinos de esta página perdieron sus palabras, ¡ayúdalos a encontrarlas!",
+       "en": "The neighbors on this page lost their words. Help them find them!"
+      }
+     ],
+     "luego": "elegir"
+    },
+    "elegir": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¿A dónde vamos primero en el valle? Tú decides.",
+       "en": "Where do we go first in the valley? You decide.",
+       "opciones": [
+        {
+         "es": "Al kiosco: las emociones",
+         "en": "To the kiosk: feelings",
+         "destino": "postal-p2-emociones",
+         "icono": "iconos/1f600.svg"
+        },
+        {
+         "es": "Al palo de mango: los colores",
+         "en": "To the mango tree: colors",
+         "destino": "postal-p2-colores",
+         "icono": "iconos/1f7e2.svg"
+        },
+        {
+         "es": "A la orilla del río: las garzas",
+         "en": "To the river bank: the herons",
+         "destino": "postal-p2-rio",
+         "icono": "iconos/garza.svg"
+        }
+       ]
+      }
+     ]
+    },
+    "despues": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?",
+       "en": "Look! Your mission colored the page and a new friend arrived. Where do we go now?"
+      }
+     ]
+    },
+    "puente-cerrado": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "El puente de madera aún está cerrado, así que primero ayudemos a los vecinos del valle y cuidemos el río.",
+       "en": "The wooden bridge is still closed. First let's help the valley neighbors and take care of the river."
+      },
+      {
+       "quien": "postal",
+       "es": "The bridge will open soon!",
+       "en": "¡Pronto se abrirá el puente!"
+      }
+     ]
+    },
+    "puente-abierto": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡El puente se abrió! Pero la página 3 todavía no está lista: pronto.",
+       "en": "The bridge is open! But page 3 isn't ready yet: soon."
+      },
+      {
+       "quien": "postal",
+       "es": "See you soon! Page 3 is coming.",
+       "en": "¡Hasta pronto! Ya viene la página 3."
+      }
+     ]
+    },
+    "dormida": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.",
+       "en": "This drawing is still blank. It gets drawn when you finish the one before it on this path."
+      }
+     ]
+    },
+    "pozo-dormido": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "Termina cualquier misión de un camino y el pozo despertará.",
+       "en": "Finish any mission on a path and the well will wake up."
+      }
+     ]
+    },
+    "rayo": {
+     "lineas": [
+      {
+       "quien": "rayo",
+       "es": "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...",
+       "en": "Mail, mail! I'm Rayo. I carry letters to the next page..."
+      },
+      {
+       "quien": "rayo",
+       "es": "...pero siempre llego tarde: el reloj de la página se detuvo.",
+       "en": "...but I'm always late: the clock on this page stopped."
+      },
+      {
+       "quien": "rayo",
+       "es": "Termina todas las misiones de la página y Postal la voltea.",
+       "en": "Finish all the missions on the page and Postal will turn it."
+      }
+     ]
+    },
+    "caro-pide": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "Hooola... soy Caro: fui despacito hasta el río y vi a una garza muy... muy... ¡cansada!",
+       "en": "Hellooo... I'm Caro. I went slowly to the river and saw a very... very... tired heron!"
+      },
+      {
+       "quien": "caro",
+       "es": "Yo también estoy así y no me sale la palabra, entonces escucha cuál es y tráemela, ¿sí?",
+       "en": "I feel the same and I can't find the word. Listen and bring it to me, okay?"
+      }
+     ]
+    },
+    "caro-otra": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "Mmm... esa no es, ¡pero no pasa nada!, escucha otra vez cómo se siente la garza.",
+       "en": "Hmm... that's not it. That's okay! Listen again to how the heron feels."
+      }
+     ]
+    },
+    "caro-gracias": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "¡Tired!, sí, tired, y ahora la dejo descansar en paz.",
+       "en": "Tired! Yes, tired. Now I'll let her rest in peace."
+      },
+      {
+       "quien": "caro",
+       "es": "Quedó en tu álbum, y esta vez nadie bota basura en su río.",
+       "en": "It's in your album. And this time nobody throws trash in her river."
+      }
+     ]
+    },
+    "caro-listo": {
+     "lineas": [
+      {
+       "quien": "caro",
+       "es": "Tired, tired... las garzas descansan y yo también.",
+       "en": "Tired, tired... herons rest and so do I."
+      }
+     ]
+    },
+    "tito-pide": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "¡Hey, soy Tito! Estoy sembrando matas junto al maizal y quiero pintar el letrero.",
+       "en": "Hey, I'm Tito! I'm planting trees by the cornfield and I want to paint the sign."
+      },
+      {
+       "quien": "tito",
+       "es": "Quiero el color de las hojas, pero se me escapó la palabra, ¿me la traes?",
+       "en": "I want the color of the leaves, but the word escaped. Can you bring it?"
+      }
+     ]
+    },
+    "tito-otra": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "Ese es un color bonito, pero no el de las hojas: ¡intenta otra vez!",
+       "en": "That's a nice color, but not the leaves'. Try again!"
+      }
+     ]
+    },
+    "tito-gracias": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "¡Green! ¡Verde como las matas! Voy a sembrar otra.",
+       "en": "Green! Green like the plants! I'll plant another one."
+      },
+      {
+       "quien": "tito",
+       "es": "Va a tu álbum, ¡gracias, amigo!",
+       "en": "It goes in your album. Thanks, friend!"
+      }
+     ]
+    },
+    "tito-listo": {
+     "lineas": [
+      {
+       "quien": "tito",
+       "es": "Green, green... ¡sembrar es cuidar el río!",
+       "en": "Green, green... planting is taking care of the river!"
+      }
+     ]
+    },
+    "abu-pide": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "Buenas, mijo, soy Abu: cada tarde cuento las garzas que llegan al río, pero hoy se me perdió un número.",
+       "en": "Hello, dear. I'm Abu. Every afternoon I count the herons that come to the river, but today I lost a number."
+      },
+      {
+       "quien": "abu",
+       "es": "Fueron las manos completas: escucha y tráeme el número, que no quiero contar mal.",
+       "en": "It was one full hand. Listen and bring me the number so I don't count wrong."
+      }
+     ]
+    },
+    "abu-otra": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "Casi, mijo, cuenta con los deditos: ¡uno, dos, tres...!, y prueba otra vez.",
+       "en": "Almost, dear. Count on your fingers: one, two, three...! Try again."
+      }
+     ]
+    },
+    "abu-gracias": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "¡Five!, cinco garzas: One, two, three, four, five... ¡qué río tan lindo!",
+       "en": "Five! Five herons. One, two, three, four, five... what a lovely river!"
+      },
+      {
+       "quien": "abu",
+       "es": "Guárdalo en tu álbum; si cuidamos el agua, ellas vuelven.",
+       "en": "Keep it in your album. If we take care of the water, they come back."
+      }
+     ]
+    },
+    "abu-listo": {
+     "lineas": [
+      {
+       "quien": "abu",
+       "es": "Five, five... mañana las cuento otra vez.",
+       "en": "Five, five... tomorrow I'll count them again."
+      }
+     ]
+    },
+    "pua-pide": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "¡Pua, pua, pua!, soy Pua, la artista del platanal, y hoy hago figuras con lo que otros botan.",
+       "en": "Pua, pua, pua! I'm Pua, the artist of the plantain grove. Today I make figures with what others throw away."
+      },
+      {
+       "quien": "pua",
+       "es": "Pero la palabra de mi material se me quedó pegada en el pelo, ¿me ayudas a encontrarla?",
+       "en": "But the word for my material got stuck in my hair. Can you help me find it?"
+      }
+     ]
+    },
+    "pua-otra": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "Ese material también sirve, ¡pero busco otro! Escucha de nuevo.",
+       "en": "That material works too, but I'm looking for another one! Listen again."
+      }
+     ]
+    },
+    "pua-gracias": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "¡Clay!, con la arcilla hago una garza, ¡gracias, artista!",
+       "en": "Clay! With clay I make a heron. Thanks, artist!"
+      },
+      {
+       "quien": "pua",
+       "es": "Va a tu álbum, y el papel viejo lo reciclo, no lo boto.",
+       "en": "It goes in your album. And old paper I recycle, I don't throw it away."
+      }
+     ]
+    },
+    "pua-listo": {
+     "lineas": [
+      {
+       "quien": "pua",
+       "es": "Clay, clay... ¿una garza o una vaca?",
+       "en": "Clay, clay... a heron or a cow?"
+      }
+     ]
+    },
+    "nuez-pide": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "¡Pan calientito!, soy Nuez, la panadera, y hoy hago pan morado con harina de mora...",
+       "en": "Warm bread! I'm Nuez, the baker. Today I'm making purple bread with blackberries..."
+      },
+      {
+       "quien": "nuez",
+       "es": "...pero mi caneca de reciclaje se quedó sin su palabra, ¿me la traes?",
+       "en": "...but my recycling bin lost its word. Can you bring it?"
+      }
+     ]
+    },
+    "nuez-otra": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "Esa palabra es del río, ¡también es bonita! Pero busco la de la caneca.",
+       "en": "That word is from the river, it's nice too! But I'm looking for the bin's word."
+      }
+     ]
+    },
+    "nuez-gracias": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "¡Recycle! Las bolsas van a la caneca, no al río.",
+       "en": "Recycle! Bags go in the bin, not in the river."
+      },
+      {
+       "quien": "nuez",
+       "es": "Queda en tu álbum, ¡gracias, amigo!",
+       "en": "It's in your album. Thank you, friend!"
+      }
+     ]
+    },
+    "nuez-listo": {
+     "lineas": [
+      {
+       "quien": "nuez",
+       "es": "Recycle, recycle... ¿un pancito morado?",
+       "en": "Recycle, recycle... a little purple bun?"
+      }
+     ]
+    },
+    "goma": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¿Te equivocaste? ¡No pasa nada! Soy un borrador: borrar no es perder, es mejorar.",
+       "en": "Did you make a mistake? That's okay! I'm an eraser: erasing isn't losing, it's getting better."
+      },
+      {
+       "quien": "goma",
+       "es": "Equivocarse es parte de aprender: dilo conmigo.",
+       "en": "Mistakes help us learn. Say it with me.",
+       "opciones": [
+        {
+         "es": "I can do it!",
+         "en": "I can do it!"
+        },
+        {
+         "es": "I try again!",
+         "en": "I try again!"
+        }
+       ]
+      },
+      {
+       "quien": "goma",
+       "es": "¡Así se dice! Sigue explorando.",
+       "en": "That's right! Keep exploring."
+      }
+     ]
+    },
+    "postal": {
+     "lineas": [
+      {
+       "quien": "postal",
+       "es": "¡Hola, amigo! ¡Qué bueno verte!",
+       "en": "Hello, friend! Good to see you!"
+      },
+      {
+       "quien": "goma",
+       "es": "Hay misiones por dibujar y vecinos que necesitan ayuda.",
+       "en": "There are missions to draw and neighbors who need help."
+      }
+     ],
+     "luego": "elegir"
+    },
+    "atajo": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!",
+       "en": "Look! A new path got colored. Now it's quicker to get there!"
+      }
+     ]
+    },
+    "bienvenida": {
+     "lineas": [
+      {
+       "quien": "goma",
+       "es": "¡Mira, Postal!, un valle con un río y dos puentes de madera: aquí viven las garzas.",
+       "en": "Look, Postal! A valley with a river and two wooden bridges. The herons live here."
+      },
+      {
+       "quien": "postal",
+       "es": "Wow! Let's help our neighbors and take care of the river.",
+       "en": "¡Guau! Ayudemos a los vecinos y cuidemos el río."
+      },
+      {
+       "quien": "goma",
+       "es": "Recuerda: la basura va en la caneca del kiosco, nunca al agua.",
+       "en": "Remember: trash goes in the bin at the kiosk, never in the water."
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "idiomaHistoria": "es-US",
+ "heroes": [
+  {
+   "id": "tavi",
+   "nombre": "Coco",
+   "imagen": "personajes/heroe-1.webp",
+   "ancho": 76,
+   "saludo": {
+    "es": "¡Hola! Soy Coco.",
+    "en": "Hello! I'm Coco."
+   },
+   "anclas": {
+    "cabeza": {
+     "x": 0.5,
+     "y": 0.16,
+     "escala": 1
+    },
+    "cara": {
+     "x": 0.5,
+     "y": 0.47,
+     "escala": 0.95
+    },
+    "cuello": {
+     "x": 0.5,
+     "y": 0.88,
+     "escala": 0.85
+    },
+    "espalda": {
+     "x": 0.5,
+     "y": 0.6,
+     "escala": 1
+    }
+   },
+   "alto": 92
+  },
+  {
+   "id": "mika",
+   "nombre": "Nube",
+   "imagen": "personajes/heroe-2.webp",
+   "ancho": 96,
+   "saludo": {
+    "es": "¡Hola! Soy Nube.",
+    "en": "Hello! I'm Nube."
+   },
+   "anclas": {
+    "cabeza": {
+     "x": 0.58,
+     "y": 0.04,
+     "escala": 0.85
+    },
+    "cara": {
+     "x": 0.56,
+     "y": 0.36,
+     "escala": 0.85
+    },
+    "cuello": {
+     "x": 0.56,
+     "y": 0.84,
+     "escala": 0.8
+    },
+    "espalda": {
+     "x": 0.5,
+     "y": 0.58,
+     "escala": 1
+    }
+   },
+   "alto": 73
+  },
+  {
+   "id": "bruno",
+   "nombre": "Rulo",
+   "imagen": "personajes/heroe-3.webp",
+   "ancho": 64,
+   "saludo": {
+    "es": "¡Hola! Soy Rulo.",
+    "en": "Hello! I'm Rulo."
+   },
+   "anclas": {
+    "cabeza": {
+     "x": 0.52,
+     "y": 0.2,
+     "escala": 1
+    },
+    "cara": {
+     "x": 0.52,
+     "y": 0.46,
+     "escala": 0.95
+    },
+    "cuello": {
+     "x": 0.52,
+     "y": 0.74,
+     "escala": 0.9
+    },
+    "espalda": {
+     "x": 0.5,
+     "y": 0.6,
+     "escala": 1
+    }
+   },
+   "alto": 109
+  }
+ ],
+ "estelas": [
+  {
+   "id": "oro",
+   "estrellas": 0,
+   "colores": [
+    "#fff3a6",
+    "#ffd95a"
+   ]
+  },
+  {
+   "id": "menta",
+   "estrellas": 8,
+   "colores": [
+    "#b6fff0",
+    "#19c6b1"
+   ]
+  },
+  {
+   "id": "rosa",
+   "estrellas": 18,
+   "colores": [
+    "#ffd0e6",
+    "#ff5fa2"
+   ]
+  },
+  {
+   "id": "arcoiris",
+   "estrellas": 28,
+   "colores": [
+    "#ff5f6d",
+    "#ffc371",
+    "#fff36b",
+    "#6bffb0",
+    "#6bc5ff",
+    "#c58bff"
+   ]
+  }
+ ],
+ "ayudas": {
+  "memoria-tutorial": {
+   "es": "¡Iguales! Ahora tú.",
+   "en": "They match! Your turn."
+  },
+  "memoria-pista1": {
+   "es": "Escucha bien: cada dibujo tiene su palabra.",
+   "en": "Listen: every picture has its word."
+  },
+  "memoria-pista2": {
+   "es": "Mira, por aquí.",
+   "en": "Look, over here."
+  },
+  "atrapa-inicio": {
+   "es": "Atrapa la palabra que te digo.",
+   "en": "Catch the word I say."
+  },
+  "vestidor-pronto": {
+   "es": "¡Pronto! Sigue llenando la página.",
+   "en": "Soon! Keep filling the page."
+  },
+  "entrada-quien": {
+   "es": "¿Quién va a jugar?",
+   "en": "Who is going to play?"
+  },
+  "entrada-busca": {
+   "es": "Busca tu cara",
+   "en": "Find your face"
+  },
+  "entrada-clave": {
+   "es": "Toca tus tres dibujos",
+   "en": "Touch your three pictures"
+  },
+  "entrada-errado": {
+   "es": "Esas no son, pero prueba otra vez con calma",
+   "en": "Not those. Try again, calmly"
+  },
+  "entrada-descanso": {
+   "es": "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto",
+   "en": "Goma needs a rest. Find your card or ask a grown-up for help"
+  },
+  "entrada-ayuda": {
+   "es": "Goma necesita un descanso, por eso pídele ayuda a tu profe",
+   "en": "Goma needs a rest. Ask your teacher for help"
+  },
+  "entrada-hola": {
+   "es": "¡Hola! Vamos al cuaderno",
+   "en": "Hello! Let's go to the notebook"
+  },
+  "entrada-unir": {
+   "es": "¿Este camino lo recorriste tú?",
+   "en": "Did you walk this path?"
+  },
+  "entrada-contadas": {
+   "es": "Goma sumó tu avance",
+   "en": "Goma added up your progress"
+  },
+  "entrada-sin-red": {
+   "es": "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!",
+   "en": "To use your card you need internet once. Meanwhile, let's play!"
+  },
+  "entrada-materia": {
+   "es": "¿Qué quieres aprender hoy?",
+   "en": "What do you want to learn today?"
+  }
+ },
+ "imagenes": {
+  "portada": "personajes/postal-saludar.webp",
+  "fiesta": "personajes/postal-celebrar.webp"
+ },
+ "accesorios": [
+  {
+   "id": "bufanda",
+   "nombre": {
+    "es": "Bufanda de rayas",
+    "en": "Striped scarf"
+   },
+   "ranura": "cuello",
+   "estrellas": 1,
+   "imagen": "accesorios/bufanda.webp",
+   "punto": [
+    0.5,
+    0.2
+   ],
+   "ancho": 0.6
+  },
+  {
+   "id": "gafas-estrella",
+   "nombre": {
+    "es": "Gafas de estrella",
+    "en": "Star glasses"
+   },
+   "ranura": "cara",
+   "estrellas": 6,
+   "imagen": "accesorios/gafas-estrella.webp",
+   "punto": [
+    0.43,
+    0.5
+   ],
+   "ancho": 0.66
+  },
+  {
+   "id": "antena-luciernaga",
+   "nombre": {
+    "es": "Antena con luciérnaga",
+    "en": "Firefly antenna"
+   },
+   "ranura": "cabeza",
+   "estrellas": 12,
+   "imagen": "accesorios/antena-luciernaga.webp",
+   "punto": [
+    0.37,
+    0.4
+   ],
+   "ancho": 1.05
+  },
+  {
+   "id": "capa-hojas",
+   "nombre": {
+    "es": "Capa de hojas",
+    "en": "Leaf cape"
+   },
+   "ranura": "espalda",
+   "estrellas": 20,
+   "imagen": "accesorios/capa-hojas.webp",
+   "punto": [
+    0.5,
+    0.2
+   ],
+   "ancho": 1.1
+  },
+  {
+   "id": "corona-flores",
+   "nombre": {
+    "es": "Corona de flores",
+    "en": "Flower crown"
+   },
+   "ranura": "cabeza",
+   "estrellas": 24,
+   "imagen": "accesorios/corona-flores.webp",
+   "punto": [
+    0.5,
+    0.5
+   ],
+   "ancho": 0.8
+  },
+  {
+   "id": "mochila-cohete",
+   "nombre": {
+    "es": "Mochila cohete",
+    "en": "Rocket backpack"
+   },
+   "ranura": "espalda",
+   "estrellas": 30,
+   "imagen": "accesorios/mochila-cohete.webp",
+   "punto": [
+    0.5,
+    0.45
+   ],
+   "ancho": 1.05
+  }
+ ],
+ "voz": {
+  "es": {
+   "...pero mi caneca de reciclaje se quedó sin su palabra, ¿me la traes?": "voz/es-36d65b50c853.mp3",
+   "...pero se me fue rodando la palabra de mi juguete redondo, ¿me la traes?": "voz/es-be3324a241cf.mp3",
+   "...pero siempre llego tarde: el reloj de la página se detuvo.": "voz/es-4c1b12a29aeb.mp3",
+   "...y hoy se me perdió un número que está más adelante; escucha bien cuál es.": "voz/es-c3f1c7c8457e.mp3",
+   "Atrapa la orden que escuchas.": "voz/es-9fa0521312cc.mp3",
+   "Atrapa la palabra que te digo.": "voz/es-e79ab2c891a3.mp3",
+   "Atrapa la parte de la cara que escuchas.": "voz/es-c770ea959f52.mp3",
+   "Atrapa lo que escuchas: palabras nuevas y de antes.": "voz/es-da4e8d785d28.mp3",
+   "Ball, ball... ¿jugamos?": "voz/es-42ee20d11801.mp3",
+   "Buenas, amigo, soy Abu y llevo cien años contando las piedras del camino...": "voz/es-c058c7939ff6.mp3",
+   "Buenas, mijo, soy Abu: cada tarde cuento las garzas que llegan al río, pero hoy se me perdió un número.": "voz/es-f98fd40560f1.mp3",
+   "Busca tu cara": "voz/es-e3a12969482e.mp3",
+   "Cada lugar tiene su camino de color y los letreros te muestran qué color seguir.": "voz/es-b3563b1624d4.mp3",
+   "Casi, mijo, cuenta con los deditos: ¡uno, dos, tres...!, y prueba otra vez.": "voz/es-3e9a3e23b9cf.mp3",
+   "Clay, clay... ¿una garza o una vaca?": "voz/es-8a92ec88e581.mp3",
+   "Como la palabra rodó por este camino, escúchala y tráemela, por favor.": "voz/es-e8538f2054cc.mp3",
+   "Con mi nose huelo las frutas, ¿y tú, qué hueles?": "voz/es-6647a5d7e0a6.mp3",
+   "Cuando termines todas las misiones de esta página, Postal la voltea y aparece la siguiente.": "voz/es-ad6aade66331.mp3",
+   "Cuenta las estrellas y dilo en inglés, ¡pues cada intento cuenta!": "voz/es-f897bc1868bd.mp3",
+   "El puente de madera aún está cerrado, así que primero ayudemos a los vecinos del valle y cuidemos el río.": "voz/es-75d76be9ac04.mp3",
+   "Equivocarse es parte de aprender: dilo conmigo.": "voz/es-dfe6960d72ad.mp3",
+   "Esa palabra es del río, ¡también es bonita! Pero busco la de la caneca.": "voz/es-a08d32ac3777.mp3",
+   "Esas no son, pero prueba otra vez con calma": "voz/es-0a574edfc355.mp3",
+   "Escucha bien: cada dibujo tiene su palabra.": "voz/es-efaf5aadd854.mp3",
+   "Escucha cuántos te pido y tócalos mientras Postal cuenta contigo.": "voz/es-eace1cb2a114.mp3",
+   "Escucha cómo se siente y toca la carita.": "voz/es-42eea7e5dbce.mp3",
+   "Escucha el color del mango y tócalo.": "voz/es-7a3ca2404b6c.mp3",
+   "Escucha el color y tócalo.": "voz/es-086a5cab99bf.mp3",
+   "Escucha el número y toca el dibujo con esas estrellas.": "voz/es-f7bfa0089f0c.mp3",
+   "Escucha el número y toca las estrellas.": "voz/es-66bcde8cbbaf.mp3",
+   "Escucha el saludo y toca el dibujo.": "voz/es-fd04a49ee98a.mp3",
+   "Escucha la orden y toca el dibujo.": "voz/es-f964c1ed0fdf.mp3",
+   "Escucha y dilo tú, como Postal, ¡porque cada intento cuenta!": "voz/es-1eb9381aa338.mp3",
+   "Escucha y toca el juguete.": "voz/es-75120a2df604.mp3",
+   "Escucha y toca el material.": "voz/es-343d59866e2c.mp3",
+   "Escucha y toca la forma o el tamaño.": "voz/es-a2bf7b5d7ba1.mp3",
+   "Escucha y toca la parte de la cara.": "voz/es-41d156c25c2c.mp3",
+   "Escucha y toca lo que hay junto al río.": "voz/es-d3a8ed79406d.mp3",
+   "Ese es otro juguete, ¡también es bonito! Pero busco el redondo que rebota.": "voz/es-e22a58aaa993.mp3",
+   "Ese es un color bonito, pero no el de las hojas: ¡intenta otra vez!": "voz/es-a4a59861b224.mp3",
+   "Ese material también sirve, ¡pero busco otro! Escucha de nuevo.": "voz/es-7f40d6ff46e7.mp3",
+   "Esta es la primera página de Postales, donde aprendemos inglés.": "voz/es-920bbccafa84.mp3",
+   "Este dibujo todavía está en blanco porque se dibuja cuando termines el que está antes en este camino.": "voz/es-e53cd8b0a9c3.mp3",
+   "Este es el pozo de los recuerdos: gira dos cartas y busca las que van juntas.": "voz/es-893f67ed543c.mp3",
+   "Este es el pozo del río: gira dos cartas y busca las que van juntas.": "voz/es-395ca583fbca.mp3",
+   "Five, five... mañana las cuento otra vez.": "voz/es-dc63785d8b31.mp3",
+   "Fueron las manos completas: escucha y tráeme el número, que no quiero contar mal.": "voz/es-77682b1f82ad.mp3",
+   "Gira dos cartas: busca el dibujo y su saludo.": "voz/es-cd1344e3a01e.mp3",
+   "Gira dos cartas: busca el juguete y su nombre.": "voz/es-e887958f36e2.mp3",
+   "Gira dos cartas: busca el material y su nombre.": "voz/es-2693f9682d82.mp3",
+   "Gira dos cartas: busca la carita y su palabra.": "voz/es-5a73630df4d0.mp3",
+   "Goma necesita un descanso, así que busca tu tarjeta o pídele ayuda a un adulto": "voz/es-05a91553c4d1.mp3",
+   "Goma necesita un descanso, por eso pídele ayuda a tu profe": "voz/es-2613eb7da4b3.mp3",
+   "Goma sumó tu avance": "voz/es-0b957e48aea3.mp3",
+   "Good morning, good morning... la digo despacito para que no se me olvide.": "voz/es-160897b24716.mp3",
+   "Green, green... ¡sembrar es cuidar el río!": "voz/es-aa6da041fd07.mp3",
+   "Guárdalo en tu álbum, porque un número nunca sobra.": "voz/es-213e5d5766db.mp3",
+   "Guárdalo en tu álbum; si cuidamos el agua, ellas vuelven.": "voz/es-84b30d9739b0.mp3",
+   "Hay misiones por dibujar y vecinos que necesitan ayuda.": "voz/es-8f34dcafda25.mp3",
+   "Hooola... soy Caro: fui despacito hasta el río y vi a una garza muy... muy... ¡cansada!": "voz/es-e55ff056b9d1.mp3",
+   "Hooola..., soy Caro; voy despacito, despacito... y me levanté tan tarde que olvidé cómo se saluda en la mañana.": "voz/es-c9285cb00a61.mp3",
+   "I can do it!": "voz/es-96af93ebf27a.mp3",
+   "I try again!": "voz/es-d852b3e0be74.mp3",
+   "La guardé en tu álbum, ¡gracias por tomarte tu tiempo conmigo!": "voz/es-cc7a54ae7283.mp3",
+   "La palabra está más adelante, en este camino, así que escucha cuál es y tráemela, ¿sí?": "voz/es-f7d7adce67e6.mp3",
+   "Los colores pasan volando, así que atrapa el que escuchas.": "voz/es-d915bca2ea65.mp3",
+   "Los vecinos de esta página perdieron sus palabras, ¡ayúdalos a encontrarlas!": "voz/es-47e8611d480a.mp3",
+   "Mientras los colores caen del árbol, atrapa el que escuchas.": "voz/es-c16d24e6b4a0.mp3",
+   "Mira el color y dilo en inglés, ¡que cada intento cuenta!": "voz/es-5a88aac3558f.mp3",
+   "Mira el color y dilo: It's green; ¡cada intento cuenta!": "voz/es-bab295adc55e.mp3",
+   "Mira el juguete y dilo en inglés, ¡que cada intento cuenta!": "voz/es-1aa1635e7194.mp3",
+   "Mira el material y dilo en inglés, ¡porque cada intento cuenta!": "voz/es-1f35038c42f2.mp3",
+   "Mira la carita y dilo: I am happy; ¡cada intento cuenta!": "voz/es-4843b8f2018f.mp3",
+   "Mira y dilo en inglés, ¡pues cada intento cuenta!": "voz/es-3021d78a531f.mp3",
+   "Mira, por aquí.": "voz/es-c061d6a02e29.mp3",
+   "Mmm, ese es otro número, pero los sabios también se equivocan, así que escucha de nuevo, con calma.": "voz/es-041a6719a0ed.mp3",
+   "Mmm... esa no es, ¡no pasa nada!, porque yo también me equivoco; escucha otra vez.": "voz/es-860d7680d5e5.mp3",
+   "Mmm... esa no es, ¡pero no pasa nada!, escucha otra vez cómo se siente la garza.": "voz/es-26ebd5f7bd52.mp3",
+   "One, two, three... ¿cuentas conmigo?": "voz/es-e696885dd9eb.mp3",
+   "Para usar tu tarjeta hace falta internet una vez, pero mientras tanto, ¡a jugar!": "voz/es-265acc9f5d3c.mp3",
+   "Pero la palabra de mi material se me quedó pegada en el pelo, ¿me ayudas a encontrarla?": "voz/es-38b00b2027d7.mp3",
+   "Postal habla en inglés y la página está a lápiz, pero cada misión que terminas la llena de color, ¿empezamos?": "voz/es-0ee66109b18c.mp3",
+   "Queda en tu álbum, ¡gracias, amigo!": "voz/es-f0a64d43fc17.mp3",
+   "Quedó en tu álbum, y esta vez nadie bota basura en su río.": "voz/es-b3dd1acb6f74.mp3",
+   "Quiero el color de las hojas, pero se me escapó la palabra, ¿me la traes?": "voz/es-b6facf0f16e5.mp3",
+   "Recuerda: la basura va en la caneca del kiosco, nunca al agua.": "voz/es-b7caa7bb88d7.mp3",
+   "Recycle, recycle... ¿un pancito morado?": "voz/es-e75d140128c4.mp3",
+   "Se me perdió la palabra de lo que uso para oler, ¿me la buscas en este camino?": "voz/es-860c631a79ab.mp3",
+   "See you soon! Page 3 is coming.": "voz/es-5fcf0e3f10b9.mp3",
+   "Termina cualquier misión de un camino y el pozo despertará.": "voz/es-f9d225b0fa77.mp3",
+   "Termina todas las misiones de la página y Postal la voltea.": "voz/es-e415b97bff8f.mp3",
+   "The bridge will open soon!": "voz/es-f49442513c7c.mp3",
+   "Tired, tired... las garzas descansan y yo también.": "voz/es-e33917da9866.mp3",
+   "Toca la pantalla y caminas hasta tu dedo: ¡puedes ir a donde quieras!": "voz/es-a8a939b53922.mp3",
+   "Toca tu cara y dilo en inglés, ¡porque cada intento cuenta!": "voz/es-b979c396be0b.mp3",
+   "Toca tus tres dibujos": "voz/es-ad4597927e11.mp3",
+   "Toma, va para tu álbum, ¡y gracias por ayudarme!": "voz/es-14c0e6bc2a49.mp3",
+   "Va a tu álbum, y el papel viejo lo reciclo, no lo boto.": "voz/es-d689b89256ce.mp3",
+   "Va a tu álbum, ¡gracias, amigo!": "voz/es-817e72f7c605.mp3",
+   "Wow! Let's help our neighbors and take care of the river.": "voz/es-99a2897a50c2.mp3",
+   "Ya está en tu álbum, ¡porque escuchaste con mucha atención!": "voz/es-5f62714161cd.mp3",
+   "Yo también estoy así y no me sale la palabra, entonces escucha cuál es y tráemela, ¿sí?": "voz/es-cad05b46a2b0.mp3",
+   "¡Así se dice! Sigue explorando.": "voz/es-a08fd87be825.mp3",
+   "¡Ball! ¡Mi ball! Ya podemos jugar.": "voz/es-53bc692fb132.mp3",
+   "¡Clay!, con la arcilla hago una garza, ¡gracias, artista!": "voz/es-6a6c590777a7.mp3",
+   "¡Correo, correo!, soy Rayo y llevo cartas a la página siguiente...": "voz/es-255b497303fb.mp3",
+   "¡El puente se abrió! Pero la página 3 todavía no está lista: pronto.": "voz/es-4b29200bf650.mp3",
+   "¡Esa es! ¡Good morning! Ya puedo saludar al sol.": "voz/es-5782fc380986.mp3",
+   "¡Five!, cinco garzas: One, two, three, four, five... ¡qué río tan lindo!": "voz/es-0c5d7db72683.mp3",
+   "¡Frutas, frutas frescas!, soy Púa... pero hoy no huelo nada, ¡nada de nada!": "voz/es-43eb2b0b658c.mp3",
+   "¡Green! ¡Verde como las matas! Voy a sembrar otra.": "voz/es-2016f61af732.mp3",
+   "¡Hey, soy Tito! Estoy sembrando matas junto al maizal y quiero pintar el letrero.": "voz/es-d8bf0176fcae.mp3",
+   "¡Hola! Soy Coco.": "voz/es-e04635669173.mp3",
+   "¡Hola! Soy Nube.": "voz/es-dd4e926a9e6f.mp3",
+   "¡Hola! Soy Rulo.": "voz/es-881f27b28bdc.mp3",
+   "¡Hola! Vamos al cuaderno": "voz/es-edc609686157.mp3",
+   "¡Hola!, soy Goma, y este cuaderno es mágico: lo que aprendes aquí cobra vida.": "voz/es-89f1bfa6e406.mp3",
+   "¡Hola!, soy Tito; mi sombrero tenía un color muy bonito... ¡y olvidé cómo se llama!": "voz/es-070b5e845719.mp3",
+   "¡Hola, amigo! Soy Postal.": "voz/es-adef27261b71.mp3",
+   "¡Hola, amigo! ¡Pronto, la página siguiente!": "voz/es-9b4a5f4762e7.mp3",
+   "¡Hola, amigo! ¡Qué bueno verte!": "voz/es-62ebcac5edab.mp3",
+   "¡Iguales! Ahora tú.": "voz/es-acbb455e7f35.mp3",
+   "¡La página está llena! Postal voltea la hoja y aparece la página 2.": "voz/es-b66158ce7b67.mp3",
+   "¡Lo lograste! ¡Vamos al valle!": "voz/es-d95b4082bd47.mp3",
+   "¡Mira!, se coloreó un camino nuevo, ¡y ahora es más corto llegar!": "voz/es-2ec1e4f7bed9.mp3",
+   "¡Mira!, tu misión coloreó la página y llegó un amigo nuevo, ¿a dónde vamos ahora?": "voz/es-7279eaf27ae3.mp3",
+   "¡Mira, Postal!, un valle con un río y dos puentes de madera: aquí viven las garzas.": "voz/es-c69b82ab19cf.mp3",
+   "¡Nose! ¡Esa es! Mmm... ¡qué rico huelen mis frutas!": "voz/es-b4166f851671.mp3",
+   "¡Pan calientito!, soy Nuez, la panadera, y hoy hago pan morado con harina de mora...": "voz/es-b9d9e40e35b8.mp3",
+   "¡Pan calientito!, soy Nuez, la panadera, y quiero jugar en el recreo...": "voz/es-259c4d38aef1.mp3",
+   "¡Pronto! Sigue llenando la página.": "voz/es-c78de387c55e.mp3",
+   "¡Pua, pua, pua!, soy Pua, la artista del platanal, y hoy hago figuras con lo que otros botan.": "voz/es-676618025bc3.mp3",
+   "¡Recycle! Las bolsas van a la caneca, no al río.": "voz/es-a67c6335864f.mp3",
+   "¡Red como mi sombrero! Cuando lo veas, acuérdate de mí.": "voz/es-9597caeca586.mp3",
+   "¡Red! ¡Mi sombrero es red! ¡Qué bonito se ve!": "voz/es-f2cd08e6537f.mp3",
+   "¡Sí, vamos!": "voz/es-e7db1cdd8728.mp3",
+   "¡Three! One, two, three... ¡ya puedo seguir contando!": "voz/es-16ac4f13a284.mp3",
+   "¡Tired!, sí, tired, y ahora la dejo descansar en paz.": "voz/es-16b58f286d5f.mp3",
+   "¡Uy!, ese no es el color de mi sombrero, ¡pero no pasa nada!; escucha otra vez y prueba otro.": "voz/es-703ae5fb280b.mp3",
+   "¡Uy, con eso no huelo! No importa: escucha otra vez y prueba con otra.": "voz/es-19c110e8a249.mp3",
+   "¿A dónde vamos primero en el valle? Tú decides.": "voz/es-e4193a26a186.mp3",
+   "¿A dónde vamos primero? Tú decides.": "voz/es-746c8a65ad54.mp3",
+   "¿Cómo me muevo?": "voz/es-95ee8786bb2f.mp3",
+   "¿Este camino lo recorriste tú?": "voz/es-f4e3fd3c53a0.mp3",
+   "¿Quién va a jugar?": "voz/es-4de3f30f5265.mp3",
+   "¿Qué quieres aprender hoy?": "voz/es-d5757742694e.mp3",
+   "¿Te equivocaste? ¡No pasa nada! Soy un borrador: borrar no es perder, es mejorar.": "voz/es-f0b12aa72dec.mp3"
+  },
+  "en": {
+   "Hello!": "voz/en-9f382e92dc39.mp3",
+   "To the colors: yellow path": "voz/en-4acf62f9fae4.mp3",
+   "To the greetings: pink path": "voz/en-8f9aaaa93f52.mp3",
+   "To the kiosk: feelings": "voz/en-436b24087326.mp3",
+   "To the mango tree: colors": "voz/en-faa0c25a5e1b.mp3",
+   "To the numbers: red path": "voz/en-138835212ab1.mp3",
+   "To the river bank: the herons": "voz/en-21ca001a84a9.mp3",
+   "ball": "voz/en-a42893b22369.mp3",
+   "bee": "voz/en-a55b25d4e1f8.mp3",
+   "big": "voz/en-fb7d3880b91c.mp3",
+   "bike": "voz/en-3ad840600eb8.mp3",
+   "bird": "voz/en-a65627a50574.mp3",
+   "blue": "voz/en-070e66987d95.mp3",
+   "butterfly": "voz/en-c6e5b3d820a6.mp3",
+   "car": "voz/en-349ecd41b235.mp3",
+   "circle": "voz/en-97f28ca18916.mp3",
+   "clay": "voz/en-e00935a7fba0.mp3",
+   "crayon": "voz/en-e06614afc8c3.mp3",
+   "down": "voz/en-4b8aaec7cdbd.mp3",
+   "ears": "voz/en-349dfbce4437.mp3",
+   "excited": "voz/en-90e809484d98.mp3",
+   "eyes": "voz/en-dc2d06ebf803.mp3",
+   "five": "voz/en-7d2c1c70f6e9.mp3",
+   "flower": "voz/en-7993d237a96f.mp3",
+   "four": "voz/en-e57849681bfa.mp3",
+   "frog": "voz/en-6692f86d2636.mp3",
+   "good morning": "voz/en-508dd4c63517.mp3",
+   "good night": "voz/en-a923d19100b6.mp3",
+   "goodbye": "voz/en-4c8dc648d614.mp3",
+   "green": "voz/en-4eab4260bd31.mp3",
+   "happy": "voz/en-7c2710282b5a.mp3",
+   "head": "voz/en-a3554bdc2d8b.mp3",
+   "hello": "voz/en-256f2b4ba5c7.mp3",
+   "heron": "voz/en-562675a71b9a.mp3",
+   "kite": "voz/en-8f9424efcc59.mp3",
+   "listen": "voz/en-fb93af667f57.mp3",
+   "look": "voz/en-836699f56d84.mp3",
+   "mouth": "voz/en-13d6b3d7528d.mp3",
+   "nose": "voz/en-eaf32e14000b.mp3",
+   "one": "voz/en-e39ad7c20959.mp3",
+   "orange": "voz/en-bede1b9ca881.mp3",
+   "owl": "voz/en-18c7844c7449.mp3",
+   "paint": "voz/en-70e8f8d7a395.mp3",
+   "paper": "voz/en-568b3f07f310.mp3",
+   "playdough": "voz/en-57505b8b94ba.mp3",
+   "purple": "voz/en-49b2b7102a35.mp3",
+   "recycle": "voz/en-b9ddc7a598fd.mp3",
+   "red": "voz/en-682ee3c7c52e.mp3",
+   "river": "voz/en-e0e379c2bd02.mp3",
+   "sad": "voz/en-0a44e4e9a810.mp3",
+   "scared": "voz/en-5549dc5c9e66.mp3",
+   "scissors": "voz/en-28ac0e192193.mp3",
+   "sit down": "voz/en-21cb16c2b0c4.mp3",
+   "small": "voz/en-61103610e9ff.mp3",
+   "square": "voz/en-45d6463fedc3.mp3",
+   "stand up": "voz/en-0da6c00bd848.mp3",
+   "surprised": "voz/en-f17a756a33d8.mp3",
+   "teddy bear": "voz/en-f9e9edcb3279.mp3",
+   "three": "voz/en-a7b540df54e2.mp3",
+   "tired": "voz/en-ee87fad2531d.mp3",
+   "tree": "voz/en-ec2bbfa1d9fd.mp3",
+   "triangle": "voz/en-f29a30d5809d.mp3",
+   "two": "voz/en-396ae0975546.mp3",
+   "up": "voz/en-2ec246a97d6d.mp3",
+   "yellow": "voz/en-592abb72c967.mp3"
+  }
+ }
+}
