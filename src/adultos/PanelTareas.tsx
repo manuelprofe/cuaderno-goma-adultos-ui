@@ -91,7 +91,7 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
                     <span>{j?.titulo ?? t.mision_id}</span>
                     <span className="meta">
                       {c ? `${c.materia} · ` : ''}
-                      {t.hasta ? (vigente ? `entrega ${fechaCorta(t.hasta)}` : `venció el ${fechaCorta(t.hasta)}`) : 'sin fecha de entrega'}
+                      {t.hasta ? (vigente ? `Entrega ${fechaCorta(t.hasta)}` : `Venció el ${fechaCorta(t.hasta)}`) : 'Sin fecha de entrega'}
                     </span>
                   </span>
                   <span className={si.length === ninos.length && ninos.length ? 'tarea__cuenta tarea__cuenta--todos' : 'tarea__cuenta'}>
@@ -102,7 +102,7 @@ export function TareasGrupo({ grupo, ninos, sinRed }: { grupo: GrupoDoc; ninos: 
                 {abiertaAqui && (
                   <div className="tarea__detalle">
                     <p>
-                      <strong>Ya la jugaron:</strong> {si.length ? si.map((n) => n.apodo).join(', ') : 'todavía nadie.'}
+                      <strong>Ya la jugaron:</strong> {si.length ? si.map((n) => n.apodo).join(', ') : 'Todavía nadie.'}
                     </p>
                     {no.length > 0 && (
                       <p>

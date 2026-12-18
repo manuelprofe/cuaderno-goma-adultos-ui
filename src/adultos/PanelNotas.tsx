@@ -727,7 +727,7 @@ export function PanelNotas({
                   title="Cambiar entre coma y punto decimal al copiar para Web Colegios"
                   onClick={() => setSeparadorCopia((s) => (s === ',' ? '.' : ','))}
                 >
-                  Decimal: {separadorCopia === ',' ? 'coma (4,5)' : 'punto (4.5)'}
+                  Decimal: {separadorCopia === ',' ? 'Coma (4,5)' : 'Punto (4.5)'}
                 </button>
 
                 <Boton icono="imprimir" onClick={() => window.print()}>

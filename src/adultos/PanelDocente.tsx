@@ -9,7 +9,7 @@ import { AvisoEncabezado, Boton, Encabezado, Enlace, Panel, RejillaTarjetas, Tar
 import { Campo, CampoOpciones, Cargado, Confirmar, textoAccion, useCarga, useTitulo } from './comun';
 import { agregarNinos, apodosDe, cambiarPin, cargarGrupos, cartillaDeGrupo, cargarNinos, cargarPaquete, crearMiGrupo, GRADOS, hoyCo, ponerAutorizacion, ponerPersonaje, reconocidosHoy, archivarNino, archivarGrupo, gruposArchivados, URL_PUBLICA, type GrupoDoc, type Nino, type Paquete } from './docente';
 import { Cara, ConCortina, fechaCorta, useAhora } from './docenteComun';
-import { darEstrellas, deshacer, olvidarRechazo, useCola, type Motivo } from './estrellas';
+import { darEstrellas, deshacer, NOMBRE_ESTELA, olvidarRechazo, useCola, type Motivo } from './estrellas';
 import { Calcomania } from '../Calcomania';
 import { Icono } from './Icono';
 import { Tarjetas, ListaEstrellas } from './Imprimibles';
@@ -885,7 +885,7 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
             <p className="meta">
               Marque la autorización de cada niño para que pueda entrar, y tenga en cuenta que el PIN solo se ve al imprimir:{' '}
               <Enlace ruta={rutaGrupo(grupo.id, '/tarjetas')} className="enlace">
-                imprimir tarjetas
+                Imprimir tarjetas
               </Enlace>
               .
             </p>
@@ -897,13 +897,6 @@ function AgregarNinos({ grupo, ninos, paquete, sinRed, alListo, campo }: { grupo
 }
 
 // ---------------------------------------------------------------- Dar calcomanías
-
-const NOMBRE_MOTIVO: Record<Motivo, string> = {
-  participar: 'participar',
-  colaborar: 'colaborar',
-  buen_companero: 'buen compañero',
-  superacion: 'superación',
-};
 
 function Estrellas({ grupo, ninos, paquete }: { grupo: GrupoDoc; ninos: Nino[]; paquete: Paquete }) {
   useTitulo(`Calcomanías · ${grupo.nombre}`);
@@ -1012,7 +1005,7 @@ function Estrellas({ grupo, ninos, paquete }: { grupo: GrupoDoc; ninos: Nino[]; 
           {avisos.map((a) => (
             <p key={a.accion} className="aviso-estrella">
               <span>
-                {quien(a)}: {NOMBRE_MOTIVO[a.motivo]}
+                {quien(a)}: {NOMBRE_ESTELA[a.motivo]}
               </span>
               <button type="button" className="boton boton--texto" onClick={() => deshacer(a.accion)}>
                 Deshacer

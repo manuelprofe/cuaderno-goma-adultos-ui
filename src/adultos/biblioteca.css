@@ -233,7 +233,6 @@
 .bib-guardados__tipo {
   font: 600 12px / 1.2 var(--f-marca);
   color: var(--a-texto-2);
-  text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .bib-guardados__titulo {

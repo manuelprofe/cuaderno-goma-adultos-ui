@@ -307,7 +307,6 @@ a.plan-recurso--proyectar:hover { background: var(--a-tinta-activa); }
 .plan-guion__fase {
   font: 700 var(--t-meta) / 1 var(--f-marca);
   color: var(--a-texto-2);
-  text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .plan-guion__min {

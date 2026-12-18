@@ -74,7 +74,7 @@ function Resumen({ lista }: { lista: Entrega[] }) {
       {docentes.map((d) => {
         const suyas = lista.filter((e) => e.docente_nombre === d);
         const porRevisar = suyas.filter((e) => e.estado === 'por-revisar').length;
-        return <Fila key={d} icono="cuenta" titulo={d} detalle={`${suyas.length} ${suyas.length === 1 ? 'entregada' : 'entregadas'}${porRevisar ? ` · ${porRevisar} por revisar` : ' · todas revisadas'}`} />;
+        return <Fila key={d} icono="cuenta" titulo={d} detalle={`${suyas.length} ${suyas.length === 1 ? 'entregada' : 'entregadas'}${porRevisar ? ` · ${porRevisar} por revisar` : ' · Todas revisadas'}`} />;
       })}
     </Panel>
   );

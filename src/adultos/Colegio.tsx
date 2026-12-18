@@ -39,7 +39,7 @@ export function UsoYAvance() {
   return (
     <div className="tablero-uso tablero">
       <div className="cabeza-pagina">
-        <Encabezado titulo="Uso y avance" meta={`${hoy} · se actualiza solo · ${hora}`} ilustracion="colegio" />
+        <Encabezado titulo="Uso y avance" meta={`${hoy} · Se actualiza solo · ${hora}`} ilustracion="colegio" />
         <div className="no-imprimir">
           <Boton icono="descargar" onClick={() => descargarTablero('Uso y avance')}>Descargar en Excel</Boton>
           <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
@@ -306,7 +306,7 @@ function FilaGrupo({ g, docentes, lista, cartillas, nombreCartilla, sinRed, alCa
         <span>
           {g.nombre} <span className="meta">· {g.grado}</span>
         </span>
-        <span className="meta">Docente: {actual ? actual.nombre : 'sin asignar'}{actual && !actual.activo ? ' (desactivado: asigne a otro docente)' : ''}</span>
+        <span className="meta">Docente: {actual ? actual.nombre : 'Sin asignar'}{actual && !actual.activo ? ' (desactivado: asigne a otro docente)' : ''}</span>
         <span className="meta">Cartilla: {nombreCartilla}</span>
         <p className={`mensaje ${aviso?.ok ? 'mensaje--ok' : 'mensaje--error'}`} role={aviso?.ok ? 'status' : 'alert'}>
           {aviso?.texto}

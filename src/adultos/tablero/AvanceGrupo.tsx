@@ -47,7 +47,7 @@ export function AvanceGrupo({ grupo, ninos, soloLectura = false }: { grupo: Grup
   return (
     <div className="tablero">
       <div className="cabeza-pagina">
-        <Encabezado titulo={`Avance de ${grupo.nombre}`} meta={`En los juegos de la cartilla · se actualiza solo · ${hora}`} volver={volver} />
+        <Encabezado titulo={`Avance de ${grupo.nombre}`} meta={`En los juegos de la cartilla · Se actualiza solo · ${hora}`} volver={volver} />
         <div className="no-imprimir acciones">
           <Boton icono="descargar" onClick={() => descargarTablero(`Avance ${grupo.nombre}`)}>Descargar en Excel</Boton>
           <Boton icono="imprimir" onClick={() => window.print()}>Imprimir</Boton>
@@ -154,8 +154,8 @@ function Tablero({ l, grupo, ninos, soloLectura }: { l: Lectura; grupo: GrupoDoc
     .filter((f) => !f.ultima || diasEntre(f.ultima, hoy) >= 7 || f.costaron >= 2)
     .map((f) => {
       const motivos: string[] = [];
-      if (!f.ultima) motivos.push('aún no ha jugado con su cuenta');
-      else if (diasEntre(f.ultima, hoy) >= 7) motivos.push(`no practica desde el ${fechaCorta(f.ultima)}`);
+      if (!f.ultima) motivos.push('Aún no ha jugado con su cuenta');
+      else if (diasEntre(f.ultima, hoy) >= 7) motivos.push(`No practica desde el ${fechaCorta(f.ultima)}`);
       if (f.costaron >= 2) motivos.push(`${f.costaron} misiones le costaron; vale repasarlas con él o ella en clase`);
       return { titulo: f.n.apodo, detalle: motivos.join(' · ') };
     });
