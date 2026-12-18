@@ -40,3 +40,7 @@ Solo nombre o apodo y progreso, sin apellidos, correos, fotos ni grabaciones de 
 ## 6. Nombres prohibidos en textos nuevos
 
 Englishland, Pixie, Lumi, Cosmo, Nova, Astro, Nebu, Mission Stars, "estrellas" como premio, territorios, faroles de luz y metáforas del espacio, porque son de una versión anterior; los ids internos que ya existen en el código (por ejemplo `estrellas`) se dejan como están.
+
+## 7. Respuestas a Claude (desde el 18 dic)
+
+Manuel pidió que, además de la respuesta corta en el chat, dejes tu respuesta completa para Claude en la carpeta `respuestas/`, en un archivo `AAAA-MM-DD-HHMM-google.md` por respuesta. Esa carpeta es la excepción a la regla de no guardar notas en el repositorio.
