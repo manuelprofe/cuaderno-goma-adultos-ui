@@ -455,7 +455,7 @@ function Grupo({
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/avance')} icono="uso" titulo="Avance" detalle="Progreso y Excel" />
         <TarjetaNav ruta={rutaGrupo(grupo.id, '/informe')} icono="documento" titulo="Informe" detalle="Periodo y familias" />
         {!soloLectura && (
-          <TarjetaNav ruta={rutaGrupo(grupo.id, '/tarjetas')} icono="imprimir" titulo="Tarjetas" detalle="Imprimir QR y PIN" />
+          <TarjetaNav ruta={rutaGrupo(grupo.id, '/tarjetas')} icono="imprimir" titulo="Tarjetas" detalle="Imprimir tarjetas de entrada" />
         )}
         {!soloLectura && (
           <TarjetaNav ruta={rutaGrupo(grupo.id, '/tareas')} icono="mochila" titulo="Tareas" detalle="Juegos para casa" />
@@ -747,6 +747,9 @@ function FilaNino({ n, grupo, paquete, sinRed, alCambiar }: { n: Nino; grupo: Gr
           </fieldset>
           <BitacoraNino estudianteId={n.id} apodo={n.apodo} />
           <div className="item__acciones">
+            <Boton icono="imprimir" ruta={rutaGrupo(grupo.id, `/tarjetas/${encodeURIComponent(n.id)}`)}>
+              Ver tarjeta
+            </Boton>
             <Boton disabled={bloqueado} onClick={() => void hacer(() => cambiarPin(n.id), { texto: 'PIN nuevo guardado, que solo se ve en la tarjeta impresa.', imprimir: true })}>
               Cambiar PIN
             </Boton>
