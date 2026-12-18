@@ -1,0 +1,661 @@
+{
+ "descripcion": "Una muestra de contenido por cada tipo de hoja suelta que existe hoy. Sirve para ver cómo se arma cada tipo; no reemplaza los datos de las cartillas.",
+ "hojas": [
+  {
+   "tipo": "trazar-numeros",
+   "materia": "Matemáticas",
+   "cartillaId": "matematicas-0",
+   "temaId": "numeros",
+   "tema": "Los números del 1 al 10",
+   "grado": 0,
+   "opciones": {
+    "rangoMin": 1,
+    "rangoMax": 10,
+    "cantidad": 10
+   },
+   "contenido": {
+    "numeros": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  {
+   "tipo": "contar-escribir",
+   "materia": "Matemáticas",
+   "cartillaId": "matematicas-0",
+   "temaId": "numeros",
+   "tema": "Los números del 1 al 10",
+   "grado": 0,
+   "opciones": {
+    "rangoMin": 1,
+    "rangoMax": 10,
+    "cantidad": 6,
+    "conDibujos": true
+   },
+   "contenido": {
+    "grupos": [
+     {
+      "dibujo": "pelota",
+      "cantidad": 3
+     },
+     {
+      "dibujo": "manzana",
+      "cantidad": 5
+     },
+     {
+      "dibujo": "pez",
+      "cantidad": 2
+     },
+     {
+      "dibujo": "flor",
+      "cantidad": 7
+     },
+     {
+      "dibujo": "estrella",
+      "cantidad": 4
+     },
+     {
+      "dibujo": "casa",
+      "cantidad": 6
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "sumas-restas",
+   "materia": "Matemáticas",
+   "cartillaId": "matematicas-1",
+   "grado": 1,
+   "tema": "Sumas hasta 20",
+   "opciones": {
+    "operacion": "mixta",
+    "formatoOperacion": "horizontal",
+    "cantidad": 12,
+    "rangoMax": 20
+   },
+   "contenido": {
+    "ejercicios": [
+     "3 + 4",
+     "8 + 5",
+     "12 + 6",
+     "9 - 3",
+     "15 - 7",
+     "20 - 10"
+    ]
+   }
+  },
+  {
+   "tipo": "secuencia-numerica",
+   "materia": "Matemáticas",
+   "cartillaId": "matematicas-1",
+   "grado": 1,
+   "tema": "Contar de 2 en 2",
+   "opciones": {
+    "rangoMin": 2,
+    "rangoMax": 30,
+    "cantidad": 5
+   },
+   "contenido": {
+    "series": [
+     [
+      2,
+      4,
+      null,
+      8,
+      null
+     ],
+     [
+      10,
+      null,
+      14,
+      16,
+      null
+     ],
+     [
+      null,
+      22,
+      24,
+      null,
+      28
+     ]
+    ],
+    "paso": 2
+   }
+  },
+  {
+   "tipo": "comparar-numeros",
+   "materia": "Matemáticas",
+   "cartillaId": "matematicas-1",
+   "grado": 1,
+   "tema": "Mayor, menor o igual",
+   "opciones": {
+    "cantidad": 10,
+    "rangoMax": 50
+   },
+   "contenido": {
+    "pares": [
+     [
+      12,
+      21
+     ],
+     [
+      35,
+      35
+     ],
+     [
+      48,
+      40
+     ],
+     [
+      7,
+      17
+     ],
+     [
+      30,
+      29
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "descomponer",
+   "materia": "Matemáticas",
+   "cartillaId": "matematicas-1",
+   "grado": 1,
+   "tema": "Decenas y unidades",
+   "opciones": {
+    "cantidad": 8,
+    "rangoMax": 99
+   },
+   "contenido": {
+    "numeros": [
+     23,
+     47,
+     50,
+     68,
+     91
+    ]
+   }
+  },
+  {
+   "tipo": "incognita",
+   "materia": "Matemáticas",
+   "cartillaId": "matematicas-1",
+   "grado": 1,
+   "tema": "El número que falta",
+   "opciones": {
+    "cantidad": 8,
+    "rangoMax": 20
+   },
+   "contenido": {
+    "igualdades": [
+     "5 + ☐ = 9",
+     "☐ + 3 = 10",
+     "12 - ☐ = 8"
+    ]
+   }
+  },
+  {
+   "tipo": "doble-mitad",
+   "materia": "Matemáticas",
+   "cartillaId": "matematicas-1",
+   "grado": 1,
+   "tema": "Dobles y mitades",
+   "opciones": {
+    "cantidad": 8,
+    "rangoMax": 20
+   },
+   "contenido": {
+    "numeros": [
+     2,
+     4,
+     5,
+     6,
+     8,
+     10
+    ]
+   }
+  },
+  {
+   "tipo": "trazar-letras",
+   "materia": "Español",
+   "cartillaId": "espanol-0",
+   "temaId": "inicio",
+   "tema": "¿Con qué empieza?",
+   "grado": 0,
+   "opciones": {
+    "modoLetras": "vocales"
+   },
+   "contenido": {
+    "letras": [
+     "a",
+     "e",
+     "i",
+     "o",
+     "u"
+    ],
+    "palabras": [
+     "abeja",
+     "elefante",
+     "isla",
+     "oso",
+     "uvas"
+    ]
+   }
+  },
+  {
+   "tipo": "silaba-inicial",
+   "materia": "Español",
+   "cartillaId": "espanol-0",
+   "temaId": "inicio",
+   "tema": "¿Con qué empieza?",
+   "grado": 0,
+   "opciones": {
+    "cantidad": 6,
+    "conDibujos": true
+   },
+   "contenido": {
+    "pares": [
+     [
+      "abeja",
+      "a"
+     ],
+     [
+      "elefante",
+      "e"
+     ],
+     [
+      "isla",
+      "i"
+     ],
+     [
+      "oso",
+      "o"
+     ],
+     [
+      "uvas",
+      "u"
+     ],
+     [
+      "avión",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "completar-palabra",
+   "materia": "Español",
+   "cartillaId": "espanol-0",
+   "temaId": "inicio",
+   "tema": "¿Con qué empieza?",
+   "grado": 0,
+   "opciones": {
+    "cantidad": 6
+   },
+   "contenido": {
+    "palabras": [
+     {
+      "palabra": "oso",
+      "falta": "o_o"
+     },
+     {
+      "palabra": "uvas",
+      "falta": "u_as"
+     },
+     {
+      "palabra": "isla",
+      "falta": "is_a"
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "contar-silabas",
+   "materia": "Español",
+   "cartillaId": "espanol-1",
+   "temaId": "conversamos",
+   "tema": "Conversamos",
+   "grado": 1,
+   "opciones": {
+    "cantidad": 8
+   },
+   "contenido": {
+    "palabras": [
+     [
+      "hola",
+      2
+     ],
+     [
+      "gracias",
+      2
+     ],
+     [
+      "escucho",
+      3
+     ],
+     [
+      "fuerte",
+      2
+     ],
+     [
+      "bajito",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "separar-silabas",
+   "materia": "Español",
+   "cartillaId": "espanol-1",
+   "temaId": "conversamos",
+   "tema": "Conversamos",
+   "grado": 1,
+   "opciones": {
+    "cantidad": 8
+   },
+   "contenido": {
+    "palabras": [
+     [
+      "hola",
+      "ho-la"
+     ],
+     [
+      "gracias",
+      "gra-cias"
+     ],
+     [
+      "escucho",
+      "es-cu-cho"
+     ],
+     [
+      "bajito",
+      "ba-ji-to"
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "mayusculas",
+   "materia": "Español",
+   "cartillaId": "espanol-1",
+   "temaId": "conversamos",
+   "tema": "Conversamos",
+   "grado": 1,
+   "opciones": {
+    "cantidad": 8
+   },
+   "contenido": {
+    "palabras": [
+     "hola",
+     "gracias",
+     "fuerte",
+     "escucho"
+    ]
+   }
+  },
+  {
+   "tipo": "vocabulario-ingles",
+   "materia": "Inglés",
+   "cartillaId": "ingles-1",
+   "temaId": "salon",
+   "tema": "My classroom",
+   "grado": 1,
+   "opciones": {
+    "modoIngles": "trazar-unir",
+    "cantidad": 5,
+    "conDibujos": true
+   },
+   "contenido": {
+    "palabras": [
+     [
+      "chair",
+      "silla"
+     ],
+     [
+      "book",
+      "libro"
+     ],
+     [
+      "notebook",
+      "cuaderno"
+     ],
+     [
+      "pencil",
+      "lápiz"
+     ],
+     [
+      "pen",
+      "esfero"
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "traducir",
+   "materia": "Inglés",
+   "cartillaId": "ingles-1",
+   "temaId": "salon",
+   "tema": "My classroom",
+   "grado": 1,
+   "opciones": {
+    "cantidad": 6
+   },
+   "contenido": {
+    "palabras": [
+     [
+      "chair",
+      "silla"
+     ],
+     [
+      "book",
+      "libro"
+     ],
+     [
+      "pencil",
+      "lápiz"
+     ],
+     [
+      "classroom",
+      "salón"
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "dibujar-guia",
+   "materia": "Artística",
+   "cartillaId": "matematicas-0",
+   "temaId": "formas",
+   "tema": "Formas que me rodean",
+   "grado": 0,
+   "opciones": {
+    "modoGuia": "simetria"
+   },
+   "contenido": {
+    "figura": "Mariposa simétrica"
+   }
+  },
+  {
+   "tipo": "colorear",
+   "materia": "Artística",
+   "cartillaId": "matematicas-0",
+   "temaId": "formas",
+   "tema": "Formas que me rodean",
+   "grado": 0,
+   "opciones": {
+    "modoColorear": "lamina",
+    "laminaId": "escuela"
+   },
+   "contenido": {
+    "lamina": "escuela"
+   }
+  },
+  {
+   "tipo": "colorear-clave",
+   "materia": "Artística",
+   "cartillaId": "matematicas-0",
+   "temaId": "formas",
+   "tema": "Formas que me rodean",
+   "grado": 0,
+   "opciones": {
+    "cantidad": 1
+   },
+   "contenido": {
+    "clave": [
+     {
+      "marca": "círculo",
+      "color": "Azul",
+      "trama": "rayas"
+     },
+     {
+      "marca": "cuadrado",
+      "color": "Rojo",
+      "trama": "puntos"
+     },
+     {
+      "marca": "triángulo",
+      "color": "Amarillo",
+      "trama": "sin relleno"
+     }
+    ],
+    "figura": "una casa"
+   },
+   "nota": "La clave lleva color y además trama o letra, para que sirva fotocopiada."
+  },
+  {
+   "tipo": "unir-puntos",
+   "materia": "Artística",
+   "cartillaId": "matematicas-0",
+   "temaId": "formas",
+   "tema": "Formas que me rodean",
+   "grado": 0,
+   "opciones": {
+    "rangoMin": 1,
+    "rangoMax": 10
+   },
+   "contenido": {
+    "silueta": "casa"
+   }
+  },
+  {
+   "tipo": "relacionar",
+   "materia": "Para todas",
+   "cartillaId": "ingles-1",
+   "temaId": "salon",
+   "tema": "My classroom",
+   "grado": 1,
+   "opciones": {
+    "cantidad": 5
+   },
+   "contenido": {
+    "modo": "imagen-palabra",
+    "pares": [
+     [
+      "chair",
+      "chair"
+     ],
+     [
+      "book",
+      "book"
+     ],
+     [
+      "pencil",
+      "pencil"
+     ],
+     [
+      "pen",
+      "pen"
+     ],
+     [
+      "notebook",
+      "notebook"
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "texto-punteado",
+   "materia": "Para todas",
+   "cartillaId": "espanol-0",
+   "temaId": "inicio",
+   "tema": "¿Con qué empieza?",
+   "grado": 0,
+   "opciones": {
+    "cantidad": 3
+   },
+   "contenido": {
+    "textos": [
+     "Oso",
+     "Uvas",
+     "Isla"
+    ]
+   }
+  },
+  {
+   "tipo": "sopa-letras",
+   "materia": "Para todas",
+   "cartillaId": "espanol-0",
+   "temaId": "inicio",
+   "tema": "¿Con qué empieza?",
+   "grado": 0,
+   "opciones": {
+    "dificultad": "basica"
+   },
+   "contenido": {
+    "palabras": [
+     "OSO",
+     "OJO",
+     "UVAS",
+     "ISLA",
+     "ABEJA"
+    ],
+    "cuadricula": "6 x 6 para transición"
+   }
+  },
+  {
+   "tipo": "laberinto",
+   "materia": "Para todas",
+   "cartillaId": "matematicas-0",
+   "temaId": "formas",
+   "tema": "Formas que me rodean",
+   "grado": 0,
+   "opciones": {
+    "dificultad": "basica"
+   },
+   "contenido": {
+    "inicio": "Cuadrito",
+    "fin": "el triángulo"
+   }
+  },
+  {
+   "tipo": "ordenar-letras",
+   "materia": "Para todas",
+   "cartillaId": "ingles-1",
+   "temaId": "salon",
+   "tema": "My classroom",
+   "grado": 1,
+   "opciones": {
+    "cantidad": 5
+   },
+   "contenido": {
+    "palabras": [
+     "CHAIR",
+     "BOOK",
+     "PEN",
+     "PENCIL"
+    ]
+   }
+  }
+ ]
+}

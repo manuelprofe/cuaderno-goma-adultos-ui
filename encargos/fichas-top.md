@@ -27,8 +27,9 @@ El armador ya funciona y lo trajo Claude hoy desde la plataforma, con las mismas
 - Se abre en el panel docente en `/docente/fichas` ("Armar ficha" en la barra y en Más).
 - Dibujos de línea negra en `public/fichas/dibujos/` (objetos, vocales, láminas para colorear y personajes: `cuadrito`, `renglon`, `postal`, `goma-bata`, `grupo`).
 - Firma de marca en `public/marca/firma/` (`firma-gris.png` para lo impreso). Las reglas están más abajo.
-- Contenido de cada grado y materia en `public/cartillas/<materia>-<grado>/` (`pensum.json`, `cartilla.json` y `materiales/`).
-- Siete fichas de ejemplo como salen hoy, en `encargos/fichas-top/ejemplos/`. Míralas antes de escribir el plan.
+- Contenido de muestra en `public/cartillas/<materia>-<grado>/` (`pensum.json`, `cartilla.json` y `materiales/`): matemáticas y español de transición y 1.°, e inglés 1.° y 3.°. De `public/fichas/dibujos/` hay unos 50 dibujos de muestra, aunque `dibujos.json` lista todos; si falta un archivo, la ficha sigue armándose.
+- Datos de prueba en `public/fichas/muestras/`: `hojas-sueltas.json` (un ejemplo de contenido por cada tipo de hoja suelta), `guia-tema.json` (una guía de trabajo de transición en matemáticas) y `evaluacion-tema.json` (una evaluación de 1.° en inglés con versiones A y B y hoja de respuestas). Son un punto de partida para ver cómo se arma cada cosa; si el plan propone otra estructura, dilo.
+- Siete fichas de ejemplo como salen hoy, en `encargos/fichas-top/ejemplos/` (imágenes en gris). Míralas antes de escribir el plan.
 
 Lo que se ve hoy en los ejemplos y queremos mejorar: queda mucho espacio vacío en algunas hojas (en "Ordena las letras" sobra media hoja a la derecha y en "Vocabulario" los dibujos se ven pequeños para la hoja); la clave del mosaico depende del color y no sirve en fotocopia en blanco y negro; la sopa de letras de transición tiene una cuadrícula de 11 por 11, que es mucho para un niño de 5 años; no todas las hojas traen la autoevaluación al pie; el encabezado no muestra el colegio; y cada tipo acomoda el título, la consigna y el pie a su manera.
 
@@ -77,3 +78,9 @@ Si te sirve, Manuel puede llevar esos valores a una plantilla de Canva para tene
 - Lo que hiciste hoy en el panel docente (tarjetas del código, mayúsculas y celular a 390 px).
 - `package.json`: si hace falta una librería nueva, la propones en el plan.
 - **El kit de la semana con fichas de unir** ya está terminado en el PC de Manuel y llega después; no lo rehagas, aunque veas en `pdf.ts` una versión anterior.
+
+## Cómo pruebas
+
+Tú armas el funcionamiento del generador, y Claude hace la prueba completa con todas las cartillas cuando publiques en GitHub. Por eso no pruebes con todas las cartillas: usa la muestra que hay aquí y los datos de `public/fichas/muestras/`, y confirma que cada tipo de hoja, la guía y la evaluación se arman, se ven bien a 390 px y salen en PDF sin desbordes.
+
+Solo hay datos de muestra (transición y 1.°); el resto de cartillas está en la plataforma.

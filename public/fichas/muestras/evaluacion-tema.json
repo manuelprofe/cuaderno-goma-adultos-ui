@@ -1,0 +1,106 @@
+{
+ "descripcion": "Muestra de evaluación de un tema, de 1.° en inglés. Se califica en papel; la plataforma no guarda notas.",
+ "cartillaId": "ingles-1",
+ "temaId": "salon",
+ "materia": "Inglés",
+ "grado": 1,
+ "gradoNombre": "1.°",
+ "titulo": "My classroom",
+ "puntajeTotal": 10,
+ "versiones": [
+  "A",
+  "B"
+ ],
+ "reglaVersionB": "Mismas preguntas con el orden de las preguntas y de las opciones cambiado.",
+ "preguntas": [
+  {
+   "n": 1,
+   "tipo": "opcion-multiple",
+   "consigna": "Rellena la burbuja del dibujo que es \"book\".",
+   "opciones": [
+    "chair",
+    "book",
+    "pencil"
+   ],
+   "respuesta": "book",
+   "puntos": 1
+  },
+  {
+   "n": 2,
+   "tipo": "opcion-multiple",
+   "consigna": "Rellena la burbuja del dibujo que es \"pencil\".",
+   "opciones": [
+    "pen",
+    "notebook",
+    "pencil"
+   ],
+   "respuesta": "pencil",
+   "puntos": 1
+  },
+  {
+   "n": 3,
+   "tipo": "unir",
+   "consigna": "Une cada dibujo con su palabra.",
+   "pares": [
+    [
+     "chair",
+     "chair"
+    ],
+    [
+     "notebook",
+     "notebook"
+    ],
+    [
+     "pen",
+     "pen"
+    ]
+   ],
+   "puntos": 3
+  },
+  {
+   "n": 4,
+   "tipo": "completar",
+   "consigna": "Completa la palabra con la letra que falta.",
+   "items": [
+    {
+     "palabra": "book",
+     "muestra": "bo_k",
+     "respuesta": "o"
+    },
+    {
+     "palabra": "pen",
+     "muestra": "p_n",
+     "respuesta": "e"
+    }
+   ],
+   "puntos": 2
+  },
+  {
+   "n": 5,
+   "tipo": "verdadero-falso",
+   "consigna": "Mira el dibujo y marca V si la palabra es correcta o F si no lo es.",
+   "items": [
+    {
+     "dibujo": "chair",
+     "palabra": "chair",
+     "respuesta": "V"
+    },
+    {
+     "dibujo": "pencil",
+     "palabra": "book",
+     "respuesta": "F"
+    }
+   ],
+   "puntos": 2
+  },
+  {
+   "n": 6,
+   "tipo": "respuesta-corta",
+   "consigna": "Escribe en inglés el nombre de este dibujo.",
+   "dibujo": "pen",
+   "respuesta": "pen",
+   "puntos": 1
+  }
+ ],
+ "hojaDeRespuestas": true
+}

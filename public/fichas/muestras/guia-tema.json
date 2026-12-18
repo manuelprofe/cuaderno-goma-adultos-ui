@@ -1,0 +1,92 @@
+{
+ "descripcion": "Muestra de guía de trabajo de un tema (varias páginas), de transición en matemáticas.",
+ "cartillaId": "matematicas-0",
+ "temaId": "numeros",
+ "materia": "Matemáticas",
+ "grado": 0,
+ "gradoNombre": "Transición",
+ "personaje": "cuadrito",
+ "portada": {
+  "titulo": "Los números del 1 al 10",
+  "subtitulo": "Guía de trabajo",
+  "personaje": "cuadrito"
+ },
+ "loQueVasAAprender": [
+  "Contar objetos hasta 10.",
+  "Reconocer y escribir los números del 1 al 10.",
+  "Decir qué número va antes y cuál va después."
+ ],
+ "explicacion": {
+  "texto": "Contamos tocando cada objeto una sola vez. El último número que decimos es cuántos hay.",
+  "ejemplo": {
+   "dibujo": "manzana",
+   "cantidad": 4,
+   "respuesta": 4
+  }
+ },
+ "ejercicios": [
+  {
+   "orden": 1,
+   "nivel": "fácil",
+   "tipo": "trazar-numeros",
+   "consigna": "Repasa los números con tu lápiz.",
+   "opciones": {
+    "rangoMin": 1,
+    "rangoMax": 5
+   }
+  },
+  {
+   "orden": 2,
+   "nivel": "fácil",
+   "tipo": "contar-escribir",
+   "consigna": "Cuenta y escribe cuántos hay.",
+   "opciones": {
+    "rangoMin": 1,
+    "rangoMax": 5,
+    "cantidad": 4
+   }
+  },
+  {
+   "orden": 3,
+   "nivel": "medio",
+   "tipo": "trazar-numeros",
+   "consigna": "Repasa los números con tu lápiz.",
+   "opciones": {
+    "rangoMin": 6,
+    "rangoMax": 10
+   }
+  },
+  {
+   "orden": 4,
+   "nivel": "medio",
+   "tipo": "contar-escribir",
+   "consigna": "Cuenta y escribe cuántos hay.",
+   "opciones": {
+    "rangoMin": 5,
+    "rangoMax": 10,
+    "cantidad": 4
+   }
+  },
+  {
+   "orden": 5,
+   "nivel": "difícil",
+   "tipo": "secuencia-numerica",
+   "consigna": "Escribe el número que falta en cada vagón.",
+   "opciones": {
+    "rangoMin": 1,
+    "rangoMax": 10,
+    "cantidad": 3
+   }
+  }
+ ],
+ "reto": {
+  "consigna": "Dibuja en el recuadro tantas pelotas como dedos tienes en una mano.",
+  "respuesta": 5
+ },
+ "autoevaluacion": [
+  "Conté sin saltarme ninguno.",
+  "Escribí los números del 1 al 10.",
+  "Pedí ayuda cuando la necesité."
+ ],
+ "notaParaLaCasa": "En casa, cuenten juntos objetos de la cocina (cucharas, vasos o frutas) hasta llegar a 10."
+}
